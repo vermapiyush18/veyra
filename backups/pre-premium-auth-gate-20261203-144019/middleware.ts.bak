@@ -1,0 +1,123 @@
+import type { NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
+import { createServerClient } from '@supabase/ssr';
+import { isSupabaseConfigured, supabaseConfig } from '@/lib/env';
+import type { Database } from '@/lib/database.types';
+import { safeNextPath } from '@/lib/utils';
+
+function withNoIndex(response: NextResponse): NextResponse {
+  response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  return response;
+}
+
+export async function updateSession(request: NextRequest): Promise<NextResponse> {
+  let response = NextResponse.next({ request });
+  const path = request.nextUrl.pathname;
+  const isPathIn = (prefix: string) => path === prefix || path.startsWith(`${prefix}/`);
+  const isPrivatePath = isPathIn('/admin') || isPathIn('/client') || isPathIn('/auth');
+
+  if (!isSupabaseConfigured()) {
+    return isPrivatePath ? withNoIndex(response) : response;
+  }
+
+  const supabase = createServerClient<Database>(supabaseConfig.url!, supabaseConfig.anonKey!, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll();
+      },
+      setAll(cookiesToSet) {
+        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+        response = NextResponse.next({ request });
+        cookiesToSet.forEach(({ name, value, options }) =>
+          response.cookies.set(name, value, options),
+        );
+      },
+    },
+  });
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const isAuthRoute = path === '/admin/login' || path === '/admin/reset-password' || path === '/login' || path === '/client/login';
+  const isProtectedAdminRoute = isPathIn('/admin') && !isAuthRoute;
+  const isProtectedClientRoute = isPathIn('/client') && !isAuthRoute;
+
+  const loadRole = async (userId: string): Promise<string | null> => {
+    const { data, error } = await supabase.from('profiles').select('role').eq('id', userId).maybeSingle();
+    return error ? null : (data?.role ?? null);
+  };
+  const isStudioRole = (role: string | null) => role === 'admin' || role === 'editor';
+  const isClientRole = (role: string | null) => role === 'client';
+
+  if (isProtectedAdminRoute && !user) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/admin/login';
+    url.search = '';
+    url.searchParams.set('error', 'unauthorized');
+    url.searchParams.set('next', safeNextPath(`${path}${request.nextUrl.search}`, '/admin') ?? '/admin');
+    return withNoIndex(NextResponse.redirect(url));
+  }
+
+  if (isProtectedAdminRoute && user && !isStudioRole(await loadRole(user.id))) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/admin/login';
+    url.search = '';
+    url.searchParams.set('error', 'unauthorized');
+    return withNoIndex(NextResponse.redirect(url));
+  }
+
+  if (isProtectedClientRoute && !user) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/login';
+    url.search = '';
+    url.searchParams.set('error', 'unauthorized');
+    url.searchParams.set('next', safeNextPath(`${path}${request.nextUrl.search}`, '/client') ?? '/client/conversations');
+    return withNoIndex(NextResponse.redirect(url));
+  }
+
+  if (isProtectedClientRoute && user) {
+    const role = await loadRole(user.id);
+    if (!isClientRole(role)) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/login';
+      url.search = '';
+      url.searchParams.set('error', role === 'viewer' ? 'workspace-pending' : 'unauthorized');
+      return withNoIndex(NextResponse.redirect(url));
+    }
+  }
+
+  if ((path === '/login' || path === '/client/login') && user) {
+    const role = await loadRole(user.id);
+    const url = request.nextUrl.clone();
+    if (isStudioRole(role)) {
+      const next = safeNextPath(request.nextUrl.searchParams.get('next'), '/admin') ?? '/admin';
+      const destination = new URL(next, request.nextUrl.origin);
+      url.pathname = destination.pathname;
+      url.search = destination.search;
+      return withNoIndex(NextResponse.redirect(url));
+    }
+    if (isClientRole(role)) {
+      const next = safeNextPath(request.nextUrl.searchParams.get('next'), '/client') ?? '/client/conversations';
+      const destination = new URL(next, request.nextUrl.origin);
+      url.pathname = destination.pathname;
+      url.search = destination.search;
+      return withNoIndex(NextResponse.redirect(url));
+    }
+    url.pathname = '/';
+    url.search = '';
+    url.searchParams.set('auth', 'signed-in');
+    return withNoIndex(NextResponse.redirect(url));
+  }
+
+  if (path === '/admin/login' && user && isStudioRole(await loadRole(user.id))) {
+    const url = request.nextUrl.clone();
+    const next = safeNextPath(request.nextUrl.searchParams.get('next'), '/admin') ?? '/admin';
+    const destination = new URL(next, request.nextUrl.origin);
+    url.pathname = destination.pathname;
+    url.search = destination.search;
+    return withNoIndex(NextResponse.redirect(url));
+  }
+
+  return isPrivatePath ? withNoIndex(response) : response;
+}

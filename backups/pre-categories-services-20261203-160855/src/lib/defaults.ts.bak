@@ -1,0 +1,376 @@
+import type { Service, SiteSettings } from './types';
+
+export const DEFAULT_SETTINGS: SiteSettings = {
+  id: 1,
+  studio_name: 'VEYRA STUDIO',
+  tagline: 'Creative technology for what comes next',
+  description:
+    'VEYRA STUDIO designs and builds digital products, websites and intelligent systems for organisations that need clarity, craft and reliable engineering.',
+  email: '',
+  whatsapp_number: '',
+  phone: '',
+  address: '',
+  social_linkedin: '',
+  social_instagram: '',
+  social_github: '',
+  social_x: '',
+  logo_path: '',
+  announcement_text: '',
+  announcement_enabled: false,
+  footer_text: 'Digital experiences, engineered with intention.',
+  seo_title: 'VEYRA STUDIO — Creative Technology & Digital Solutions',
+  seo_description:
+    'VEYRA STUDIO is a creative technology studio designing and building websites, applications, AI solutions and digital experiences.',
+  og_image_path: '',
+  insights_enabled: true,
+  testimonials_enabled: true,
+  theme_accent: '#4da3ff',
+};
+
+export const PROCESS_STEPS = [
+  {
+    number: '01',
+    title: 'Discovery',
+    description:
+      'We understand the business goal, the audience and the constraints before proposing a single pixel or line of code.',
+  },
+  {
+    number: '02',
+    title: 'Strategy',
+    description:
+      'We define scope, information architecture, technology choices and measurable success criteria.',
+  },
+  {
+    number: '03',
+    title: 'Design',
+    description:
+      'We develop a visual direction and interaction model that expresses the brand and removes friction.',
+  },
+  {
+    number: '04',
+    title: 'Development',
+    description:
+      'We build responsive, accessible interfaces and connect the systems that make the product useful.',
+  },
+  {
+    number: '05',
+    title: 'Testing',
+    description:
+      'We test usability, performance, security and reliability across real devices and browsers.',
+  },
+  {
+    number: '06',
+    title: 'Launch',
+    description:
+      'We deploy carefully, verify production behaviour and hand over documentation the team can actually use.',
+  },
+  {
+    number: '07',
+    title: 'Support',
+    description:
+      'Where agreed, we maintain, monitor and improve the product after launch.',
+  },
+] as const;
+
+export const BUDGET_OPTIONS = [
+  'Under $5,000',
+  '$5,000 – $15,000',
+  '$15,000 – $50,000',
+  '$50,000 – $150,000',
+  '$150,000+',
+  'Not sure yet',
+] as const;
+
+export const TIMELINE_OPTIONS = [
+  'As soon as possible',
+  '1 – 3 months',
+  '3 – 6 months',
+  '6 months or more',
+  'Flexible',
+] as const;
+
+export const INQUIRY_SERVICE_GROUPS = [
+  {
+    label: 'Website & Software Development',
+    options: [
+      'Website Development',
+      'Full Stack Web Development',
+      'Frontend Development',
+      'Backend Development',
+      'Web Application Development',
+      'Software Development',
+      'E-commerce Website Development',
+      'API Development',
+    ],
+  },
+  {
+    label: 'Mobile App Development',
+    options: [
+      'Android App Development',
+      'iOS App Development',
+      'Cross-Platform App Development',
+    ],
+  },
+  {
+    label: 'AI & Machine Learning',
+    options: [
+      'AI & Machine Learning Solutions',
+      'AI Integration',
+      'AI Automation',
+      'AI Video Generation',
+      'AI Image Generation',
+    ],
+  },
+  {
+    label: 'Design & Creative',
+    options: [
+      'UI/UX Design',
+      'Website Redesign',
+      'Video Editing',
+      'Image Editing',
+      'Graphic Design',
+      'Logo Design & Branding',
+      'Content Writing',
+      'Social Media Content',
+    ],
+  },
+  {
+    label: 'Data & Analytics',
+    options: [
+      'Data Analysis',
+      'Data Cleaning',
+      'Data Management',
+      'Data Visualization',
+      'Excel Solutions',
+      'Power BI Dashboards',
+      'Business Intelligence',
+    ],
+  },
+  {
+    label: 'Business & Digital Services',
+    options: [
+      'Business Automation',
+      'Workflow Automation',
+      'SEO & Performance Optimization',
+      'Website Maintenance',
+      'Digital Consulting',
+    ],
+  },
+  {
+    label: 'Other',
+    options: ['Other'],
+  },
+] as const;
+
+export const INQUIRY_SERVICE_OPTIONS: readonly string[] = INQUIRY_SERVICE_GROUPS.flatMap((group) => [...group.options]);
+
+type DefaultService = Omit<Service, 'id' | 'status' | 'created_at' | 'updated_at'>;
+
+export const DEFAULT_SERVICES: DefaultService[] = [
+  {
+    name: 'Website Development',
+    slug: 'website-development',
+    short_description: 'Fast, accessible websites built for clarity and conversion.',
+    description:
+      'We design and develop marketing websites and content platforms that load quickly, rank well and give every team member a simple way to publish. From architecture and copy structure to deployment, the whole build is handled as one system.',
+    icon: 'Globe2',
+    category: 'Web',
+    features: ['Responsive design', 'CMS integration', 'Performance optimisation', 'Accessible by default'],
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Headless CMS'],
+    cover_image: null,
+    display_order: 1,
+  },
+  {
+    name: 'Web Application Development',
+    slug: 'web-application-development',
+    short_description: 'Robust web applications for complex workflows and data.',
+    description:
+      'Dashboards, portals and internal tools built around real workflows. We model the data carefully, protect sensitive operations and ship interfaces that people can learn without lengthy training.',
+    icon: 'AppWindow',
+    category: 'Web',
+    features: ['Data modelling', 'Role-based access', 'API design', 'Production monitoring'],
+    technologies: ['React', 'Next.js', 'PostgreSQL', 'Supabase'],
+    cover_image: null,
+    display_order: 2,
+  },
+  {
+    name: 'Android and iOS App Development',
+    slug: 'mobile-app-development',
+    short_description: 'Cross-platform mobile products with a native feel.',
+    description:
+      'We build mobile experiences that work across Android and iOS, with considered offline states, push notifications and store-ready release processes.',
+    icon: 'Smartphone',
+    category: 'Mobile',
+    features: ['Cross-platform builds', 'Offline-ready states', 'App store guidance', 'Analytics integration'],
+    technologies: ['React Native', 'Expo', 'TypeScript'],
+    cover_image: null,
+    display_order: 3,
+  },
+  {
+    name: 'AI and Machine Learning Solutions',
+    slug: 'ai-machine-learning',
+    short_description: 'Practical AI systems integrated into everyday operations.',
+    description:
+      'We identify where automation or applied intelligence genuinely helps, then build and integrate solutions with clear evaluation, human oversight and privacy boundaries.',
+    icon: 'BrainCircuit',
+    category: 'Intelligence',
+    features: ['Use-case validation', 'Workflow automation', 'Model integration', 'Evaluation and guardrails'],
+    technologies: ['Python', 'Vector databases', 'LLM APIs', 'Node.js'],
+    cover_image: null,
+    display_order: 4,
+  },
+  {
+    name: 'UI/UX Design',
+    slug: 'ui-ux-design',
+    short_description: 'Interfaces that feel considered from first click to last.',
+    description:
+      'Research-led interface design with a strong visual point of view. We deliver design systems, prototypes and specifications that translate cleanly into code.',
+    icon: 'PenTool',
+    category: 'Design',
+    features: ['User journeys', 'Wireframes', 'Design systems', 'Interactive prototypes'],
+    technologies: ['Figma', 'Design tokens', 'Motion principles'],
+    cover_image: null,
+    display_order: 5,
+  },
+  {
+    name: 'E-commerce Development',
+    slug: 'ecommerce-development',
+    short_description: 'Storefronts engineered for discovery and checkout.',
+    description:
+      'We build commerce experiences with clear navigation, trustworthy product storytelling and dependable payment and fulfilment integrations.',
+    icon: 'ShoppingBag',
+    category: 'Commerce',
+    features: ['Catalogue architecture', 'Checkout flows', 'Inventory integrations', 'Analytics'],
+    technologies: ['Next.js', 'Stripe', 'Headless commerce'],
+    cover_image: null,
+    display_order: 6,
+  },
+  {
+    name: 'Automation and Business Tools',
+    slug: 'automation-business-tools',
+    short_description: 'Remove repetitive work with tools built around your process.',
+    description:
+      'We connect the systems the team already uses and replace manual hand-offs with reliable, observable automation.',
+    icon: 'Workflow',
+    category: 'Operations',
+    features: ['Process mapping', 'Workflow automation', 'Internal tools', 'Audit trails'],
+    technologies: ['Node.js', 'Webhooks', 'Databases', 'No-code platforms'],
+    cover_image: null,
+    display_order: 7,
+  },
+  {
+    name: 'Branding and Logo Design',
+    slug: 'branding-logo-design',
+    short_description: 'Distinct identities with a system behind them.',
+    description:
+      'We create flexible brand systems — marks, typography, colour, motion and usage rules — that stay consistent from a favicon to a billboard.',
+    icon: 'Sparkles',
+    category: 'Brand',
+    features: ['Brand strategy', 'Logo system', 'Typography and colour', 'Brand guidelines'],
+    technologies: ['Vector design', 'Motion design', 'Design systems'],
+    cover_image: null,
+    display_order: 8,
+  },
+  {
+    name: 'API Development and Integration',
+    slug: 'api-development-integration',
+    short_description: 'Well-documented APIs and clean system connections.',
+    description:
+      'We design secure APIs and integrate third-party services with clear contracts, sensible error handling and documentation that supports future teams.',
+    icon: 'Cable',
+    category: 'Platform',
+    features: ['REST and GraphQL', 'Authentication', 'Third-party integrations', 'Documentation'],
+    technologies: ['Node.js', 'PostgreSQL', 'OpenAPI', 'Webhooks'],
+    cover_image: null,
+    display_order: 9,
+  },
+  {
+    name: 'Cloud Solutions and Deployment',
+    slug: 'cloud-solutions-deployment',
+    short_description: 'Reliable infrastructure with repeatable releases.',
+    description:
+      'We set up environments, pipelines and monitoring so releases are predictable and the cost of running the product stays visible.',
+    icon: 'CloudCog',
+    category: 'Platform',
+    features: ['CI/CD pipelines', 'Environment strategy', 'Monitoring', 'Cost awareness'],
+    technologies: ['Vercel', 'Supabase', 'Docker', 'GitHub Actions'],
+    cover_image: null,
+    display_order: 10,
+  },
+  {
+    name: 'Website Maintenance and Support',
+    slug: 'maintenance-support',
+    short_description: 'Keeping products secure, current and improving.',
+    description:
+      'Ongoing care plans cover updates, monitoring, backups and a clear route for requesting changes, scoped to the needs of the product.',
+    icon: 'ShieldCheck',
+    category: 'Operations',
+    features: ['Dependency updates', 'Monitoring', 'Backups', 'Change requests'],
+    technologies: ['Vercel', 'Supabase', 'GitHub'],
+    cover_image: null,
+    display_order: 11,
+  },
+  {
+    name: 'SEO and Performance Optimization',
+    slug: 'seo-performance',
+    short_description: 'Technical foundations that help great work get found.',
+    description:
+      'We fix the fundamentals: semantic structure, metadata, Core Web Vitals, image delivery, crawlability and content architecture.',
+    icon: 'Gauge',
+    category: 'Growth',
+    features: ['Technical audits', 'Core Web Vitals', 'Metadata and structured data', 'Content architecture'],
+    technologies: ['Lighthouse', 'Search Console', 'Next.js'],
+    cover_image: null,
+    display_order: 12,
+  },
+  {
+    name: 'Data Analytics and Business Intelligence',
+    slug: 'data-analytics-bi',
+    short_description: 'Dashboards that answer the questions that matter.',
+    description:
+      'We connect data sources, define trustworthy metrics and build dashboards that help teams make decisions instead of collecting reports.',
+    icon: 'ChartNoAxesCombined',
+    category: 'Intelligence',
+    features: ['Metric definition', 'Data pipelines', 'Dashboards', 'Reporting automation'],
+    technologies: ['PostgreSQL', 'Python', 'Metabase', 'Looker Studio'],
+    cover_image: null,
+    display_order: 13,
+  },
+  {
+    name: 'Cybersecurity Improvements',
+    slug: 'cybersecurity-improvements',
+    short_description: 'Practical hardening for digital products and teams.',
+    description:
+      'We review access controls, dependencies and deployment configuration, then implement fixes in order of real-world risk.',
+    icon: 'LockKeyhole',
+    category: 'Operations',
+    features: ['Access reviews', 'Dependency audits', 'Secure headers', 'Incident readiness'],
+    technologies: ['OWASP practices', 'Secrets management', 'Auth providers'],
+    cover_image: null,
+    display_order: 14,
+  },
+];
+
+export const CAPABILITIES = [
+  'Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Supabase', 'Three.js',
+  'React Native', 'Python', 'Figma', 'Vercel', 'GraphQL',
+] as const;
+
+export const ABOUT_VALUES = [
+  {
+    title: 'Clarity before craft',
+    description: 'We solve the right problem first. Visual decisions follow a clear understanding of the goal.',
+  },
+  {
+    title: 'Built to be maintained',
+    description: 'Clean structure, useful documentation and sensible defaults are part of the deliverable.',
+  },
+  {
+    title: 'Evidence over theatre',
+    description: 'We measure what matters and avoid claims we cannot substantiate.',
+  },
+  {
+    title: 'Respect for the people using it',
+    description: 'Accessibility, privacy and performance are design requirements, not an afterthought.',
+  },
+] as const;

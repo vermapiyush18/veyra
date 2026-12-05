@@ -1,0 +1,53 @@
+import { NextResponse, type NextRequest } from 'next/server';
+import { getServerSupabase } from '@/lib/supabase/server';
+import { isSupabaseConfigured } from '@/lib/env';
+import { safeNextPath } from '@/lib/utils';
+
+export async function GET(request: NextRequest) {
+  const { searchParams, origin } = request.nextUrl;
+  const code = searchParams.get('code');
+  const nextParam = searchParams.get('next');
+  const next = safeNextPath(nextParam, '/client') ?? safeNextPath(nextParam, '/admin') ?? safeNextPath(nextParam, '/login') ?? '/';
+  const loginPath = next.startsWith('/admin') ? '/admin/login' : '/login';
+
+  if (!isSupabaseConfigured()) {
+    return NextResponse.redirect(`${origin}${loginPath}?error=not-configured`);
+  }
+
+  if (!code) {
+    return NextResponse.redirect(`${origin}${loginPath}?error=missing-code`);
+  }
+
+  const supabase = await getServerSupabase();
+  if (!supabase) return NextResponse.redirect(`${origin}${loginPath}?error=unavailable`);
+
+  const { error } = await supabase.auth.exchangeCodeForSession(code);
+  if (error) return NextResponse.redirect(`${origin}${loginPath}?error=auth-failed`);
+
+  const { data: userData } = await supabase.auth.getUser();
+  const user = userData.user;
+  if (!user) return NextResponse.redirect(`${origin}${loginPath}?error=auth-failed`);
+
+  const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle();
+  const role = profile?.role ?? 'viewer';
+
+  if (next.startsWith('/admin')) {
+    if (role !== 'admin' && role !== 'editor') {
+      const url = new URL('/admin/login', origin);
+      url.searchParams.set('error', 'unauthorized');
+      return NextResponse.redirect(url);
+    }
+    return NextResponse.redirect(`${origin}${next}`);
+  }
+
+  if (next.startsWith('/client')) {
+    if (role === 'client') return NextResponse.redirect(`${origin}${next}`);
+    const url = new URL('/login', origin);
+    url.searchParams.set('error', role === 'viewer' ? 'workspace-pending' : 'unauthorized');
+    return NextResponse.redirect(url);
+  }
+
+  if (role === 'admin' || role === 'editor') return NextResponse.redirect(`${origin}/admin`);
+  if (role === 'client') return NextResponse.redirect(`${origin}/client/conversations`);
+  return NextResponse.redirect(`${origin}/?auth=signed-in`);
+}
