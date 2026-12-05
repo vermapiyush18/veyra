@@ -36,7 +36,7 @@
     "react-hook-form": "7.92.0",
     "sanitize-html": "2.18.2",
     "server-only": "0.0.1",
-    "tailwind-merge": "2.6.0",
+    "tailwind-merge": "3.7.3",
     "three": "0.171.0",
     "zod": "4.6.7"
   },
