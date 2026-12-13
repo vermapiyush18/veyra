@@ -88,35 +88,35 @@ export function DataRequestForm() {
   }
 
   return (
-    <form onSubmit={(event) => void onSubmit(event)} noValidate className="surface-card p-6 md:p-9">
+    <form onSubmit={(event) => void onSubmit(event)} noValidate className="border border-[color:var(--line)] bg-obsidian p-6 md:p-9">
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="email" className="field-label">Email <span aria-hidden="true" className="text-electric-300">*</span></label>
+          <label htmlFor="email" className="field-label">Email <span aria-hidden="true" className="text-ember-300">*</span></label>
           <input id="email" type="email" autoComplete="email" className="field" required aria-required aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined} {...register('email')} />
           {errors.email && <p id="email-error" role="alert" className="mt-2 text-xs text-rose-300">{errors.email.message}</p>}
         </div>
         <div>
-          <label htmlFor="request_type" className="field-label">Request type <span aria-hidden="true" className="text-electric-300">*</span></label>
+          <label htmlFor="request_type" className="field-label">Request type <span aria-hidden="true" className="text-ember-300">*</span></label>
           <select id="request_type" className="field" required aria-required {...register('request_type')}>
             {TYPES.map((type) => <option key={type.value} value={type.value}>{type.label}</option>)}
           </select>
         </div>
       </div>
       <div className="mt-6">
-        <label htmlFor="details" className="field-label">Details <span aria-hidden="true" className="text-electric-300">*</span></label>
+        <label htmlFor="details" className="field-label">Details <span aria-hidden="true" className="text-ember-300">*</span></label>
         <textarea id="details" rows={7} className="field min-h-[180px] resize-y" placeholder="Describe the request and include enough detail to identify the relevant information." required aria-required aria-invalid={Boolean(errors.details)} aria-describedby={errors.details ? 'details-error' : undefined} {...register('details')} />
         {errors.details && <p id="details-error" role="alert" className="mt-2 text-xs text-rose-300">{errors.details.message}</p>}
       </div>
       {error && <p role="alert" className="mt-5 text-sm text-rose-300">{error}</p>}
       {notice && <p role="status" className="mt-5 text-sm text-emerald-300">{notice}</p>}
       {submission && (
-        <div className="mt-6 rounded-xl border border-white/10 bg-white/[0.03] p-4">
-          <p className="text-xs uppercase tracking-[0.14em] text-chrome-500">Track this request</p>
-          <p className="mt-2 text-sm text-chrome-300">Reference: <span className="font-mono text-white">{submission.reference}</span></p>
-          <p className="mt-2 text-sm text-chrome-300">Private status token: <span className="break-all font-mono text-white">{submission.token}</span></p>
-          <p className="mt-2 text-xs text-chrome-500">Keep this token private. It is required to check progress and is not included in the owner notification email.</p>
-          <button type="button" onClick={() => void checkStatus()} className="mt-3 text-sm text-electric-300 hover:text-white">Check status</button>
-          {status && <p role="status" className="mt-3 text-sm text-chrome-300">{status}</p>}
+        <div className="mt-6 rounded-[2px] border border-[color:var(--line)] bg-bone/[0.04] p-4">
+          <p className="text-xs uppercase tracking-[0.14em] text-mercury-500">Track this request</p>
+          <p className="mt-2 text-sm text-mercury-300">Reference: <span className="font-mono text-bone">{submission.reference}</span></p>
+          <p className="mt-2 text-sm text-mercury-300">Private status token: <span className="break-all font-mono text-bone">{submission.token}</span></p>
+          <p className="mt-2 text-xs text-mercury-500">Keep this token private. It is required to check progress and is not included in the owner notification email.</p>
+          <button type="button" onClick={() => void checkStatus()} className="mt-3 text-sm text-ember-300 hover:text-bone">Check status</button>
+          {status && <p role="status" className="mt-3 text-sm text-mercury-300">{status}</p>}
         </div>
       )}
       <div className="mt-8 flex justify-end">

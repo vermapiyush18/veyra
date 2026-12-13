@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
   return createMetadata(settings, {
     title: 'Sign in',
-    description: 'Sign in or create an account for VEYRA STUDIO.',
+    description: 'Sign in to your VEYRA STUDIO account.',
     path: '/login',
     noIndex: true,
   });
@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<main className="flex min-h-screen items-center justify-center text-sm text-chrome-400">Loading…</main>}>
+    <Suspense fallback={<main className="flex min-h-screen items-center justify-center text-sm text-ash">Loading…</main>}>
       <LoginPageClient />
     </Suspense>
   );

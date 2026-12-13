@@ -31,7 +31,7 @@ function ServiceCell({ inquiry }: { inquiry: Inquiry }) {
     <>
       <p>{display.service}</p>
       {display.detail && (
-        <p className="mt-1 max-w-[240px] truncate text-xs text-chrome-500" title={display.detail}>{display.detail}</p>
+        <p className="mt-1 max-w-[240px] truncate text-xs text-mercury-500" title={display.detail}>{display.detail}</p>
       )}
     </>
   );
@@ -225,7 +225,7 @@ export function InquiryManager({ role, initialInquiryId }: { role: string; initi
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center">
         <label className="relative max-w-sm flex-1">
           <span className="sr-only">Search inquiries</span>
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-chrome-500" aria-hidden />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mercury-500" aria-hidden />
           <input className="field !pl-10" placeholder="Search inquiries" value={search} onChange={(event) => setSearch(event.target.value)} />
         </label>
         <select className="field sm:w-52" aria-label="Filter by status" value={status} onChange={(event) => setStatus(event.target.value)}>
@@ -243,27 +243,27 @@ export function InquiryManager({ role, initialInquiryId }: { role: string; initi
       {error && <p role="alert" className="mb-4 rounded-lg border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-200">{error}</p>}
 
       <AdminCard className="overflow-hidden">
-        {loading ? <p className="p-8 text-sm text-chrome-400">Loading inquiries…</p>
+        {loading ? <p className="p-8 text-sm text-ash">Loading inquiries…</p>
           : filtered.length === 0 ? <div className="p-6"><EmptyAdmin title="No inquiries found" description="Project inquiries will appear here when visitors submit the contact form." /></div> : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1000px] text-left text-sm">
-              <thead className="border-b border-white/[0.07] text-[0.65rem] uppercase tracking-[0.14em] text-chrome-500">
+              <thead className="border-b border-[color:var(--line)] text-[0.65rem] uppercase tracking-[0.14em] text-mercury-500">
                 <tr><th className="px-5 py-3.5 font-medium">Contact</th><th className="px-5 py-3.5 font-medium">Request type</th><th className="px-5 py-3.5 font-medium">Service</th><th className="px-5 py-3.5 font-medium">Budget</th><th className="px-5 py-3.5 font-medium">Priority</th><th className="px-5 py-3.5 font-medium">Status</th><th className="px-5 py-3.5 font-medium">Received</th><th className="px-5 py-3.5 text-right font-medium">Actions</th></tr>
               </thead>
               <tbody className="divide-y divide-white/[0.05]">
                 {filtered.map((item) => (
                   <tr key={text(item.id)} className="hover:bg-white/[0.02]">
-                    <td className="px-5 py-4"><p className="text-chrome-100">{text(item.full_name)}</p><p className="mt-1 text-xs text-chrome-500">{text(item.email)}</p></td>
-                    <td className="px-5 py-4 text-chrome-400">{requestTypeLabel(text(item.source), text(item.service))}</td>
-                    <td className="px-5 py-4 text-chrome-400"><ServiceCell inquiry={item} /></td>
-                    <td className="px-5 py-4 text-chrome-400">{text(item.budget) || '—'}</td>
-                    <td className="px-5 py-4"><span className={`text-xs uppercase tracking-wide ${text(item.priority ?? 'normal') === 'urgent' ? 'text-rose-300' : 'text-chrome-400'}`}>{text(item.priority ?? 'normal')}</span></td>
+                    <td className="px-5 py-4"><p className="text-bone">{text(item.full_name)}</p><p className="mt-1 text-xs text-mercury-500">{text(item.email)}</p></td>
+                    <td className="px-5 py-4 text-ash">{requestTypeLabel(text(item.source), text(item.service))}</td>
+                    <td className="px-5 py-4 text-ash"><ServiceCell inquiry={item} /></td>
+                    <td className="px-5 py-4 text-ash">{text(item.budget) || '—'}</td>
+                    <td className="px-5 py-4"><span className={`text-xs uppercase tracking-wide ${text(item.priority ?? 'normal') === 'urgent' ? 'text-rose-300' : 'text-ash'}`}>{text(item.priority ?? 'normal')}</span></td>
                     <td className="px-5 py-4"><StatusBadge value={text(item.status)} /></td>
-                    <td className="px-5 py-4 text-xs text-chrome-500">{text(item.created_at).slice(0, 10)}</td>
+                    <td className="px-5 py-4 text-xs text-mercury-500">{text(item.created_at).slice(0, 10)}</td>
                     <td className="px-5 py-4">
                       <div className="flex justify-end gap-1">
-                        <button type="button" onClick={() => void open(item)} className="rounded-md p-2 text-chrome-400 hover:text-white" aria-label="View inquiry"><Eye className="h-3.5 w-3.5" /></button>
-                        {role === 'admin' && <button type="button" onClick={() => setDeleting(item)} className="rounded-md p-2 text-chrome-500 hover:text-red-300" aria-label="Delete inquiry"><Trash2 className="h-3.5 w-3.5" /></button>}
+                        <button type="button" onClick={() => void open(item)} className="rounded-md p-2 text-ash hover:text-bone" aria-label="View inquiry"><Eye className="h-3.5 w-3.5" /></button>
+                        {role === 'admin' && <button type="button" onClick={() => setDeleting(item)} className="rounded-md p-2 text-mercury-500 hover:text-red-300" aria-label="Delete inquiry"><Trash2 className="h-3.5 w-3.5" /></button>}
                       </div>
                     </td>
                   </tr>
@@ -279,45 +279,45 @@ export function InquiryManager({ role, initialInquiryId }: { role: string; initi
           <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
             <div className="space-y-5 text-sm">
               <div className="grid gap-4 sm:grid-cols-2">
-                <div><p className="field-label">Name</p><p className="text-chrome-200">{text(selected.full_name)}</p></div>
-                <div><p className="field-label">Email</p><a className="break-all text-electric-300" href={`mailto:${text(selected.email)}`}>{text(selected.email)}</a></div>
-                <div><p className="field-label">Request type</p><p className="text-chrome-200">{selectedRequestType}</p></div>
-                <div><p className="field-label">Service</p><p className="text-chrome-200">{selectedServiceDisplay?.service ?? '—'}</p></div>
+                <div><p className="field-label">Name</p><p className="text-mercury-200">{text(selected.full_name)}</p></div>
+                <div><p className="field-label">Email</p><a className="break-all text-ember-300" href={`mailto:${text(selected.email)}`}>{text(selected.email)}</a></div>
+                <div><p className="field-label">Request type</p><p className="text-mercury-200">{selectedRequestType}</p></div>
+                <div><p className="field-label">Service</p><p className="text-mercury-200">{selectedServiceDisplay?.service ?? '—'}</p></div>
                 {selectedServiceDisplay?.detail && (
                   <div className="sm:col-span-2">
                     <p className="field-label">Custom requirement</p>
-                    <p className="whitespace-pre-wrap leading-relaxed text-chrome-300">{selectedServiceDisplay.detail}</p>
+                    <p className="whitespace-pre-wrap leading-relaxed text-mercury-300">{selectedServiceDisplay.detail}</p>
                   </div>
                 )}
-                <div><p className="field-label">Phone</p><p className="text-chrome-200">{text(selected.phone) || '—'}</p></div>
-                <div><p className="field-label">Company</p><p className="text-chrome-200">{text(selected.company) || '—'}</p></div>
-                <div><p className="field-label">Budget</p><p className="text-chrome-200">{text(selected.budget) || '—'}</p></div>
-                <div><p className="field-label">Timeline</p><p className="text-chrome-200">{text(selected.timeline) || '—'}</p></div>
+                <div><p className="field-label">Phone</p><p className="text-mercury-200">{text(selected.phone) || '—'}</p></div>
+                <div><p className="field-label">Company</p><p className="text-mercury-200">{text(selected.company) || '—'}</p></div>
+                <div><p className="field-label">Budget</p><p className="text-mercury-200">{text(selected.budget) || '—'}</p></div>
+                <div><p className="field-label">Timeline</p><p className="text-mercury-200">{text(selected.timeline) || '—'}</p></div>
               </div>
-              <div><p className="field-label">Description</p><p className="whitespace-pre-wrap leading-relaxed text-chrome-300">{text(selected.project_description)}</p></div>
-              {text(selected.additional_message) && <div><p className="field-label">Additional message</p><p className="whitespace-pre-wrap leading-relaxed text-chrome-300">{text(selected.additional_message)}</p></div>}
-              {referenceUrl && <div><p className="field-label">Reference URL</p><a href={referenceUrl} target="_blank" rel="noopener noreferrer" className="break-all text-electric-300">{referenceUrl}</a></div>}
+              <div><p className="field-label">Description</p><p className="whitespace-pre-wrap leading-relaxed text-mercury-300">{text(selected.project_description)}</p></div>
+              {text(selected.additional_message) && <div><p className="field-label">Additional message</p><p className="whitespace-pre-wrap leading-relaxed text-mercury-300">{text(selected.additional_message)}</p></div>}
+              {referenceUrl && <div><p className="field-label">Reference URL</p><a href={referenceUrl} target="_blank" rel="noopener noreferrer" className="break-all text-ember-300">{referenceUrl}</a></div>}
               <div>
                 <p className="field-label">Attachments</p>
                 {attachmentsError ? (
                   <p role="alert" className="rounded-lg border border-red-400/20 bg-red-400/10 px-3 py-2 text-xs text-red-200">{attachmentsError}</p>
                 ) : attachments.length === 0 ? (
-                  <p className="text-xs text-chrome-500">No files uploaded.</p>
+                  <p className="text-xs text-mercury-500">No files uploaded.</p>
                 ) : (
                   <ul className="space-y-2">
                     {attachments.map((attachment) => (
-                      <li key={attachment.id} className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.07] bg-ink-900 px-3 py-2 text-xs text-chrome-300">
+                      <li key={attachment.id} className="flex items-center justify-between gap-3 rounded-lg border border-[color:var(--line)] bg-ink-900 px-3 py-2 text-xs text-mercury-300">
                         <span className="flex min-w-0 items-center gap-2">
-                          <Paperclip className="h-3.5 w-3.5 shrink-0 text-chrome-500" aria-hidden />
+                          <Paperclip className="h-3.5 w-3.5 shrink-0 text-mercury-500" aria-hidden />
                           <span className="truncate" title={attachment.file_name}>{attachment.file_name}</span>
-                          <span className="shrink-0 text-chrome-500">{formatBytes(attachment.size_bytes)}</span>
+                          <span className="shrink-0 text-mercury-500">{formatBytes(attachment.size_bytes)}</span>
                         </span>
                         {attachment.url ? (
-                          <a href={attachment.url} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1 text-electric-300 hover:text-white" aria-label={`Download ${attachment.file_name}`}>
+                          <a href={attachment.url} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1 text-ember-300 hover:text-bone" aria-label={`Download ${attachment.file_name}`}>
                             <Download className="h-3.5 w-3.5" aria-hidden /> Download
                           </a>
                         ) : (
-                          <span className="shrink-0 text-chrome-500">Link unavailable</span>
+                          <span className="shrink-0 text-mercury-500">Link unavailable</span>
                         )}
                       </li>
                     ))}
@@ -326,7 +326,7 @@ export function InquiryManager({ role, initialInquiryId }: { role: string; initi
               </div>
             </div>
 
-            <div className="space-y-5 border-t border-white/[0.07] pt-6 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+            <div className="space-y-5 border-t border-[color:var(--line)] pt-6 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
               <div>
                 <label htmlFor="inquiry-status" className="field-label">Status</label>
                 <select id="inquiry-status" className="field" value={text(selected.status)} disabled={busy} onChange={(event) => void updateStatus(event.target.value)}>
@@ -343,24 +343,24 @@ export function InquiryManager({ role, initialInquiryId }: { role: string; initi
                 <p className="field-label">Internal notes</p>
                 <div className="space-y-2">
                   {notes.map((note) => (
-                    <div key={text(note.id)} className="rounded-lg border border-white/[0.07] bg-ink-900 p-3 text-xs text-chrome-300">
+                    <div key={text(note.id)} className="rounded-lg border border-[color:var(--line)] bg-ink-900 p-3 text-xs text-mercury-300">
                       {editingNote?.id === text(note.id) ? (
                         <>
                           <textarea className="field resize-y" rows={3} value={editingNote.note} disabled={busy} onChange={(event) => setEditingNote({ ...editingNote, note: event.target.value })} aria-label="Edit internal note" />
                           <div className="mt-2 flex gap-2">
                             <button type="button" className="btn-secondary !py-1.5 text-[0.65rem]" disabled={busy || !editingNote.note.trim()} onClick={() => void saveNote()}>Save</button>
-                            <button type="button" className="rounded-md px-2 text-[0.65rem] text-chrome-400 hover:text-white" disabled={busy} onClick={() => setEditingNote(null)}>Cancel</button>
+                            <button type="button" className="rounded-md px-2 text-[0.65rem] text-ash hover:text-bone" disabled={busy} onClick={() => setEditingNote(null)}>Cancel</button>
                           </div>
                         </>
                       ) : (
                         <>
                           <p className="whitespace-pre-wrap">{text(note.note)}</p>
                           <div className="mt-2 flex items-center justify-between gap-2">
-                            <p className="text-chrome-500">{text(note.created_at).slice(0, 16).replace('T', ' ')}</p>
+                            <p className="text-mercury-500">{text(note.created_at).slice(0, 16).replace('T', ' ')}</p>
                             {role === 'admin' && (
                               <div className="flex gap-1">
-                                <button type="button" disabled={busy} onClick={() => setEditingNote({ id: text(note.id), note: text(note.note) })} className="rounded-md p-1.5 text-chrome-500 hover:text-white" aria-label="Edit note"><Pencil className="h-3 w-3" /></button>
-                                <button type="button" disabled={busy} onClick={() => setDeletingNoteId(text(note.id))} className="rounded-md p-1.5 text-chrome-500 hover:text-red-300" aria-label="Delete note"><Trash2 className="h-3 w-3" /></button>
+                                <button type="button" disabled={busy} onClick={() => setEditingNote({ id: text(note.id), note: text(note.note) })} className="rounded-md p-1.5 text-mercury-500 hover:text-bone" aria-label="Edit note"><Pencil className="h-3 w-3" /></button>
+                                <button type="button" disabled={busy} onClick={() => setDeletingNoteId(text(note.id))} className="rounded-md p-1.5 text-mercury-500 hover:text-red-300" aria-label="Delete note"><Trash2 className="h-3 w-3" /></button>
                               </div>
                             )}
                           </div>
@@ -368,7 +368,7 @@ export function InquiryManager({ role, initialInquiryId }: { role: string; initi
                       )}
                     </div>
                   ))}
-                  {notes.length === 0 && <p className="text-xs text-chrome-500">No notes yet.</p>}
+                  {notes.length === 0 && <p className="text-xs text-mercury-500">No notes yet.</p>}
                 </div>
                 <textarea className="field mt-3 resize-y" rows={3} placeholder="Add an internal note" value={noteText} onChange={(event) => setNoteText(event.target.value)} aria-label="Internal note" />
                 <button type="button" className="btn-secondary mt-3 w-full !py-2 text-xs" disabled={busy || !noteText.trim()} onClick={() => void addNote()}>Add note</button>

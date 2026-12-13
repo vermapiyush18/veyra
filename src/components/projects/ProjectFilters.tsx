@@ -79,12 +79,12 @@ export function ProjectFilters({ projects, categories, technologies }: ProjectFi
 
   return (
     <>
-      <div className="surface-card mb-10 p-5 md:p-7">
+      <div className="mb-10 border-y border-[color:var(--line)] py-6 md:py-7">
         <div className="grid gap-5 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end">
           <div className="min-w-0">
             <label htmlFor="project-search" className="field-label">Search projects</label>
             <div className="relative min-w-0">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-chrome-500" aria-hidden />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-mercury-500" aria-hidden />
               <input
                 id="project-search"
                 type="search"
@@ -127,8 +127,8 @@ export function ProjectFilters({ projects, categories, technologies }: ProjectFi
             Clear filters
           </Button>
         </div>
-        <p className="mt-6 text-sm text-chrome-400" aria-live="polite" aria-atomic="true">
-          Showing <span className="text-white">{filtered.length}</span> of {projects.length} published projects
+        <p className="mt-6 text-sm text-ash" aria-live="polite" aria-atomic="true">
+          Showing <span className="text-bone">{filtered.length}</span> of {projects.length} published projects
         </p>
       </div>
 
@@ -141,7 +141,7 @@ export function ProjectFilters({ projects, categories, technologies }: ProjectFi
               initial={{ opacity: 0, y: reduced ? 0 : 18, scale: reduced ? 1 : 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: reduced ? 0 : -12, scale: reduced ? 1 : 0.98 }}
-              transition={{ duration: reduced ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: reduced ? 0 : 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="min-w-0"
             >
               <ProjectCard project={project} index={index} />

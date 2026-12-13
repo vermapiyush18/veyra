@@ -39,13 +39,13 @@ export function ActivityLog() {
     <AdminCard className="overflow-hidden">
       {error && <p role="alert" className="border-b border-red-400/20 bg-red-400/10 px-5 py-3 text-sm text-red-200">{error}</p>}
       {loading ? (
-        <p className="p-8 text-sm text-chrome-400">Loading activity…</p>
+        <p className="p-8 text-sm text-ash">Loading activity…</p>
       ) : rows.length === 0 ? (
         <div className="p-6"><EmptyAdmin title="No activity recorded" description="Admin changes and conversation events will appear here after they happen." /></div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-left text-sm">
-            <thead className="border-b border-white/[0.07] text-[0.65rem] uppercase tracking-[0.14em] text-chrome-500">
+            <thead className="border-b border-[color:var(--line)] text-[0.65rem] uppercase tracking-[0.14em] text-mercury-500">
               <tr>
                 <th className="px-5 py-3.5 font-medium">When</th>
                 <th className="px-5 py-3.5 font-medium">Action</th>
@@ -55,11 +55,11 @@ export function ActivityLog() {
             </thead>
             <tbody className="divide-y divide-white/[0.05]">
               {rows.map((row) => (
-                <tr key={row.id} className="text-chrome-300">
+                <tr key={row.id} className="text-mercury-300">
                   <td className="px-5 py-4">{formatDate(row.created_at)}</td>
-                  <td className="px-5 py-4 text-white">{row.action}</td>
+                  <td className="px-5 py-4 text-bone">{row.action}</td>
                   <td className="px-5 py-4">{row.resource}</td>
-                  <td className="px-5 py-4 font-mono text-xs text-chrome-500">{row.resource_id ?? '—'}</td>
+                  <td className="px-5 py-4 font-mono text-xs text-mercury-500">{row.resource_id ?? '—'}</td>
                 </tr>
               ))}
             </tbody>

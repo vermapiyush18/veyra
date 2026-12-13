@@ -15,7 +15,6 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
   let refreshedCookies: Array<{ name: string; value: string; options: CookieOptions }> = [];
   const path = request.nextUrl.pathname;
   const isPathIn = (prefix: string) => path === prefix || path.startsWith(`${prefix}/`);
-  const isPrivatePath = isPathIn('/admin') || isPathIn('/client') || isPathIn('/auth');
   const isApiRoute = path === '/api' || path.startsWith('/api/');
   const isAuthPage =
     path === '/login' ||
@@ -23,13 +22,15 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
     path === '/client/login' ||
     path === '/admin/login' ||
     path === '/admin/reset-password';
-  const isOpenPage =
-    path === '/welcome' ||
-    path === '/auth' ||
-    path.startsWith('/auth/') ||
-    path === '/robots.txt' ||
-    path === '/sitemap.xml';
-  const isGatedPage = !isApiRoute && !isAuthPage && !isOpenPage;
+  const isPrivatePath =
+    isPathIn('/admin') ||
+    isPathIn('/client') ||
+    isPathIn('/auth') ||
+    isPathIn('/profile');
+  const isProtectedPath =
+    !isApiRoute &&
+    !isAuthPage &&
+    (isPathIn('/admin') || isPathIn('/client') || isPathIn('/profile'));
 
   const applyRefreshedCookies = (target: NextResponse): NextResponse => {
     refreshedCookies.forEach(({ name, value, options }) => target.cookies.set(name, value, options));
@@ -51,7 +52,7 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
   };
 
   if (!isSupabaseConfigured()) {
-    return isGatedPage ? redirectToWelcome() : isPrivatePath ? withNoIndex(response) : response;
+    return isProtectedPath ? redirectToWelcome() : isPrivatePath ? withNoIndex(response) : response;
   }
 
   const supabase = createServerClient<Database>(supabaseConfig.url!, supabaseConfig.anonKey!, {
@@ -82,7 +83,7 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
   const isStudioRole = (role: string | null) => role === 'admin' || role === 'editor';
   const isClientRole = (role: string | null) => role === 'client';
 
-  if (!user && isGatedPage) return redirectToWelcome();
+  if (!user && isProtectedPath) return redirectToWelcome();
   if (user && path === '/welcome') return redirectTo('/');
 
   const isResetRequest = path === '/login' && request.nextUrl.searchParams.get('mode') === 'reset';

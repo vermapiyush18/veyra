@@ -170,19 +170,19 @@ export function ContactForm({
 
   if (status === 'success') {
     return (
-      <div className="surface-card p-8 md:p-10" role="status">
+      <div className="border border-[color:var(--line)] bg-obsidian p-8 md:p-10" role="status">
         <p className="eyebrow mb-6">Submitted</p>
-        <h3 className="font-display text-2xl text-white">Thank you. Your inquiry has been submitted.</h3>
-        <p className="mt-4 text-sm leading-relaxed text-chrome-400">
+        <h3 className="font-display text-2xl text-bone">Thank you. Your inquiry has been submitted.</h3>
+        <p className="mt-4 text-sm leading-relaxed text-ash">
           {consultation
             ? 'Your consultation request has been received.'
             : 'Your project inquiry has been received.'}{' '}
           The studio has the details you provided.
         </p>
         {inquiryId && uploadToken && (
-          <div className="mt-7 rounded-xl border border-white/[0.08] bg-ink-900/60 p-5">
+          <div className="mt-7 rounded-[2px] border border-[color:var(--line)] bg-void/60 p-5">
             <p className="field-label mb-3">Attach a file (optional)</p>
-            <p className="mb-4 text-xs leading-relaxed text-chrome-500">PDF, text, CSV or image files up to 10 MB are stored privately with the inquiry.</p>
+            <p className="mb-4 text-xs leading-relaxed text-mercury-500">PDF, text, CSV or image files up to 10 MB are stored privately with the inquiry.</p>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <label className="btn-secondary cursor-pointer !py-2.5 text-xs">
                 <input
@@ -201,7 +201,7 @@ export function ContactForm({
                 {attachmentBusy ? 'Attaching…' : 'Attach file'}
               </button>
             </div>
-            {attachmentMessage && <p role="status" className="mt-3 text-xs text-electric-200">{attachmentMessage}</p>}
+            {attachmentMessage && <p role="status" className="mt-3 text-xs text-ember-200">{attachmentMessage}</p>}
           </div>
         )}
         <button
@@ -226,7 +226,7 @@ export function ContactForm({
   const customRequirementField = register('custom_requirement');
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-busy={isSubmitting} className="surface-card p-6 md:p-9">
+    <form onSubmit={onSubmit} noValidate aria-busy={isSubmitting} className="border border-[color:var(--line)] bg-obsidian p-6 md:p-9">
       <div className="mb-9" role="group" aria-label="Request type">
         <p className="field-label mb-3">Request type</p>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -247,7 +247,7 @@ export function ContactForm({
             Consultation request
           </button>
         </div>
-        <p className="mt-4 text-sm leading-relaxed text-chrome-400" aria-live="polite">
+        <p className="mt-4 text-sm leading-relaxed text-ash" aria-live="polite">
           {consultation
             ? 'Consultation requests are reviewed by the studio first; the conversation is then arranged by email or phone.'
             : 'Describe the project, the goal and the constraints you already know.'}
@@ -255,13 +255,13 @@ export function ContactForm({
       </div>
 
       <div className="mb-6 space-y-3">
-        {isSubmitting && <p role="status" className="text-sm text-electric-200">Submitting your inquiry…</p>}
+        {isSubmitting && <p role="status" className="text-sm text-ember-200">Submitting your inquiry…</p>}
         {status === 'error' && <p role="alert" className="text-sm text-rose-300">{apiError}</p>}
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="full_name" className="field-label">Full name <span aria-hidden="true" className="text-electric-300">*</span></label>
+          <label htmlFor="full_name" className="field-label">Full name <span aria-hidden="true" className="text-ember-300">*</span></label>
           <input
             id="full_name"
             type="text"
@@ -277,7 +277,7 @@ export function ContactForm({
           <FieldMessage id="full_name-error" message={errors.full_name?.message} />
         </div>
         <div>
-          <label htmlFor="email" className="field-label">Email address <span aria-hidden="true" className="text-electric-300">*</span></label>
+          <label htmlFor="email" className="field-label">Email address <span aria-hidden="true" className="text-ember-300">*</span></label>
           <input
             id="email"
             type="email"
@@ -295,7 +295,7 @@ export function ContactForm({
       </div>
 
       <div className="mt-6">
-        <label htmlFor="service" className="field-label">Service required <span aria-hidden="true" className="text-electric-300">*</span></label>
+        <label htmlFor="service" className="field-label">Service required <span aria-hidden="true" className="text-ember-300">*</span></label>
         <select
           id="service"
           className="field service-select"
@@ -322,12 +322,12 @@ export function ContactForm({
             </optgroup>
           ))}
         </select>
-        <p id="service-hint" className="mt-2 text-xs text-chrome-500">Choose the closest match, or select Other to describe your requirement.</p>
+        <p id="service-hint" className="mt-2 text-xs text-mercury-500">Choose the closest match, or select Other to describe your requirement.</p>
         <FieldMessage id="service-error" message={errors.service?.message} />
 
         {showCustomRequirement && (
-          <div className="service-other-field mt-4 rounded-xl border border-electric-400/20 bg-electric-400/[0.04] p-4">
-            <label htmlFor="custom_requirement" className="field-label !text-electric-300">
+          <div className="service-other-field mt-4 rounded-[2px] border border-ember-400/20 bg-ember-400/[0.04] p-4">
+            <label htmlFor="custom_requirement" className="field-label !text-ember-300">
               Please Specify Your Requirement
             </label>
             <textarea
@@ -343,7 +343,7 @@ export function ContactForm({
               defaultValue={initialCustomRequirement}
               {...customRequirementField}
             />
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-chrome-500">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-mercury-500">
               <p id="custom_requirement-hint">Minimum {CUSTOM_REQUIREMENT_MIN} characters. Maximum {CUSTOM_REQUIREMENT_MAX}.</p>
               <p className="mono-label" aria-live="polite">{customRequirementValue.length}/{CUSTOM_REQUIREMENT_MAX}</p>
             </div>
@@ -354,7 +354,7 @@ export function ContactForm({
 
       <div className="mt-6">
         <label htmlFor="project_description" className="field-label">
-          Tell us about your project <span aria-hidden="true" className="text-electric-300">*</span>
+          Tell us about your project <span aria-hidden="true" className="text-ember-300">*</span>
         </label>
         <textarea
           id="project_description"
@@ -367,16 +367,16 @@ export function ContactForm({
           aria-describedby={errors.project_description ? 'project_description-hint project_description-error' : 'project_description-hint'}
           {...register('project_description')}
         />
-        <p id="project_description-hint" className="mt-2 text-xs text-chrome-500">Please include at least 20 characters.</p>
+        <p id="project_description-hint" className="mt-2 text-xs text-mercury-500">Please include at least 20 characters.</p>
         <FieldMessage id="project_description-error" message={errors.project_description?.message} />
       </div>
 
       <div className="mt-6">
-        <label htmlFor="privacy_consent" className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-chrome-300">
+        <label htmlFor="privacy_consent" className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-mercury-300">
           <input
             id="privacy_consent"
             type="checkbox"
-            className="mt-1 h-4 w-4 shrink-0 rounded border-white/20 bg-ink-900 accent-electric-400"
+            className="mt-1 h-4 w-4 shrink-0 rounded-[2px] border-[color:var(--line-strong)] bg-void accent-ember-400"
             required
             aria-required
             aria-invalid={Boolean(errors.privacy_consent)}
@@ -384,8 +384,8 @@ export function ContactForm({
             {...register('privacy_consent')}
           />
           <span>
-            I agree to the <a href="/privacy" className="text-electric-200 underline decoration-electric-400/40 underline-offset-4 transition-colors hover:text-white">Privacy Policy</a>.
-            <span aria-hidden="true" className="text-electric-300"> *</span>
+            I agree to the <a href="/privacy" className="text-ember-200 underline decoration-ember-400/40 underline-offset-4 transition-colors hover:text-bone">Privacy Policy</a>.
+            <span aria-hidden="true" className="text-ember-300"> *</span>
           </span>
         </label>
         <FieldMessage id="privacy_consent-error" message={errors.privacy_consent?.message} />
@@ -393,8 +393,8 @@ export function ContactForm({
 
       <input {...register('website')} type="text" tabIndex={-1} aria-hidden="true" autoComplete="off" className="sr-only" />
 
-      <div className="mt-9 flex flex-col gap-5 border-t border-white/[0.08] pt-7 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-sm text-xs leading-relaxed text-chrome-500">
+      <div className="mt-9 flex flex-col gap-5 border-t border-[color:var(--line)] pt-7 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-sm text-xs leading-relaxed text-mercury-500">
           Share the essentials now; the studio will follow up if anything else is needed.
         </p>
         <button type="submit" disabled={isSubmitting} className="btn-primary shrink-0">

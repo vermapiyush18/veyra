@@ -56,14 +56,14 @@ export function AdminShell({ children, email, role }: { children: React.ReactNod
 
   const sidebar = (
     <div className="flex h-full flex-col bg-ink-950">
-      <div className="flex h-[76px] items-center border-b border-white/[0.07] px-6">
+      <div className="flex h-[76px] items-center border-b border-[color:var(--line)] px-6">
         <Link href="/admin" onClick={() => setOpen(false)} aria-label="Admin overview">
           <Logo markClassName="h-8 w-8" />
         </Link>
-        <span className="ml-auto rounded-full border border-electric-400/25 bg-electric-400/10 px-2.5 py-1 text-[0.6rem] uppercase tracking-[0.14em] text-electric-300">{role === 'admin' ? 'Admin' : 'Editor'}</span>
+        <span className="ml-auto rounded-full border border-ember-400/25 bg-ember-400/10 px-2.5 py-1 text-[0.6rem] uppercase tracking-[0.14em] text-ember-300">{role === 'admin' ? 'Admin' : 'Editor'}</span>
       </div>
       <nav aria-label="Admin navigation" className="flex-1 overflow-y-auto px-3 py-5">
-        <p className="mb-3 px-3 text-[0.6rem] uppercase tracking-[0.22em] text-chrome-500">Workspace</p>
+        <p className="mb-3 px-3 text-[0.6rem] uppercase tracking-[0.22em] text-mercury-500">Workspace</p>
         <ul className="space-y-1">
           {NAV.filter((item) => !item.adminOnly || role === 'admin').map((item) => {
             const active = pathname === item.href || (item.href !== '/admin' && pathname.startsWith(item.href));
@@ -76,7 +76,7 @@ export function AdminShell({ children, email, role }: { children: React.ReactNod
                   aria-current={active ? 'page' : undefined}
                   className={cn(
                     'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors',
-                    active ? 'bg-white/[0.07] text-white' : 'text-chrome-400 hover:bg-white/[0.04] hover:text-chrome-100',
+                    active ? 'bg-white/[0.07] text-bone' : 'text-ash hover:bg-white/[0.04] hover:text-bone',
                   )}
                 >
                   <Icon className="h-4 w-4" aria-hidden />
@@ -87,9 +87,9 @@ export function AdminShell({ children, email, role }: { children: React.ReactNod
           })}
         </ul>
       </nav>
-      <div className="border-t border-white/[0.07] p-4">
-        <div className="mb-3 truncate text-xs text-chrome-400" title={email ?? ''}>{email ?? 'Signed in'}</div>
-        <div className="mb-4 text-[0.62rem] uppercase tracking-[0.14em] text-chrome-500">Role: {role}</div>
+      <div className="border-t border-[color:var(--line)] p-4">
+        <div className="mb-3 truncate text-xs text-ash" title={email ?? ''}>{email ?? 'Signed in'}</div>
+        <div className="mb-4 text-[0.62rem] uppercase tracking-[0.14em] text-mercury-500">Role: {role}</div>
         <div className="flex gap-2">
           <Link href="/" target="_blank" className="btn-ghost flex-1 !justify-start !px-3 text-xs">
             View site <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
@@ -104,24 +104,24 @@ export function AdminShell({ children, email, role }: { children: React.ReactNod
 
   return (
     <div className="min-h-screen bg-ink-900">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] border-r border-white/[0.07] lg:block">{sidebar}</aside>
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] border-r border-[color:var(--line)] lg:block">{sidebar}</aside>
 
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <button type="button" aria-label="Close sidebar" className="absolute inset-0 bg-black/70" onClick={() => setOpen(false)} />
-          <aside ref={navRef} id="admin-mobile-navigation" className="absolute inset-y-0 left-0 w-[280px] border-r border-white/10" role="dialog" aria-modal="true" aria-label="Admin navigation">
+          <aside ref={navRef} id="admin-mobile-navigation" className="absolute inset-y-0 left-0 w-[280px] border-r border-[color:var(--line)]" role="dialog" aria-modal="true" aria-label="Admin navigation">
             {sidebar}
           </aside>
         </div>
       )}
 
       <div className="lg:pl-[264px]">
-        <header className="sticky top-0 z-30 flex h-[64px] items-center gap-4 border-b border-white/[0.07] bg-ink-900/95 px-5 backdrop-blur md:px-8">
-          <button type="button" className="rounded-lg border border-white/10 p-2 text-chrome-300 lg:hidden" onClick={() => setOpen(true)} aria-label="Open admin navigation" aria-expanded={open} aria-controls={open ? 'admin-mobile-navigation' : undefined}>
+        <header className="sticky top-0 z-30 flex h-[64px] items-center gap-4 border-b border-[color:var(--line)] bg-ink-900/95 px-5 backdrop-blur md:px-8">
+          <button type="button" className="rounded-lg border border-[color:var(--line)] p-2 text-mercury-300 lg:hidden" onClick={() => setOpen(true)} aria-label="Open admin navigation" aria-expanded={open} aria-controls={open ? 'admin-mobile-navigation' : undefined}>
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
-          <span className="text-xs uppercase tracking-[0.18em] text-chrome-500">VEYRA / CMS</span>
-          <span className="ml-auto text-xs text-chrome-500">{new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+          <span className="text-xs uppercase tracking-[0.18em] text-mercury-500">VEYRA / CMS</span>
+          <span className="ml-auto text-xs text-mercury-500">{new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
         </header>
         <div className="mx-auto w-full max-w-[1240px] px-5 py-9 md:px-8 md:py-12">{children}</div>
       </div>

@@ -42,11 +42,11 @@ export default async function InsightsPage({ searchParams }: PageProps) {
     <>
       <PageIntro
         eyebrow="03 / Insights"
-        title={<>Notes from <span className="text-gradient">the workbench.</span></>}
+        title={<>Notes from <span className="editorial-emphasis">the workbench.</span></>}
         description="Published thinking on design decisions, engineering choices and the products we build."
       >
         <Reveal delay={0.1}>
-          <p className="mt-9 max-w-2xl text-sm leading-relaxed text-chrome-400">
+          <p className="mt-9 max-w-2xl text-sm leading-relaxed text-ash">
             {enabled
               ? 'Articles appear here only after they are published. No draft or unpublished posts are listed.'
               : 'Insights are currently turned off, so no articles are published.'}
@@ -89,10 +89,10 @@ export default async function InsightsPage({ searchParams }: PageProps) {
                       href="/blog"
                       aria-current={!activeCategory ? 'page' : undefined}
                       className={cn(
-                        'rounded-full border px-4 py-2 text-sm transition-colors',
+                        'border-b px-0 py-2 text-sm transition-colors duration-180',
                         !activeCategory
-                          ? 'border-electric-400/60 bg-electric-400/10 text-white'
-                          : 'border-white/10 text-chrome-400 hover:text-white',
+                          ? 'border-ember-400 text-bone'
+                          : 'border-transparent text-ash hover:border-[color:var(--line)] hover:text-bone',
                       )}
                     >
                       All articles
@@ -103,10 +103,10 @@ export default async function InsightsPage({ searchParams }: PageProps) {
                         href={`/blog?category=${encodeURIComponent(item.slug)}`}
                         aria-current={activeCategory === item.slug ? 'page' : undefined}
                         className={cn(
-                          'rounded-full border px-4 py-2 text-sm transition-colors',
+                          'border-b px-0 py-2 text-sm transition-colors duration-180',
                           activeCategory === item.slug
-                            ? 'border-electric-400/60 bg-electric-400/10 text-white'
-                            : 'border-white/10 text-chrome-400 hover:text-white',
+                            ? 'border-ember-400 text-bone'
+                            : 'border-transparent text-ash hover:border-[color:var(--line)] hover:text-bone',
                         )}
                       >
                         {item.name}
@@ -116,29 +116,29 @@ export default async function InsightsPage({ searchParams }: PageProps) {
                 </Reveal>
               )}
 
-              <StaggerGroup className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <StaggerGroup className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
                 {shown.map((post) => {
                   const cover = publicMediaUrl(post.cover_image, 'blog-media');
                   const date = formatDate(post.published_at);
                   const minutes = post.reading_minutes || readingTime(post.content);
                   return (
                     <StaggerItem key={post.id} className="h-full">
-                      <Link href={`/blog/${post.slug}`} className="surface-card group flex h-full flex-col p-6">
-                        <div className="relative mb-6 aspect-[16/10] min-w-0 overflow-hidden rounded-xl bg-ink-800">
+                      <Link href={`/blog/${post.slug}`} className="group flex h-full flex-col border-t border-[color:var(--line)] pt-5">
+                        <div className="relative mb-6 aspect-[4/3] min-w-0 overflow-hidden border border-[color:var(--line)] bg-graphite">
                           {cover && (
-                            <img src={cover} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                            <img src={cover} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[900ms] ease-instrument group-hover:scale-[1.03]" />
                           )}
                         </div>
-                        <span className="text-[0.68rem] uppercase tracking-[0.18em] text-electric-300">
+                        <span className="text-[0.68rem] uppercase tracking-[0.18em] text-ember-300">
                           {post.category?.name ?? 'Insight'}
                         </span>
-                        <h2 className="mt-4 font-display text-xl font-medium text-white transition-colors group-hover:text-electric-200">
+                        <h2 className="mt-4 font-display text-xl font-medium text-bone transition-colors group-hover:text-ember-200">
                           {post.title}
                         </h2>
                         {post.excerpt && (
-                          <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-chrome-400">{post.excerpt}</p>
+                          <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-ash">{post.excerpt}</p>
                         )}
-                        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-8 text-xs text-chrome-400">
+                        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-8 text-xs text-ash">
                           <span>{date || 'Date not published'}</span>
                           <span className="inline-flex items-center gap-2">
                             {minutes} min read <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />

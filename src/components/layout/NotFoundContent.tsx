@@ -1,34 +1,48 @@
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import { Logo } from '@/components/brand/Logo';
+import { ApertureField } from '@/components/design/Aperture';
+import { SectionLabel } from '@/components/design/Editorial';
 import { Reveal } from '@/components/motion/Reveal';
 import { Button } from '@/components/ui/Button';
-import { cn } from '@/lib/utils';
 
 export function NotFoundContent() {
   return (
-    <section className="relative flex min-h-[76svh] items-center overflow-hidden py-24">
-      <div className="grid-noise pointer-events-none absolute inset-0 opacity-50" aria-hidden />
-      <div className="pointer-events-none absolute left-1/2 top-1/3 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-electric-500/[0.08] blur-[140px]" aria-hidden />
-
+    <section className="relative flex min-h-[76svh] items-center overflow-hidden py-24 md:py-32">
+      <ApertureField
+        muted
+        className="pointer-events-none absolute -right-[28%] top-1/2 h-[760px] w-[760px] -translate-y-1/2 opacity-50 md:-right-[12%]"
+      />
       <div className="shell relative">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <Logo className="justify-center" markClassName="h-14 w-14 md:h-20 md:w-20" />
-
-          <p className="mono-label mt-12 text-xs uppercase tracking-[0.28em] text-electric-300">Error 404</p>
-          <h1 className="mt-6 font-display text-display-md font-medium leading-tight text-white md:text-display-lg">
-            We couldn&apos;t find that page.
-          </h1>
-          <p className="mx-auto mt-7 max-w-lg text-base leading-relaxed text-chrome-400">
-            The link may be out of date, or the page may no longer be published. You can start again from the homepage
-            or use one of the links below.
-          </p>
-
-          <div className={cn('mx-auto mt-11 flex w-full max-w-lg flex-col gap-3', 'sm:flex-row sm:justify-center')}>
-            <Button href="/">Go to homepage <ArrowLeft className="h-4 w-4" aria-hidden /></Button>
-            <Button href="/projects" variant="secondary">View work <ArrowUpRight className="h-4 w-4" aria-hidden /></Button>
-            <Button href="/contact" variant="ghost">Contact the studio</Button>
+        <div className="grid items-center gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
+            <SectionLabel>Error 404 / Off axis</SectionLabel>
+            <h1 className="mt-7 max-w-xl font-display text-display-lg font-medium text-bone">
+              This page is <span className="editorial-emphasis">out of frame.</span>
+            </h1>
+            <p className="mt-7 max-w-lg text-base leading-relaxed text-ash">
+              The link may be out of date, or the page may no longer be published. Start again from the homepage or
+              follow one of the paths below.
+            </p>
+            <div className="mt-10 flex w-full max-w-lg flex-col gap-3 sm:flex-row">
+              <Button href="/">
+                Go to homepage <ArrowLeft className="h-4 w-4" aria-hidden />
+              </Button>
+              <Button href="/projects" variant="secondary">
+                View work <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </Button>
+              <Button href="/contact" variant="ghost">
+                Contact the studio
+              </Button>
+            </div>
+          </Reveal>
+          <div className="relative hidden lg:col-span-5 lg:block" aria-hidden="true">
+            <p className="text-right font-display text-[11rem] font-medium leading-none tracking-[-0.08em] text-transparent [-webkit-text-stroke:1px_rgba(237,232,223,0.16)]">
+              404
+            </p>
+            <p className="mt-4 text-right font-mono text-[0.6rem] uppercase tracking-[0.22em] text-mercury-500">
+              Signal lost / Recalibrate
+            </p>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

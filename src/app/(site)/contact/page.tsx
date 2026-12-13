@@ -37,11 +37,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
     <>
       <PageIntro
         eyebrow="01 / Get in touch"
-        title={<>Start with a <span className="text-gradient">clear conversation.</span></>}
+        title={<>Start with a <span className="editorial-emphasis">clear conversation.</span></>}
         description={settings.description}
       >
         <Reveal delay={0.1}>
-          <p className="mono-label mt-9 text-xs uppercase tracking-[0.22em] text-electric-300">
+          <p className="mono-label mt-9 text-xs uppercase tracking-[0.22em] text-ember-300">
             Project inquiries and consultation requests
           </p>
         </Reveal>
@@ -52,8 +52,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           <Reveal>
             <div className="mb-9">
               <p className="eyebrow mb-6">02 / Inquiry</p>
-              <h2 className="font-display text-display-md font-medium text-white">Tell us what you&apos;re building.</h2>
-              <p className="mt-5 max-w-2xl text-sm leading-relaxed text-chrome-400">
+              <h2 className="font-display text-display-md font-medium text-bone">Tell us what you&apos;re <span className="editorial-emphasis">building.</span></h2>
+              <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ash">
                 Share a few details and we&apos;ll take it from there.
               </p>
             </div>
@@ -66,9 +66,9 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
           <Reveal delay={0.1}>
             <ContactMethods settings={settings} />
-            <div className="surface-card mt-6 p-7">
+            <div className="mt-6 border-t border-[color:var(--line)] pt-7">
               <p className="eyebrow mb-5">Consultations</p>
-              <p className="text-sm leading-relaxed text-chrome-400">
+              <p className="text-sm leading-relaxed text-ash">
                 Choose the consultation option in the form to request a conversation. It is reviewed by the studio and
                 handled by email or phone after review.
               </p>

@@ -24,11 +24,11 @@ export default async function ProjectsPage() {
     <>
       <PageIntro
         eyebrow="02 / Selected work"
-        title={<>Work built around <span className="text-gradient">real problems.</span></>}
+        title={<>Work built around <span className="editorial-emphasis">real problems.</span></>}
         description="Every published case study explains the brief, the decisions made and what happened after launch."
       >
         <Reveal delay={0.1}>
-          <p className="mt-9 max-w-2xl text-sm leading-relaxed text-chrome-400">{settings.tagline}</p>
+          <p className="mt-9 max-w-2xl text-sm leading-relaxed text-ash">{settings.tagline}</p>
         </Reveal>
       </PageIntro>
 

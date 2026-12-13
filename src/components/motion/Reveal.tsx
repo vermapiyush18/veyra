@@ -4,6 +4,8 @@ import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
+const EASE = [0.16, 1, 0.3, 1] as const;
+
 type RevealProps = {
   children: ReactNode;
   className?: string;
@@ -11,23 +13,25 @@ type RevealProps = {
   y?: number;
   once?: boolean;
   as?: 'div' | 'section' | 'article' | 'li' | 'span';
+  immediate?: boolean;
 };
 
-export function Reveal({ children, className, delay = 0, y = 24, once = true, as = 'div' }: RevealProps) {
+export function Reveal({ children, className, delay = 0, y = 18, once = true, as = 'div', immediate = false }: RevealProps) {
   const reduced = useReducedMotion();
   const Component = motion[as];
 
   const variants: Variants = {
     hidden: { opacity: 0, y: reduced ? 0 : y },
-    visible: { opacity: 1, y: 0, transition: { duration: reduced ? 0 : 0.8, delay, ease: [0.22, 1, 0.36, 1] } },
+    visible: { opacity: 1, y: 0, transition: { duration: reduced ? 0 : 0.48, delay, ease: EASE } },
   };
 
   return (
     <Component
       className={cn(className)}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once, margin: '-8% 0px -8% 0px' }}
+      {...(immediate
+        ? { animate: 'visible' }
+        : { whileInView: 'visible', viewport: { once, margin: '-8% 0px -8% 0px' } })}
       variants={variants}
     >
       {children}
@@ -35,7 +39,9 @@ export function Reveal({ children, className, delay = 0, y = 24, once = true, as
   );
 }
 
-export function StaggerGroup({ children, className, step = 0.08 }: { children: ReactNode; className?: string; step?: number }) {
+export const MotionReveal = Reveal;
+
+export function StaggerGroup({ children, className, step = 0.06 }: { children: ReactNode; className?: string; step?: number }) {
   const reduced = useReducedMotion();
   return (
     <motion.div
@@ -59,8 +65,8 @@ export function StaggerItem({ children, className }: { children: ReactNode; clas
     <motion.div
       className={cn(className)}
       variants={{
-        hidden: { opacity: 0, y: reduced ? 0 : 20 },
-        visible: { opacity: 1, y: 0, transition: { duration: reduced ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] } },
+        hidden: { opacity: 0, y: reduced ? 0 : 16 },
+        visible: { opacity: 1, y: 0, transition: { duration: reduced ? 0 : 0.48, ease: EASE } },
       }}
     >
       {children}

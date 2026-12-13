@@ -22,6 +22,8 @@ const NAV_LINKS = [
   { href: '/blog', label: 'Blog' },
 ];
 
+const EASE = [0.16, 1, 0.3, 1] as const;
+
 type ProfileState = {
   id: string;
   email: string | null;
@@ -40,6 +42,7 @@ export function Header({ settings }: { settings: SiteSettings }) {
   const [profileOpen, setProfileOpen] = useState(false);
   const reduced = useReducedMotion();
   const menuRef = useRef<HTMLDivElement>(null);
+  const mobileCloseRef = useRef<HTMLButtonElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
 
@@ -64,8 +67,9 @@ export function Header({ settings }: { settings: SiteSettings }) {
     if (!open) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const focusable = () => Array.from(menuRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? []);
-    const frame = requestAnimationFrame(() => focusable()[0]?.focus());
+    const focusable = () =>
+      Array.from(menuRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? []);
+    const frame = requestAnimationFrame(() => mobileCloseRef.current?.focus());
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -166,6 +170,21 @@ export function Header({ settings }: { settings: SiteSettings }) {
   const avatar = profileInitials(name);
   const canAccessAdmin = profile?.role === 'admin' || profile?.role === 'editor';
   const isClient = profile?.role === 'client';
+  const solid = scrolled || open;
+
+  const brand = customLogo ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={customLogo}
+      alt={settings.studio_name}
+      className="h-9 max-w-[170px] object-contain object-left transition-opacity duration-180 ease-instrument group-hover:opacity-80"
+    />
+  ) : (
+    <Logo
+      className="transition-opacity duration-180 ease-instrument group-hover:opacity-80"
+      ariaLabel={`${settings.studio_name} home`}
+    />
+  );
 
   const profileMenu = (
     <div ref={profileRef} className="relative">
@@ -175,13 +194,16 @@ export function Header({ settings }: { settings: SiteSettings }) {
         aria-haspopup="menu"
         aria-expanded={profileOpen}
         aria-label="Open profile menu"
-        className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] py-1 pl-1 pr-2.5 text-chrome-200 transition-colors hover:border-electric-400/40 hover:text-white"
+        className="flex items-center gap-2.5 border border-[color:var(--line-strong)] bg-transparent py-1 pl-1 pr-2.5 text-ash transition-colors duration-180 ease-instrument hover:border-ember-400/50 hover:text-bone"
       >
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-electric-300/90 via-chrome-200 to-violet-300 text-[0.68rem] font-semibold text-ink-950">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ember-400/15 font-mono text-[0.62rem] font-medium tracking-wide text-ember-200">
           {avatar}
         </span>
         <span className="hidden max-w-[120px] truncate text-xs xl:inline">{name}</span>
-        <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', profileOpen && 'rotate-180')} aria-hidden />
+        <ChevronDown
+          className={cn('h-3.5 w-3.5 transition-transform duration-180 ease-instrument', profileOpen && 'rotate-180')}
+          aria-hidden
+        />
       </button>
 
       <AnimatePresence>
@@ -189,34 +211,57 @@ export function Header({ settings }: { settings: SiteSettings }) {
           <motion.div
             role="menu"
             aria-label="Profile menu"
-            initial={{ opacity: 0, y: reduced ? 0 : -8, scale: reduced ? 1 : 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: reduced ? 0 : -6, scale: reduced ? 1 : 0.98 }}
-            transition={{ duration: reduced ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] as const }}
-            className="absolute right-0 top-[calc(100%+10px)] z-50 w-60 overflow-hidden rounded-xl border border-white/10 bg-ink-900/95 p-2 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl"
+            initial={{ opacity: 0, y: reduced ? 0 : -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: reduced ? 0 : -4 }}
+            transition={{ duration: reduced ? 0 : 0.18, ease: EASE }}
+            className="absolute right-0 top-[calc(100%+10px)] z-50 w-64 overflow-hidden rounded-[2px] border border-[color:var(--line-strong)] bg-void shadow-[0_24px_80px_rgba(0,0,0,0.6)]"
           >
-            <div className="border-b border-white/[0.07] px-3 py-3">
-              <p className="truncate text-sm text-white">{name}</p>
-              <p className="mt-1 truncate text-xs text-chrome-500">{profile?.email ?? 'Signed in'}</p>
+            <div className="border-b border-[color:var(--line)] px-4 py-4">
+              <p className="truncate text-sm text-bone">{name}</p>
+              <p className="mt-1 truncate font-mono text-[0.62rem] uppercase tracking-[0.1em] text-mercury-500">
+                {profile?.email ?? 'Signed in'}
+              </p>
             </div>
             <div className="py-1">
-              <Link href="/" role="menuitem" className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-chrome-300 transition-colors hover:bg-white/[0.05] hover:text-white">
-                <Compass className="h-4 w-4" aria-hidden /> Explore Website
+              <Link
+                href="/"
+                role="menuitem"
+                className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-ash transition-colors duration-180 hover:bg-bone/[0.04] hover:text-bone"
+              >
+                <Compass className="h-4 w-4" aria-hidden /> Explore website
               </Link>
               {canAccessAdmin && (
-                <Link href="/admin" role="menuitem" className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-chrome-300 transition-colors hover:bg-white/[0.05] hover:text-white">
-                  <LayoutDashboard className="h-4 w-4" aria-hidden /> Admin Dashboard
+                <Link
+                  href="/admin"
+                  role="menuitem"
+                  className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-ash transition-colors duration-180 hover:bg-bone/[0.04] hover:text-bone"
+                >
+                  <LayoutDashboard className="h-4 w-4" aria-hidden /> Admin dashboard
                 </Link>
               )}
-              <Link href="/profile" role="menuitem" className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-chrome-300 transition-colors hover:bg-white/[0.05] hover:text-white">
+              <Link
+                href="/profile"
+                role="menuitem"
+                className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-ash transition-colors duration-180 hover:bg-bone/[0.04] hover:text-bone"
+              >
                 <UserRound className="h-4 w-4" aria-hidden /> Profile
               </Link>
               {isClient && (
-                <Link href="/client/conversations" role="menuitem" className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-chrome-300 transition-colors hover:bg-white/[0.05] hover:text-white">
+                <Link
+                  href="/client/conversations"
+                  role="menuitem"
+                  className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-ash transition-colors duration-180 hover:bg-bone/[0.04] hover:text-bone"
+                >
                   <Building2 className="h-4 w-4" aria-hidden /> Client workspace
                 </Link>
               )}
-              <button type="button" role="menuitem" onClick={() => void signOut()} className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm text-chrome-300 transition-colors hover:bg-white/[0.05] hover:text-white">
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => void signOut()}
+                className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-sm text-ash transition-colors duration-180 hover:bg-bone/[0.04] hover:text-bone"
+              >
                 <LogOut className="h-4 w-4" aria-hidden /> Sign out
               </button>
             </div>
@@ -227,69 +272,81 @@ export function Header({ settings }: { settings: SiteSettings }) {
   );
 
   return (
-    <header className={cn('sticky top-0 z-50 w-full transition-all duration-500', scrolled ? 'glass-panel border-x-0 border-t-0' : 'bg-transparent')}>
-      {settings.announcement_enabled && settings.announcement_text && (
-        <div className="border-b border-white/[0.07] bg-ink-950/80 px-gutter py-2 text-center text-[0.68rem] uppercase tracking-[0.18em] text-chrome-400">
-          {settings.announcement_text}
-        </div>
-      )}
-      <div className="shell flex h-[76px] items-center justify-between gap-6">
-        <Link href="/" aria-label={`${settings.studio_name} home`} className="group">
-          {customLogo ? (
-            <img src={customLogo} alt={settings.studio_name} className="h-9 max-w-[170px] object-contain object-left transition-opacity group-hover:opacity-80" />
-          ) : (
-            <Logo animated={!reduced} className="transition-opacity group-hover:opacity-80" />
-          )}
-        </Link>
+    <>
+      <header
+        className={cn(
+          'sticky top-0 z-50 w-full border-b transition-[background-color,border-color] duration-180 ease-instrument',
+          solid
+            ? 'border-[color:var(--line)] bg-void/[0.96]'
+            : 'border-transparent bg-[linear-gradient(180deg,rgba(5,6,7,0.72),transparent)]',
+        )}
+      >
+        {settings.announcement_enabled && settings.announcement_text && (
+          <div className="border-b border-[color:var(--line)] px-gutter py-2 text-center font-mono text-[0.6rem] uppercase tracking-[0.18em] text-ash">
+            {settings.announcement_text}
+          </div>
+        )}
+        <div className="shell flex h-[76px] items-center justify-between gap-6">
+          <Link href="/" aria-label={`${settings.studio_name} home`} className="group shrink-0">
+            {brand}
+          </Link>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
-          {NAV_LINKS.map((link) => {
-            const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
-            return (
+          <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex" aria-describedby={undefined}>
+            {NAV_LINKS.map((link) => {
+              const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'group relative py-2 text-[0.78rem] font-medium tracking-[0.01em] transition-colors duration-180 ease-instrument hover:text-bone',
+                    active ? 'text-bone' : 'text-ash',
+                  )}
+                >
+                  {link.label}
+                  <span
+                    className={cn(
+                      'absolute inset-x-0 -bottom-0.5 h-px origin-left bg-ember-400 transition-transform duration-180 ease-instrument',
+                      active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-50',
+                    )}
+                    aria-hidden
+                  />
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-3">
+            {authReady && !profile && (
               <Link
-                key={link.href}
-                href={link.href}
-                aria-current={active ? 'page' : undefined}
-                className={cn(
-                  'relative py-2 text-[0.78rem] font-medium tracking-wide transition-colors hover:text-white',
-                  active ? 'text-white' : 'text-chrome-400',
-                )}
+                href="/login"
+                className="link-editorial hidden text-xs font-medium text-ash transition-colors duration-180 hover:text-bone xl:inline-flex"
               >
-                {link.label}
-                {active && <span className="absolute -bottom-0.5 left-0 h-px w-full bg-gradient-to-r from-electric-400 to-violet-400" />}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="flex items-center gap-3">
-          {authReady && !profile && (
-            <>
-              <Link href="/login" className="hidden text-xs font-medium text-chrome-400 transition-colors hover:text-white lg:inline-flex">
                 Sign in
               </Link>
-              <Link href="/login?mode=signup" className="hidden text-xs font-medium text-chrome-400 transition-colors hover:text-white lg:inline-flex">
-                Create account
-              </Link>
-            </>
-          )}
-          {profile && profileMenu}
-          <Link href="/contact" className="hidden btn-secondary !px-5 !py-2.5 sm:inline-flex">
-            Start a project <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-          </Link>
-          <button
-            type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-chrome-200 transition-colors hover:border-electric-400/50 lg:hidden"
-            ref={toggleRef}
-            onClick={() => (open ? closeMenu() : setOpen(true))}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-          >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+            )}
+            {profile && profileMenu}
+            <Link
+              href="/contact"
+              className="btn-primary hidden !min-h-0 !px-5 !py-2.5 text-[0.72rem] sm:inline-flex"
+            >
+              Start a project <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+            </Link>
+            <button
+              type="button"
+              className="inline-flex h-11 w-11 items-center justify-center border border-[color:var(--line-strong)] text-bone transition-colors duration-180 ease-instrument hover:border-ember-400/60 lg:hidden"
+              ref={toggleRef}
+              onClick={() => (open ? closeMenu() : setOpen(true))}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
       <AnimatePresence>
         {open && (
@@ -299,48 +356,102 @@ export function Header({ settings }: { settings: SiteSettings }) {
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: reduced ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-white/[0.07] bg-ink-950/97 lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduced ? 0 : 0.22, ease: EASE }}
+            className="fixed inset-0 z-[60] flex flex-col bg-void lg:hidden"
           >
-            <nav aria-label="Mobile navigation" className="shell flex flex-col py-6">
-              {NAV_LINKS.map((link, index) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="flex items-center justify-between border-b border-white/[0.06] py-4 font-display text-2xl text-chrome-200"
-                >
-                  <span>{link.label}</span>
-                  <span className="text-[0.65rem] text-chrome-500">0{index + 1}</span>
-                </Link>
-              ))}
-              <div className="mt-7 grid gap-3">
+            <div className="shell flex h-[76px] shrink-0 items-center justify-between border-b border-[color:var(--line)]">
+              <Link href="/" onClick={closeMenu} aria-label={`${settings.studio_name} home`}>
+                {customLogo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={customLogo} alt={settings.studio_name} className="h-9 max-w-[170px] object-contain object-left" />
+                ) : (
+                  <Logo ariaLabel={`${settings.studio_name} home`} />
+                )}
+              </Link>
+              <button
+                ref={mobileCloseRef}
+                type="button"
+                onClick={closeMenu}
+                className="inline-flex h-11 w-11 items-center justify-center border border-[color:var(--line-strong)] text-bone"
+                aria-label="Close navigation menu"
+              >
+                <X className="h-5 w-5" aria-hidden />
+              </button>
+            </div>
+
+            <div className="shell flex min-h-0 flex-1 flex-col overflow-y-auto py-8">
+              <nav aria-label="Mobile navigation" className="flex flex-col">
+                {NAV_LINKS.map((link, index) => {
+                  const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      aria-current={active ? 'page' : undefined}
+                      className="group flex items-baseline justify-between border-b border-[color:var(--line)] py-4"
+                    >
+                      <span className="flex items-baseline gap-4">
+                        <span className="font-mono text-[0.6rem] tracking-[0.16em] text-mercury-500">
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                        <span
+                          className={cn(
+                            'font-display text-3xl font-medium tracking-[-0.03em] transition-colors duration-180 ease-instrument group-hover:text-ember-200',
+                            active ? 'text-ember-200' : 'text-bone',
+                          )}
+                        >
+                          {link.label}
+                        </span>
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 text-mercury-500 transition-colors group-hover:text-ember-300" aria-hidden />
+                    </Link>
+                  );
+                })}
+              </nav>
+
+              <div className="mt-8 grid gap-3">
                 {authReady && !profile && (
-                  <>
-                    <Link href="/login" className="flex items-center justify-center text-sm text-chrome-300 transition-colors hover:text-white">Sign in</Link>
-                    <Link href="/login?mode=signup" className="flex items-center justify-center text-sm text-chrome-300 transition-colors hover:text-white">Create account</Link>
-                  </>
+                  <Link href="/login" className="btn-secondary w-full">
+                    Sign in
+                  </Link>
                 )}
                 {profile && (
-                  <>
-                    <span className="text-center text-xs text-chrome-500">{name}</span>
-                    <Link href="/" className="flex items-center justify-center text-sm text-chrome-300 transition-colors hover:text-white">Explore Website</Link>
-                    {canAccessAdmin && <Link href="/admin" className="flex items-center justify-center text-sm text-chrome-300 transition-colors hover:text-white">Admin Dashboard</Link>}
-                    <Link href="/profile" className="flex items-center justify-center text-sm text-chrome-300 transition-colors hover:text-white">Profile</Link>
-                    {isClient && <Link href="/client/conversations" className="flex items-center justify-center text-sm text-chrome-300 transition-colors hover:text-white">Client workspace</Link>}
-                    <button type="button" onClick={() => void signOut()} className="flex items-center justify-center text-sm text-chrome-300 transition-colors hover:text-white">Sign out</button>
-                  </>
+                  <div className="grid gap-3">
+                    <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-mercury-500">Signed in as {name}</p>
+                    <Link href="/" className="btn-secondary w-full">Explore website</Link>
+                    {canAccessAdmin && <Link href="/admin" className="btn-secondary w-full">Admin dashboard</Link>}
+                    <Link href="/profile" className="btn-secondary w-full">Profile</Link>
+                    {isClient && <Link href="/client/conversations" className="btn-secondary w-full">Client workspace</Link>}
+                    <button type="button" onClick={() => void signOut()} className="btn-ghost w-full">
+                      Sign out
+                    </button>
+                  </div>
+                )}
+                <Link href="/contact" className="btn-primary mt-2 w-full" onClick={closeMenu}>
+                  Start a project <ArrowUpRight className="h-4 w-4" aria-hidden />
+                </Link>
+              </div>
+
+              <div className="mt-auto pt-10">
+                <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-mercury-500">
+                  {settings.tagline || 'Independent digital studio'}
+                </p>
+                {settings.email && (
+                  <a
+                    href={`mailto:${settings.email}`}
+                    className="link-editorial mt-2 inline-block text-sm text-ash"
+                  >
+                    {settings.email}
+                  </a>
                 )}
               </div>
-              <Link href="/contact" className="btn-primary mt-4 w-full">
-                Start a project <ArrowUpRight className="h-4 w-4" aria-hidden />
-              </Link>
-            </nav>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

@@ -19,9 +19,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 function CookieSection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <Reveal className="border-t border-white/[0.08] py-12 md:py-14">
+    <Reveal className="border-t border-[color:var(--line)] py-12 md:py-14">
       <section>
-        <h2 className="font-display text-2xl font-medium text-white md:text-3xl">{title}</h2>
+        <h2 className="font-display text-2xl font-medium text-bone md:text-3xl">{title}</h2>
         <div className="prose-veya mt-6 max-w-3xl">{children}</div>
       </section>
     </Reveal>
@@ -39,8 +39,8 @@ export default async function CookiesPage() {
       />
       <div className="shell pb-section pt-14 md:pt-20">
         <Reveal>
-          <div role="note" className="surface-card border-electric-400/25 p-6 md:p-8">
-            <p className="text-sm leading-relaxed text-chrome-200">
+          <div role="note" className="surface-card border-ember-400/25 p-6 md:p-8">
+            <p className="text-sm leading-relaxed text-mercury-200">
               This policy should be reviewed by the studio operator before launch, alongside the privacy policy and terms.
             </p>
           </div>

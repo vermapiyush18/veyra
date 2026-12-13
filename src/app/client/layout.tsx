@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-ink-950 text-chrome-200">
+    <div className="min-h-screen bg-ink-950 text-mercury-200">
       <ClientHeader />
       <main className="mx-auto max-w-6xl px-gutter py-12">{children}</main>
     </div>

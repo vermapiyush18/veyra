@@ -57,11 +57,11 @@ export function AdminForm({
 
         if (field.type === 'toggle') {
           return (
-            <label key={field.name} className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-ink-900 px-4 py-3 text-sm text-chrome-200">
+            <label key={field.name} className="flex items-center justify-between rounded-lg border border-[color:var(--line)] bg-ink-900 px-4 py-3 text-sm text-mercury-200">
               <span>{field.label}</span>
               <input
                 type="checkbox"
-                className="h-4 w-4 accent-electric-400"
+                className="h-4 w-4 accent-ember-400"
                 checked={Boolean(value)}
                 onChange={(event) => set(field.name, event.target.checked)}
               />
@@ -72,7 +72,7 @@ export function AdminForm({
         return (
           <div key={field.name} className={field.type === 'textarea' || field.type === 'tags' || field.type === 'json' ? 'sm:col-span-2' : field.half ? '' : 'sm:col-span-2'}>
             <label htmlFor={common.id} className="field-label">
-              {field.label}{field.required && <span className="ml-1 text-electric-300">*</span>}
+              {field.label}{field.required && <span className="ml-1 text-ember-300">*</span>}
             </label>
 
             {field.type === 'textarea' && (
@@ -158,7 +158,7 @@ export function AdminForm({
               </div>
             )}
 
-            {field.help && <p id={`help-${field.name}`} className="mt-2 text-xs text-chrome-500">{field.help}</p>}
+            {field.help && <p id={`help-${field.name}`} className="mt-2 text-xs text-mercury-500">{field.help}</p>}
 
             {pickerFor === field.name && (
               <MediaPicker

@@ -40,10 +40,10 @@ export default function ResetPasswordPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center px-5 py-16">
-      <div className="w-full max-w-md rounded-2xl border border-white/[0.09] bg-ink-900 p-8">
+      <div className="w-full max-w-md rounded-2xl border border-[color:var(--line)] bg-ink-900 p-8">
         <Logo />
-        <h1 className="mt-10 font-display text-3xl text-white">Set a new password</h1>
-        <p className="mt-2 text-sm text-chrome-400">Choose a strong password for your administrator account.</p>
+        <h1 className="mt-10 font-display text-3xl text-bone">Set a new password</h1>
+        <p className="mt-2 text-sm text-ash">Choose a strong password for your administrator account.</p>
         <form className="mt-8 space-y-5" onSubmit={(event) => void update(event)}>
           <div>
             <label htmlFor="new-password" className="field-label">New password</label>
@@ -57,7 +57,7 @@ export default function ResetPasswordPage() {
           {notice && <p role="status" className="text-sm text-emerald-300">{notice}</p>}
           <button type="submit" className="btn-primary w-full" disabled={busy || !supabase}>{busy ? 'Updating…' : 'Update password'}</button>
         </form>
-        <Link href="/admin/login" className="mt-6 inline-flex items-center gap-2 text-xs text-chrome-400 hover:text-white"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Back to sign in</Link>
+        <Link href="/admin/login" className="mt-6 inline-flex items-center gap-2 text-xs text-ash hover:text-bone"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Back to sign in</Link>
       </div>
     </main>
   );

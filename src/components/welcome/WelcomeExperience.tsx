@@ -4,9 +4,9 @@ import { useMemo } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { motion, useReducedMotion, type Variants } from 'framer-motion';
-import { ArrowRight, UserPlus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ApertureField, ApertureMark } from '@/components/design/Aperture';
 import { Logo } from '@/components/brand/Logo';
-import { CrystalHero } from '@/components/three/CrystalHero';
 import { publicMediaUrl } from '@/lib/media';
 import { safeSitePath } from '@/lib/utils';
 
@@ -16,7 +16,7 @@ type WelcomeExperienceProps = {
   logoPath: string | null;
 };
 
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function WelcomeExperience({ studioName, description, logoPath }: WelcomeExperienceProps) {
   const reduced = useReducedMotion();
@@ -25,93 +25,86 @@ export function WelcomeExperience({ studioName, description, logoPath }: Welcome
   const next = useMemo(() => safeSitePath(searchParams.get('next')), [searchParams]);
 
   const signInHref = next ? `/login?next=${encodeURIComponent(next)}` : '/login';
-  const createAccountHref = next
-    ? `/login?mode=signup&next=${encodeURIComponent(next)}`
-    : '/login?mode=signup';
 
   const container: Variants = {
     hidden: {},
-    visible: { transition: { staggerChildren: reduced ? 0 : 0.14, delayChildren: reduced ? 0 : 0.18 } },
+    visible: { transition: { staggerChildren: reduced ? 0 : 0.08, delayChildren: reduced ? 0 : 0.12 } },
   };
 
   const item: Variants = {
-    hidden: { opacity: 0, y: reduced ? 0 : 26, scale: reduced ? 1 : 0.985 },
-    visible: { opacity: 1, y: 0, scale: 1, transition: { duration: reduced ? 0 : 0.9, ease: EASE } },
+    hidden: { opacity: 0, y: reduced ? 0 : 18 },
+    visible: { opacity: 1, y: 0, transition: { duration: reduced ? 0 : 0.56, ease: EASE } },
   };
 
   return (
-    <main className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden bg-ink-950 px-5 py-20">
-      <CrystalHero />
+    <main className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-void">
       <div className="welcome-veil pointer-events-none absolute inset-0" aria-hidden />
-      <div className="grid-noise pointer-events-none absolute inset-0 opacity-60" aria-hidden />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric-300/40 to-transparent" aria-hidden />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink-950 to-transparent" aria-hidden />
+      <ApertureField
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[110vmin] w-[110vmin] -translate-x-1/2 -translate-y-1/2 opacity-55"
+        muted
+      />
 
-      <motion.div
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2"
-        aria-hidden
-        animate={reduced ? undefined : { scale: [1, 1.08, 1], opacity: [0.55, 0.9, 0.55] }}
-        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        <div className="welcome-glow h-full w-full rounded-full" />
-      </motion.div>
-
-      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden>
-        <motion.div
-          className="welcome-orbit h-[82vmin] w-[82vmin]"
-          animate={reduced ? undefined : { rotate: 360 }}
-          transition={{ duration: 64, repeat: Infinity, ease: 'linear' }}
-        />
+      <div className="relative z-10 flex items-center justify-between border-b border-[color:var(--line)] px-gutter py-5">
+        <Link href="/" aria-label={`${studioName} home`} className="inline-flex">
+          {customLogo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={customLogo} alt={studioName} className="h-9 max-w-[170px] object-contain object-left" />
+          ) : (
+            <Logo />
+          )}
+        </Link>
+        <span className="hidden font-mono text-[0.58rem] uppercase tracking-[0.22em] text-mercury-500 sm:block">
+          Studio access
+        </span>
       </div>
 
       <motion.div
-        className="relative z-10 w-full max-w-4xl text-center"
+        className="shell relative z-10 flex flex-1 flex-col items-center justify-center py-16 text-center"
         variants={container}
         initial="hidden"
         animate="visible"
       >
-        <motion.div variants={item} className="flex justify-center">
-          {customLogo ? (
-            <div className="flex flex-col items-center gap-4">
-              <img
-                src={customLogo}
-                alt={studioName}
-                className="h-14 max-w-[240px] object-contain drop-shadow-[0_0_30px_rgba(120,180,255,0.25)]"
-              />
-              <span className="font-display text-sm font-semibold uppercase tracking-[0.34em] text-chrome-200">
-                {studioName}
-              </span>
-            </div>
-          ) : (
-            <Logo animated={!reduced} className="scale-125 origin-center" markClassName="h-12 w-12" />
-          )}
+        <motion.div variants={item} className="flex items-center justify-center">
+          <ApertureMark className="h-14 w-14 md:h-16 md:w-16" />
         </motion.div>
 
-        <motion.div variants={item} className="mx-auto mt-14 h-px w-24 bg-gradient-to-r from-transparent via-electric-300/70 to-transparent" aria-hidden />
+        <motion.p variants={item} className="mt-10 font-mono text-[0.62rem] uppercase tracking-[0.26em] text-mercury-500">
+          Private threshold / Welcome
+        </motion.p>
 
         <motion.h1
           variants={item}
-          className="mt-9 font-display text-[clamp(2.7rem,8vw,5.6rem)] font-medium leading-[0.98] tracking-[-0.055em] text-white"
+          className="mt-6 max-w-4xl font-display text-[clamp(2.6rem,7vw,5.2rem)] font-medium leading-[1.02] tracking-[-0.045em] text-bone"
         >
-          Welcome to<br />
-          <span className="text-gradient">{studioName}</span>
+          Welcome to
+          <br />
+          <span className="editorial-emphasis">{studioName}</span>
         </motion.h1>
 
-        <motion.p variants={item} className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-chrome-300 md:text-lg">
+        <motion.p variants={item} className="mx-auto mt-7 max-w-xl text-base leading-relaxed text-ash md:text-lg">
           {description}
         </motion.p>
 
-        <motion.div variants={item} className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-          <Link href={signInHref} className="btn-primary group w-full min-w-[190px] !py-3.5 sm:w-auto">
+        <motion.div variants={item} className="mt-10 flex w-full max-w-xl flex-col items-center justify-center gap-3 sm:flex-row">
+          <Link href={signInHref} className="btn-primary group w-full min-w-[190px] sm:w-auto">
             Sign in
-            <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" aria-hidden />
+            <ArrowRight className="h-4 w-4 transition-transform duration-180 ease-instrument group-hover:translate-x-0.5" aria-hidden />
           </Link>
-          <Link href={createAccountHref} className="btn-secondary group w-full min-w-[190px] !py-3.5 sm:w-auto">
-            <UserPlus className="h-4 w-4 text-electric-300" aria-hidden />
-            Create account
+          <Link href="/" className="btn-secondary group w-full min-w-[190px] sm:w-auto">
+            Explore the site
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-180 ease-instrument group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
           </Link>
         </motion.div>
+
+        <motion.p variants={item} className="mt-8 max-w-md text-xs leading-relaxed text-mercury-500">
+          Access is reserved for studio clients and collaborators. If you need entry, contact the studio directly.
+        </motion.p>
       </motion.div>
+
+      <div className="relative z-10 flex items-center justify-between border-t border-[color:var(--line)] px-gutter py-5">
+        <p className="font-mono text-[0.56rem] uppercase tracking-[0.18em] text-mercury-500">Veyra Studio</p>
+        <p className="font-mono text-[0.56rem] uppercase tracking-[0.18em] text-mercury-500">Independent digital practice</p>
+      </div>
     </main>
   );
 }

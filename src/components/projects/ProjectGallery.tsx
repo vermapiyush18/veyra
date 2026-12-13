@@ -84,16 +84,16 @@ export function ProjectGallery({ media }: { media: ProjectMedia[] }) {
             type="button"
             onClick={(event) => openImage(index, event)}
             aria-label={`Open image ${index + 1} of ${images.length}${image.alt ? `: ${image.alt}` : ''}`}
-            className="group surface-card relative aspect-[4/3] min-w-0 overflow-hidden text-left"
+            className="group relative aspect-[4/3] min-w-0 overflow-hidden border border-[color:var(--line)] bg-graphite text-left"
           >
             <img
               src={image.url}
               alt={image.alt}
               loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-700 ease-velvet group-hover:scale-105"
+              className="h-full w-full object-cover transition-transform duration-[900ms] ease-instrument group-hover:scale-[1.03]"
             />
             {image.caption && (
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/95 to-transparent p-4 text-sm text-chrome-200">
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-void/95 to-transparent p-4 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-mercury-300">
                 {image.caption}
               </span>
             )}
@@ -109,7 +109,7 @@ export function ProjectGallery({ media }: { media: ProjectMedia[] }) {
             exit={{ opacity: 0 }}
             transition={{ duration: reduced ? 0 : 0.25 }}
             onClick={close}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-ink-950/95 p-4 backdrop-blur-xl md:p-8"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-void/[0.98] p-4 md:p-8"
           >
             <div
               ref={dialogRef}
@@ -120,7 +120,7 @@ export function ProjectGallery({ media }: { media: ProjectMedia[] }) {
               className="flex min-w-0 w-full max-w-6xl flex-col"
             >
               <div className="flex items-center justify-between gap-4 pb-4">
-                <p className="mono-label text-xs uppercase tracking-[0.2em] text-chrome-300">
+                <p className="mono-label text-xs uppercase tracking-[0.2em] text-mercury-300">
                   Image {active + 1} of {images.length}
                 </p>
                 <button
@@ -128,7 +128,7 @@ export function ProjectGallery({ media }: { media: ProjectMedia[] }) {
                   autoFocus
                   onClick={close}
                   aria-label="Close image gallery"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-chrome-200 transition-colors hover:border-electric-400/60 hover:text-white"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-none border border-[color:var(--line-strong)] text-mercury-200 transition-colors hover:border-ember-400/60 hover:text-bone"
                 >
                   <X className="h-5 w-5" aria-hidden />
                 </button>
@@ -136,16 +136,16 @@ export function ProjectGallery({ media }: { media: ProjectMedia[] }) {
                 <img
                 src={images[active].url}
                 alt={images[active].alt}
-                className="max-h-[72svh] w-full rounded-xl border border-white/10 object-contain"
+                className="max-h-[72svh] w-full rounded-[2px] border border-[color:var(--line-strong)] object-contain"
               />
               <div className="flex items-center justify-between gap-4 pt-4">
-                <p className="min-h-[1.25rem] text-sm text-chrome-300">{images[active].caption ?? ''}</p>
+                <p className="min-h-[1.25rem] text-sm text-mercury-300">{images[active].caption ?? ''}</p>
                 <div className="flex shrink-0 gap-2">
                   <button
                     type="button"
                     onClick={() => step(-1)}
                     aria-label="Previous image"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-chrome-200 transition-colors hover:border-electric-400/60 hover:text-white"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-none border border-[color:var(--line-strong)] text-mercury-200 transition-colors hover:border-ember-400/60 hover:text-bone"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden />
                   </button>
@@ -153,7 +153,7 @@ export function ProjectGallery({ media }: { media: ProjectMedia[] }) {
                     type="button"
                     onClick={() => step(1)}
                     aria-label="Next image"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-chrome-200 transition-colors hover:border-electric-400/60 hover:text-white"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-none border border-[color:var(--line-strong)] text-mercury-200 transition-colors hover:border-ember-400/60 hover:text-bone"
                   >
                     <ArrowRight className="h-4 w-4" aria-hidden />
                   </button>

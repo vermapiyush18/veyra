@@ -39,3 +39,5 @@ export function Button({ href, variant = 'primary', external, children, classNam
     </button>
   );
 }
+
+export const EditorialButton = Button;

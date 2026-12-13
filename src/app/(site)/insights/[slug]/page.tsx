@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion/Reveal';
 import { Button } from '@/components/ui/Button';
+import { MediaFrame } from '@/components/design/MediaFrame';
 import { EmptyState, SectionHeading, Tag } from '@/components/ui/SectionHeading';
 import { getPostBySlug, getPublishedPosts, getSettings } from '@/lib/data/public';
 import { publicMediaUrl } from '@/lib/media';
@@ -62,24 +63,23 @@ export default async function InsightDetailPage({ params }: PageProps) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
-      <section className="relative overflow-hidden border-b border-white/[0.06] pb-16 pt-36 md:pb-20 md:pt-44">
-        <div className="pointer-events-none absolute -left-32 top-0 h-[380px] w-[380px] rounded-full bg-electric-500/[0.07] blur-[120px]" aria-hidden />
+      <section className="relative overflow-hidden border-b border-[color:var(--line)] pb-16 pt-36 md:pb-20 md:pt-44">
         <div className="shell relative min-w-0">
           <Reveal>
-            <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-chrome-300 transition-colors hover:text-white">
+            <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-mercury-300 transition-colors hover:text-bone">
               <ArrowLeft className="h-4 w-4" aria-hidden />
               All insights
             </Link>
           </Reveal>
           <Reveal delay={0.05}>
             <p className="eyebrow mb-7 mt-10">{post.category?.name ?? 'Insight'}</p>
-            <h1 className="max-w-5xl font-display text-display-lg font-medium text-white">{post.title}</h1>
+            <h1 className="max-w-5xl font-display text-display-lg font-medium text-bone">{post.title}</h1>
             {post.excerpt && (
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-chrome-400">{post.excerpt}</p>
+              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-ash">{post.excerpt}</p>
             )}
           </Reveal>
           <Reveal delay={0.12}>
-            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-chrome-400">
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ash">
               <span>{date || 'Date not published'}</span>
               <span aria-hidden>·</span>
               <span>{minutes} min read</span>
@@ -90,13 +90,10 @@ export default async function InsightDetailPage({ params }: PageProps) {
       </section>
 
       {cover && (
-        <section className="border-b border-white/[0.06] pb-16 pt-12 md:pb-20">
+        <section className="border-b border-[color:var(--line)] pb-16 pt-12 md:pb-20">
           <div className="shell">
             <Reveal>
-              <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-800">
-                <img src={cover} alt={`${post.title} cover`} className="h-full w-full object-cover" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/40 to-transparent" aria-hidden />
-              </div>
+              <MediaFrame src={cover} alt={`${post.title} cover`} aspect="16 / 9" sizes="100vw" priority />
             </Reveal>
           </div>
         </section>
@@ -110,16 +107,16 @@ export default async function InsightDetailPage({ params }: PageProps) {
                 <p className="eyebrow mb-5">Article details</p>
                 <dl className="space-y-5 text-sm">
                   <div>
-                    <dt className="mono-label text-[0.68rem] uppercase tracking-[0.2em] text-chrome-500">Published</dt>
-                    <dd className="mt-1 text-chrome-200">{date || 'Not published with a date'}</dd>
+                    <dt className="mono-label text-[0.68rem] uppercase tracking-[0.2em] text-mercury-500">Published</dt>
+                    <dd className="mt-1 text-mercury-200">{date || 'Not published with a date'}</dd>
                   </div>
                   <div>
-                    <dt className="mono-label text-[0.68rem] uppercase tracking-[0.2em] text-chrome-500">Reading time</dt>
-                    <dd className="mt-1 text-chrome-200">{minutes} min read</dd>
+                    <dt className="mono-label text-[0.68rem] uppercase tracking-[0.2em] text-mercury-500">Reading time</dt>
+                    <dd className="mt-1 text-mercury-200">{minutes} min read</dd>
                   </div>
                   <div>
-                    <dt className="mono-label text-[0.68rem] uppercase tracking-[0.2em] text-chrome-500">Category</dt>
-                    <dd className="mt-1 text-chrome-200">{post.category?.name ?? 'Uncategorised'}</dd>
+                    <dt className="mono-label text-[0.68rem] uppercase tracking-[0.2em] text-mercury-500">Category</dt>
+                    <dd className="mt-1 text-mercury-200">{post.category?.name ?? 'Uncategorised'}</dd>
                   </div>
                 </dl>
               </div>
@@ -150,10 +147,10 @@ export default async function InsightDetailPage({ params }: PageProps) {
       </section>
 
       {related.length > 0 && (
-        <section className="border-t border-white/[0.06] bg-ink-900/40 py-section">
+        <section className="border-t border-[color:var(--line)] bg-obsidian/40 py-section">
           <div className="shell">
             <Reveal>
-              <SectionHeading eyebrow="Continue reading" title="Related articles." />
+              <SectionHeading eyebrow="Continue reading" title={<>Related <span className="editorial-emphasis">articles.</span></>} />
             </Reveal>
             <StaggerGroup className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => {
@@ -161,20 +158,20 @@ export default async function InsightDetailPage({ params }: PageProps) {
                 const relatedMinutes = item.reading_minutes || readingTime(item.content);
                 return (
                   <StaggerItem key={item.id} className="h-full">
-                    <Link href={`/blog/${item.slug}`} className="surface-card group flex h-full flex-col p-6">
-                      <div className="relative mb-6 aspect-[16/10] min-w-0 overflow-hidden rounded-xl bg-ink-800">
+                    <Link href={`/blog/${item.slug}`} className="group flex h-full flex-col border-t border-[color:var(--line)] pt-5">
+                      <div className="relative mb-6 aspect-[4/3] min-w-0 overflow-hidden border border-[color:var(--line)] bg-graphite">
                         {relatedCover && (
-                          <img src={relatedCover} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                          <img src={relatedCover} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-[900ms] ease-instrument group-hover:scale-[1.03]" />
                         )}
                       </div>
-                      <span className="text-[0.68rem] uppercase tracking-[0.18em] text-electric-300">
+                      <span className="text-[0.68rem] uppercase tracking-[0.18em] text-ember-300">
                         {item.category?.name ?? 'Insight'}
                       </span>
-                      <h3 className="mt-4 font-display text-xl font-medium text-white transition-colors group-hover:text-electric-200">
+                      <h3 className="mt-4 font-display text-xl font-medium text-bone transition-colors group-hover:text-ember-200">
                         {item.title}
                       </h3>
-                      {item.excerpt && <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-chrome-400">{item.excerpt}</p>}
-                      <span className="mt-auto inline-flex items-center gap-2 pt-8 text-xs text-chrome-400">
+                      {item.excerpt && <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-ash">{item.excerpt}</p>}
+                      <span className="mt-auto inline-flex items-center gap-2 pt-8 text-xs text-ash">
                         {formatDate(item.published_at) || 'Date not published'} · {relatedMinutes} min read
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                       </span>

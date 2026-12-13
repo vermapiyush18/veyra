@@ -20,7 +20,7 @@ const FIELDS: FieldConfig[] = [
 const COLUMNS: AdminColumn[] = [
   { key: 'name', label: 'Service' },
   { key: 'category', label: 'Category' },
-  { key: 'status', label: 'Status', render: (row) => <span className="text-xs uppercase tracking-wide text-chrome-400">{String(row.status ?? '')}</span> },
+  { key: 'status', label: 'Status', render: (row) => <span className="text-xs uppercase tracking-wide text-ash">{String(row.status ?? '')}</span> },
   { key: 'display_order', label: 'Order' },
 ];
 

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion/Reveal';
+import { MediaFrame } from '@/components/design/MediaFrame';
 import { Button } from '@/components/ui/Button';
 import { PageIntro, SectionHeading, Tag } from '@/components/ui/SectionHeading';
 import { ServiceIcon } from '@/components/ui/ServiceIcon';
@@ -52,8 +53,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         description={service.short_description ?? undefined}
       >
         <Reveal delay={0.1}>
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-chrome-400">
-            <Link href="/services" className="inline-flex items-center gap-2 text-white transition-colors hover:text-electric-300">
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-ash">
+            <Link href="/services" className="inline-flex items-center gap-2 text-bone transition-colors hover:text-ember-300">
               <ArrowLeft className="h-4 w-4" aria-hidden />
               All services
             </Link>
@@ -68,23 +69,20 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       </PageIntro>
 
       {cover && (
-        <section className="border-b border-white/[0.06] pb-16 pt-12 md:pb-20">
+        <section className="border-b border-[color:var(--line)] pb-16 pt-12 md:pb-20">
           <div className="shell">
             <Reveal>
-              <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-800">
-                <img src={cover} alt={`${service.name} visual`} className="h-full w-full object-cover" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/50 to-transparent" aria-hidden />
-              </div>
+              <MediaFrame src={cover} alt={`${service.name} visual`} aspect="16 / 9" sizes="100vw" priority />
             </Reveal>
           </div>
         </section>
       )}
 
-      <section className="border-b border-white/[0.06] py-section">
+      <section className="border-b border-[color:var(--line)] py-section">
         <div className="shell grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">
           <Reveal>
             <p className="eyebrow mb-8">01 / Overview</p>
-            <h2 className="font-display text-display-md font-medium text-white">What this service covers.</h2>
+            <h2 className="font-display text-display-md font-medium text-bone">What this service <span className="editorial-emphasis">covers.</span></h2>
             <div className="prose-veya mt-8 max-w-none">
               {overview ? (
                 <p>{overview}</p>
@@ -94,24 +92,24 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="surface-card h-full p-8">
-              <span className="mono-label text-xs uppercase tracking-[0.2em] text-electric-400">Scope</span>
+            <div className="h-full border-t border-[color:var(--line)] pt-8">
+              <span className="mono-label text-xs uppercase tracking-[0.2em] text-ember-400">Scope</span>
               {service.features.length > 0 ? (
                 <ul className="mt-7 space-y-4" aria-label={`${service.name} features`}>
                   {service.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-3 text-sm leading-relaxed text-chrome-300">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-electric-400" aria-hidden />
+                    <li key={feature} className="flex items-start gap-3 text-sm leading-relaxed text-mercury-300">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-ember-400" aria-hidden />
                       {feature}
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="mt-7 text-sm leading-relaxed text-chrome-400">
+                <p className="mt-7 text-sm leading-relaxed text-ash">
                   A detailed scope for this service has not been published yet.
                 </p>
               )}
               {service.technologies.length > 0 && (
-                <div className="mt-10 border-t border-white/[0.08] pt-8">
+                <div className="mt-10 border-t border-[color:var(--line)] pt-8">
                   <p className="field-label">Technologies</p>
                   <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${service.name} technologies`}>
                     {service.technologies.map((technology) => (
@@ -125,14 +123,14 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="border-b border-white/[0.06] bg-ink-900/40 py-section">
+      <section className="border-b border-[color:var(--line)] bg-obsidian/40 py-section">
         <div className="shell grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
           <Reveal>
             <p className="eyebrow mb-6">02 / Enquiry</p>
-            <h2 className="max-w-3xl font-display text-display-md font-medium text-white">
+            <h2 className="max-w-3xl font-display text-display-md font-medium text-bone">
               Tell us about your {service.name.toLowerCase()} project.
             </h2>
-            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-chrome-400">
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ash">
               Your enquiry will reference this service so the conversation starts with the right context.
             </p>
           </Reveal>
@@ -143,25 +141,25 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       </section>
 
       {related.length > 0 && (
-        <section className="border-b border-white/[0.06] py-section">
+        <section className="border-b border-[color:var(--line)] py-section">
           <div className="shell">
             <Reveal>
               <SectionHeading
                 eyebrow="03 / Related"
-                title={`More in ${service.category}`}
+                title={<>More in <span className="editorial-emphasis">{service.category}</span></>}
                 description="Other published services in the same category."
               />
             </Reveal>
             <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-3">
               {related.map((item) => (
                 <StaggerItem key={item.id} className="h-full">
-                  <Link href={`/services/${item.slug}`} className="surface-card group flex h-full flex-col p-7">
-                    <span className="text-electric-300"><ServiceIcon name={item.icon} className="h-5 w-5" /></span>
-                    <h3 className="mt-8 font-display text-lg text-white transition-colors group-hover:text-electric-200">{item.name}</h3>
+                  <Link href={`/services/${item.slug}`} className="group flex h-full flex-col border-t border-[color:var(--line)] pt-6">
+                    <span className="text-ember-300"><ServiceIcon name={item.icon} className="h-5 w-5" /></span>
+                    <h3 className="mt-8 font-display text-lg text-bone transition-colors group-hover:text-ember-200">{item.name}</h3>
                     {item.short_description && (
-                      <p className="mt-3 text-sm leading-relaxed text-chrome-400">{item.short_description}</p>
+                      <p className="mt-3 text-sm leading-relaxed text-ash">{item.short_description}</p>
                     )}
-                    <span className="mono-label mt-auto pt-8 text-[0.65rem] uppercase tracking-[0.18em] text-chrome-500">
+                    <span className="mono-label mt-auto pt-8 text-[0.65rem] uppercase tracking-[0.18em] text-mercury-500">
                       View details
                     </span>
                   </Link>
@@ -177,25 +175,25 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           {previous ? (
             <Link
               href={`/services/${previous.slug}`}
-              className="surface-card group flex flex-col gap-3 p-6 transition-colors hover:border-electric-400/30"
+              className="group flex flex-col gap-3 border-t border-[color:var(--line)] py-6 transition-colors duration-180 hover:border-[color:var(--line-strong)]"
             >
-              <span className="mono-label inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.2em] text-chrome-500">
+              <span className="mono-label inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.2em] text-mercury-500">
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
                 Previous service
               </span>
-              <span className="font-display text-lg text-white group-hover:text-electric-200">{previous.name}</span>
+              <span className="font-display text-lg text-bone group-hover:text-ember-200">{previous.name}</span>
             </Link>
           ) : <span />}
           {next && (
             <Link
               href={`/services/${next.slug}`}
-              className="surface-card group flex flex-col gap-3 p-6 text-right transition-colors hover:border-electric-400/30"
+              className="group flex flex-col gap-3 border-t border-[color:var(--line)] py-6 text-right transition-colors duration-180 hover:border-[color:var(--line-strong)]"
             >
-              <span className="mono-label inline-flex items-center justify-end gap-2 text-[0.65rem] uppercase tracking-[0.2em] text-chrome-500">
+              <span className="mono-label inline-flex items-center justify-end gap-2 text-[0.65rem] uppercase tracking-[0.2em] text-mercury-500">
                 Next service
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden />
               </span>
-              <span className="font-display text-lg text-white group-hover:text-electric-200">{next.name}</span>
+              <span className="font-display text-lg text-bone group-hover:text-ember-200">{next.name}</span>
             </Link>
           )}
         </div>

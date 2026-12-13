@@ -20,7 +20,7 @@ export function TaxonomyManager({ canDelete }: { canDelete: boolean }) {
   return (
     <div className="space-y-12">
       <section>
-        <h2 className="mb-6 font-display text-xl text-white">Project categories</h2>
+        <h2 className="mb-6 font-display text-xl text-bone">Project categories</h2>
         <ResourceManager
           resource="categories"
           title="Categories"
@@ -36,7 +36,7 @@ export function TaxonomyManager({ canDelete }: { canDelete: boolean }) {
         />
       </section>
       <section>
-        <h2 className="mb-6 font-display text-xl text-white">Insight categories</h2>
+        <h2 className="mb-6 font-display text-xl text-bone">Insight categories</h2>
         <ResourceManager
           resource="blog-categories"
           title="Insight categories"
@@ -52,7 +52,7 @@ export function TaxonomyManager({ canDelete }: { canDelete: boolean }) {
         />
       </section>
       <section>
-        <h2 className="mb-6 font-display text-xl text-white">Technologies</h2>
+        <h2 className="mb-6 font-display text-xl text-bone">Technologies</h2>
         <ResourceManager
           resource="technologies"
           title="Technologies"

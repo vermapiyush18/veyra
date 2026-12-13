@@ -1,13 +1,11 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowDown, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
-import { CrystalHero } from '@/components/three/CrystalHero';
-import { ScrollProgress } from '@/components/motion/ScrollProgress';
+import { ApertureField, ApertureMark } from '@/components/design/Aperture';
+import { EditorialHeading, ProjectChapter, SectionLabel, ServiceIndexRow } from '@/components/design/Editorial';
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion/Reveal';
 import { Button } from '@/components/ui/Button';
 import { EmptyState, SectionHeading, Tag } from '@/components/ui/SectionHeading';
-import { ServiceIcon } from '@/components/ui/ServiceIcon';
-import { ProjectCard } from '@/components/projects/ProjectCard';
 import {
   getPublishedPosts, getPublishedProjects, getPublishedServices, getSettings,
   getTechnologies, getTestimonials,
@@ -51,66 +49,81 @@ export default async function HomePage() {
 
   return (
     <>
-      <ScrollProgress />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
 
-      <section className="relative flex min-h-[92svh] items-center overflow-hidden pb-24 pt-32 md:min-h-[100svh] md:pt-36">
-        <CrystalHero />
-        <div className="grid-noise pointer-events-none absolute inset-0 opacity-70" />
-        <div className="shell relative z-10">
-          <div className="max-w-5xl">
-            <Reveal>
-              <p className="eyebrow mb-8 text-chrome-300">{settings.tagline}</p>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <h1 className="font-display text-[clamp(2.4rem,10vw,3.6rem)] font-medium leading-[1.03] tracking-[-0.045em] text-white sm:text-display-xl sm:leading-[0.93] sm:tracking-[-0.055em]">
-                We build digital<br className="hidden sm:block" />
-                experiences that<br className="hidden sm:block" />
-                <span className="text-gradient">move the future.</span>
-              </h1>
-            </Reveal>
-            <Reveal delay={0.18}>
-              <p className="mt-9 max-w-xl text-base leading-relaxed text-chrome-300 md:text-lg">
-                {settings.description}
-              </p>
-            </Reveal>
-            <Reveal delay={0.26}>
-              <div className="mt-10 flex flex-wrap gap-4">
-                <Button href="/projects">Explore our work <ArrowUpRight className="h-4 w-4" aria-hidden /></Button>
-                <Button href="/contact" variant="secondary">Start a project <ArrowRight className="h-4 w-4" aria-hidden /></Button>
-              </div>
-            </Reveal>
-          </div>
+      <section className="relative flex min-h-[100svh] flex-col overflow-hidden">
+        <ApertureField
+          className="pointer-events-none absolute -right-[46%] top-[8%] h-[120vmin] w-[120vmin] opacity-70 sm:-right-[26%] lg:-right-[8%]"
+          muted
+        />
+        <div className="shell relative z-10 flex flex-1 flex-col justify-center pb-14 pt-32 md:pt-40">
+          <Reveal immediate>
+            <SectionLabel>{settings.tagline || 'Independent digital studio'}</SectionLabel>
+          </Reveal>
+          <Reveal delay={0.08} immediate>
+            <h1 className="mt-8 max-w-6xl font-display text-[clamp(2.4rem,10vw,4rem)] font-medium leading-[1.02] tracking-[-0.045em] text-bone sm:text-display-xl sm:leading-[0.93] sm:tracking-[-0.055em]">
+              We build digital
+              <br className="hidden sm:block" /> experiences that
+              <br className="hidden sm:block" />{' '}
+              <span className="editorial-emphasis">move the future.</span>
+            </h1>
+          </Reveal>
+          <Reveal delay={0.18} immediate>
+            <p className="mt-9 max-w-xl text-base leading-relaxed text-ash md:text-lg">{settings.description}</p>
+          </Reveal>
+          <Reveal delay={0.26} immediate>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button href="/projects">
+                Explore our work <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </Button>
+              <Button href="/contact" variant="secondary">
+                Start a project <ArrowRight className="h-4 w-4" aria-hidden />
+              </Button>
+            </div>
+          </Reveal>
+        </div>
 
-          <div className="mt-20 flex flex-col gap-6 border-t border-white/[0.08] pt-6 text-[0.65rem] uppercase tracking-[0.2em] text-chrome-500 sm:flex-row sm:items-center sm:justify-between md:mt-28">
-            <span className="mono-label">STRATEGY · DESIGN · ENGINEERING · INTELLIGENCE</span>
-            <a href="#studio" className="inline-flex items-center gap-2 text-chrome-300 transition-colors hover:text-white">
+        <div className="relative z-10 border-t border-[color:var(--line)]">
+          <div className="shell flex flex-col gap-5 py-6 sm:flex-row sm:items-center sm:justify-between">
+            <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-mercury-500">
+              Strategy / Design / Engineering / Intelligence
+            </span>
+            <a
+              href="#studio"
+              className="link-editorial inline-flex w-fit items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.2em] text-ash transition-colors duration-180 hover:text-bone"
+            >
               Scroll to explore <ArrowDown className="h-3.5 w-3.5" aria-hidden />
             </a>
           </div>
         </div>
       </section>
 
-      <section id="studio" className="border-t border-white/[0.06] py-section">
+      <section id="studio" className="border-t border-[color:var(--line)] py-section">
         <div className="shell">
           <Reveal>
-            <p className="eyebrow mb-8">01 / The studio</p>
+            <SectionLabel>01 / The studio</SectionLabel>
           </Reveal>
-          <div className="grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-24">
+          <div className="mt-10 grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-24">
             <Reveal delay={0.05}>
-              <h2 className="font-display text-display-md font-medium leading-tight text-white">
-                Good digital work starts with <span className="text-chrome-400">clarity</span>, then earns trust through <span className="text-electric-300">craft</span>.
-              </h2>
+              <EditorialHeading as="h2" variant="section">
+                Good digital work starts with <span className="editorial-emphasis">clarity</span>, then earns trust
+                through <span className="editorial-emphasis">craft</span>.
+              </EditorialHeading>
             </Reveal>
             <Reveal delay={0.12}>
-              <div className="space-y-6 text-[0.98rem] leading-relaxed text-chrome-400">
+              <div className="space-y-6 text-[0.98rem] leading-relaxed text-ash">
                 <p>
-                  VEYRA STUDIO brings strategy, design and engineering into one room. We work with teams that need more than a visual refresh — they need a product that is understandable, fast and built to evolve.
+                  VEYRA STUDIO brings strategy, design and engineering into one room. We work with teams that need more
+                  than a visual refresh — they need a product that is understandable, fast and built to evolve.
                 </p>
                 <p>
-                  Every engagement begins with the real problem: the audience, the constraints and the decision the work needs to support. From there, we make a small number of deliberate choices and execute them well.
+                  Every engagement begins with the real problem: the audience, the constraints and the decision the work
+                  needs to support. From there, we make a small number of deliberate choices and execute them well.
                 </p>
-                <Link href="/about" className="inline-flex items-center gap-2 pt-2 text-sm font-medium text-white transition-colors hover:text-electric-300">
+                <Link
+                  href="/about"
+                  className="link-editorial inline-flex items-center gap-2 pt-2 text-sm font-medium text-bone transition-colors duration-180 hover:text-ember-200"
+                >
                   Inside the studio <ArrowUpRight className="h-4 w-4" aria-hidden />
                 </Link>
               </div>
@@ -121,8 +134,8 @@ export default async function HomePage() {
             <div className="hairline mb-8" />
             <div className="flex flex-wrap gap-x-8 gap-y-4">
               {ABOUT_VALUES.map((value) => (
-                <div key={value.title} className="flex items-center gap-2 text-sm text-chrome-300">
-                  <Check className="h-3.5 w-3.5 text-electric-400" aria-hidden />
+                <div key={value.title} className="flex items-center gap-2 text-sm text-mercury-300">
+                  <Check className="h-3.5 w-3.5 text-ember-400" aria-hidden />
                   {value.title}
                 </div>
               ))}
@@ -131,99 +144,124 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-white/[0.06] py-section">
+      <section className="border-t border-[color:var(--line)] py-section">
         <div className="shell">
           <Reveal>
             <SectionHeading
               eyebrow="02 / Selected work"
-              title={<>Work that solves<br />a real problem.</>}
+              title={
+                <>
+                  Work that solves
+                  <br />a <span className="editorial-emphasis">real problem.</span>
+                </>
+              }
               description="A focused selection of published projects. Every case study explains the brief, the decisions and the outcome."
-              action={<Button href="/projects" variant="secondary">View all projects <ArrowUpRight className="h-4 w-4" aria-hidden /></Button>}
+              action={
+                <Button href="/projects" variant="secondary">
+                  View all projects <ArrowUpRight className="h-4 w-4" aria-hidden />
+                </Button>
+              }
             />
           </Reveal>
-          <StaggerGroup className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {shownProjects.map((project, index) => (
-              <StaggerItem key={project.id}>
-                <ProjectCard project={project} index={index} featured={Boolean(featured.length)} />
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
-          {shownProjects.length === 0 && (
+          {shownProjects.length > 0 ? (
+            <div className="mt-14">
+              {shownProjects.map((project, index) => (
+                <ProjectChapter key={project.id} project={project} index={index} reverse={index % 2 === 1} />
+              ))}
+            </div>
+          ) : (
             <Reveal className="mt-14">
               <EmptyState
                 title="Selected work is being prepared"
                 description="Case studies will appear here once the studio publishes them. In the meantime, we can discuss what your project needs directly."
-                action={<Button href="/contact" variant="secondary" >Discuss a project</Button>}
+                action={<Button href="/contact" variant="secondary">Discuss a project</Button>}
               />
             </Reveal>
           )}
         </div>
       </section>
 
-      <section className="border-y border-white/[0.06] bg-ink-900/40 py-section">
+      <section className="border-y border-[color:var(--line)] bg-obsidian py-section">
         <div className="shell">
           <Reveal>
             <SectionHeading
               eyebrow="03 / Capabilities"
-              title={<>One studio, the whole<br />digital stack.</>}
+              title={
+                <>
+                  One studio, the whole
+                  <br />
+                  <span className="editorial-emphasis">digital stack.</span>
+                </>
+              }
               description="From first sketch to production infrastructure, the work stays connected."
-              action={<Button href="/services" variant="ghost">All services <ArrowRight className="h-4 w-4" aria-hidden /></Button>}
+              action={
+                <Button href="/services" variant="ghost">
+                  All services <ArrowRight className="h-4 w-4" aria-hidden />
+                </Button>
+              }
             />
           </Reveal>
-          <StaggerGroup className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-3">
-            {shownServices.map((service) => (
-              <StaggerItem key={service.id} className="h-full">
-                <Link href={`/services/${service.slug}`} className="group flex h-full min-h-[220px] flex-col bg-ink-900 p-7 transition-colors duration-500 hover:bg-ink-800">
-                  <div className="flex items-start justify-between">
-                    <span className="text-electric-300"><ServiceIcon name={service.icon} /></span>
-                    <ArrowUpRight className="h-4 w-4 text-chrome-500 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" aria-hidden />
-                  </div>
-                  <h3 className="mt-10 font-display text-lg text-white">{service.name}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-chrome-400">{service.short_description}</p>
-                  <span className="mt-auto pt-6 text-[0.65rem] uppercase tracking-[0.18em] text-chrome-500">{service.category}</span>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
+          <Reveal className="mt-12">
+            <div className="grid lg:grid-cols-2 lg:gap-x-16">
+              {shownServices.map((service, index) => (
+                <ServiceIndexRow key={service.id} service={service} index={index} />
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="py-section">
         <div className="shell grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
           <Reveal>
-            <p className="eyebrow mb-7">04 / Why VEYRA</p>
-            <h2 className="font-display text-display-md font-medium text-white">Deliberate by design. Reliable by engineering.</h2>
+            <SectionLabel>04 / Why VEYRA</SectionLabel>
+            <h2 className="mt-7 font-display text-display-md font-medium text-bone">
+              Deliberate by design. <span className="editorial-emphasis">Reliable by engineering.</span>
+            </h2>
           </Reveal>
           <StaggerGroup className="grid gap-px sm:grid-cols-2">
             {ABOUT_VALUES.map((value, index) => (
-              <StaggerItem key={value.title} className="border-t border-white/[0.09] py-8 sm:px-7 sm:first:pl-0 sm:odd:border-r">
-                <span className="mono-label text-xs text-electric-400">0{index + 1}</span>
-                <h3 className="mt-5 font-display text-xl text-white">{value.title}</h3>
-                <p className="mt-3 max-w-sm text-sm leading-relaxed text-chrome-400">{value.description}</p>
+              <StaggerItem
+                key={value.title}
+                className="border-t border-[color:var(--line)] py-8 sm:px-7 sm:first:pl-0 sm:odd:border-r"
+              >
+                <span className="font-mono text-[0.62rem] tracking-[0.16em] text-ember-300">0{index + 1}</span>
+                <h3 className="mt-5 font-display text-xl font-medium text-bone">{value.title}</h3>
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-ash">{value.description}</p>
               </StaggerItem>
             ))}
           </StaggerGroup>
         </div>
       </section>
 
-      <section className="border-y border-white/[0.06] bg-gradient-to-b from-ink-900/70 to-ink-950 py-section">
+      <section className="border-y border-[color:var(--line)] bg-obsidian py-section">
         <div className="shell">
           <Reveal>
-            <SectionHeading eyebrow="05 / How we work" title="A process you can see." description="Seven stages, clear decision points, no mystery about what happens next." />
+            <SectionHeading
+              eyebrow="05 / How we work"
+              title={
+                <>
+                  A process <span className="editorial-emphasis">you can see.</span>
+                </>
+              }
+              description="Seven stages, clear decision points, no mystery about what happens next."
+            />
           </Reveal>
           <div className="mt-14 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
             {PROCESS_STEPS.slice(0, 4).map((step, index) => (
               <Reveal key={step.number} delay={index * 0.06}>
-                <div className="border-t border-white/10 pt-6">
-                  <span className="mono-label text-xs text-electric-400">{step.number}</span>
-                  <h3 className="mt-5 font-display text-xl text-white">{step.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-chrome-400">{step.description}</p>
+                <div className="border-t border-[color:var(--line)] pt-6">
+                  <span className="font-mono text-[0.62rem] tracking-[0.16em] text-ember-300">{step.number}</span>
+                  <h3 className="mt-5 font-display text-xl font-medium text-bone">{step.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ash">{step.description}</p>
                 </div>
               </Reveal>
             ))}
           </div>
           <Reveal className="mt-10">
-            <Button href="/process" variant="secondary">See the full process <ArrowRight className="h-4 w-4" aria-hidden /></Button>
+            <Button href="/process" variant="secondary">
+              See the full process <ArrowRight className="h-4 w-4" aria-hidden />
+            </Button>
           </Reveal>
         </div>
       </section>
@@ -231,45 +269,63 @@ export default async function HomePage() {
       <section className="py-section">
         <div className="shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
           <Reveal>
-            <p className="eyebrow mb-7">06 / Technology</p>
-            <h2 className="font-display text-display-md font-medium text-white">Tooling chosen for the problem, not the trend.</h2>
-            <p className="mt-6 max-w-md text-sm leading-relaxed text-chrome-400">
-              We use mature, well-supported technologies and keep the stack as small as the work allows. That makes products easier to hand over, secure and maintain.
+            <SectionLabel>06 / Technology</SectionLabel>
+            <h2 className="mt-7 font-display text-display-md font-medium text-bone">
+              Tooling chosen for the problem, <span className="editorial-emphasis">not the trend.</span>
+            </h2>
+            <p className="mt-6 max-w-md text-sm leading-relaxed text-ash">
+              We use mature, well-supported technologies and keep the stack as small as the work allows. That makes
+              products easier to hand over, secure and maintain.
             </p>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="flex flex-wrap gap-3">
-              {capabilityList.map((name) => <Tag key={name} className="px-4 py-2 text-sm">{name}</Tag>)}
+            <div className="flex flex-wrap gap-2.5">
+              {capabilityList.map((name) => (
+                <Tag key={name} className="px-4 py-2 text-[0.7rem] normal-case tracking-[0.04em]">
+                  {name}
+                </Tag>
+              ))}
             </div>
             <div className="mt-12 hairline" />
-            <p className="mt-6 max-w-lg text-sm leading-relaxed text-chrome-400">
-              Have a platform already in place? We can work within it, document the integration and leave the system better than we found it.
+            <p className="mt-6 max-w-lg text-sm leading-relaxed text-ash">
+              Have a platform already in place? We can work within it, document the integration and leave the system
+              better than we found it.
             </p>
           </Reveal>
         </div>
       </section>
 
       {settings.testimonials_enabled && (
-        <section className="border-y border-white/[0.06] bg-ink-900/50 py-section">
+        <section className="border-y border-[color:var(--line)] bg-obsidian py-section">
           <div className="shell">
             <Reveal>
-              <SectionHeading eyebrow="07 / Client words" title="Verified feedback only." />
+              <SectionHeading
+                eyebrow="07 / Client words"
+                title={
+                  <>
+                    Verified <span className="editorial-emphasis">feedback only.</span>
+                  </>
+                }
+              />
             </Reveal>
             <Reveal className="mt-12">
               {testimonials.length ? (
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
                   {testimonials.slice(0, 3).map((item) => (
-                    <blockquote key={item.id} className="surface-card p-7">
-                      <p className="font-display text-lg leading-relaxed text-chrome-100">“{item.quote}”</p>
-                      <footer className="mt-6 border-t border-white/[0.08] pt-5 text-sm text-chrome-400">
-                        <span className="text-white">{item.client_name}</span>
-                        {item.company && ` — ${item.company}`}
+                    <blockquote key={item.id} className="border-l border-ember-400/60 pl-6">
+                      <p className="font-serif text-2xl italic leading-snug text-bone">“{item.quote}”</p>
+                      <footer className="mt-6 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-mercury-500">
+                        <span className="text-mercury-300">{item.client_name}</span>
+                        {item.company && ` / ${item.company}`}
                       </footer>
                     </blockquote>
                   ))}
                 </div>
               ) : (
-                <EmptyState title="No testimonials published yet" description="We publish client feedback only after the client has approved the exact wording." />
+                <EmptyState
+                  title="No testimonials published yet"
+                  description="We publish client feedback only after the client has approved the exact wording."
+                />
               )}
             </Reveal>
           </div>
@@ -277,45 +333,86 @@ export default async function HomePage() {
       )}
 
       {settings.insights_enabled && (
-        <section className="border-t border-white/[0.06] py-section">
+        <section className="border-t border-[color:var(--line)] py-section">
           <div className="shell">
             <Reveal>
-              <SectionHeading eyebrow="08 / Insights" title="Notes from the workbench." action={<Button href="/blog" variant="ghost">All insights <ArrowRight className="h-4 w-4" aria-hidden /></Button>} />
+              <SectionHeading
+                eyebrow="08 / Insights"
+                title={
+                  <>
+                    Notes from the <span className="editorial-emphasis">workbench.</span>
+                  </>
+                }
+                action={
+                  <Button href="/blog" variant="ghost">
+                    All insights <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Button>
+                }
+              />
             </Reveal>
             {posts.length ? (
-              <StaggerGroup className="mt-14 grid gap-6 md:grid-cols-3">
-                {posts.slice(0, 3).map((post) => (
-                  <StaggerItem key={post.id}>
-                    <Link href={`/blog/${post.slug}`} className="surface-card group block h-full p-7">
-                      <span className="text-[0.68rem] uppercase tracking-[0.18em] text-electric-300">{post.category?.name ?? 'Insight'}</span>
-                      <h3 className="mt-6 font-display text-xl text-white transition-colors group-hover:text-electric-200">{post.title}</h3>
-                      {post.excerpt && <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-chrome-400">{post.excerpt}</p>}
-                      <span className="mt-8 inline-flex items-center gap-2 text-xs text-chrome-300">Read article <ArrowUpRight className="h-3.5 w-3.5" aria-hidden /></span>
+              <div className="mt-12 border-t border-[color:var(--line)]">
+                {posts.slice(0, 3).map((post, index) => (
+                  <Reveal key={post.id} delay={index * 0.05}>
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="group grid gap-4 border-b border-[color:var(--line)] py-7 md:grid-cols-[8rem_1fr_auto] md:items-start md:gap-8"
+                    >
+                      <span className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-ember-300">
+                        {post.category?.name ?? 'Insight'}
+                      </span>
+                      <span>
+                        <span className="block font-display text-xl font-medium tracking-[-0.02em] text-bone transition-colors duration-180 group-hover:text-ember-200 md:text-2xl">
+                          {post.title}
+                        </span>
+                        {post.excerpt && (
+                          <span className="mt-2 line-clamp-2 block max-w-2xl text-sm leading-relaxed text-ash">
+                            {post.excerpt}
+                          </span>
+                        )}
+                      </span>
+                      <ArrowUpRight className="hidden h-4 w-4 text-mercury-500 transition-[color,transform] duration-180 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ember-300 md:block" aria-hidden />
                     </Link>
-                  </StaggerItem>
+                  </Reveal>
                 ))}
-              </StaggerGroup>
+              </div>
             ) : (
-              <Reveal className="mt-14">
-                <EmptyState title="No insights published yet" description="Articles will appear here when the studio has something useful to share." />
+              <Reveal className="mt-12">
+                <EmptyState
+                  title="No insights published yet"
+                  description="Articles will appear here when the studio has something useful to share."
+                />
               </Reveal>
             )}
           </div>
         </section>
       )}
 
-      <section className="relative overflow-hidden border-t border-white/[0.06] py-section">
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-electric-500/[0.09] blur-[150px]" />
+      <section className="relative overflow-hidden border-t border-[color:var(--line)] py-section">
+        <ApertureField
+          muted
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[820px] w-[820px] -translate-x-1/2 -translate-y-1/2 opacity-50"
+        />
         <div className="shell relative text-center">
           <Reveal>
-            <p className="eyebrow mx-auto justify-center">09 / Next step</p>
-            <h2 className="mx-auto mt-8 max-w-4xl font-display text-display-lg font-medium text-white">Have something ambitious in mind?</h2>
-            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-chrome-400">
-              Tell us what you are building and what needs to change. We will reply with an honest view of the scope and the best way forward.
+            <div className="mx-auto flex w-fit items-center gap-4">
+              <ApertureMark className="h-8 w-8 opacity-70" />
+              <SectionLabel>09 / Next step</SectionLabel>
+            </div>
+            <h2 className="mx-auto mt-8 max-w-4xl font-display text-display-lg font-medium text-bone">
+              Have something <span className="editorial-emphasis">ambitious</span> in mind?
+            </h2>
+            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ash">
+              Tell us what you are building and what needs to change. We will reply with an honest view of the scope and
+              the best way forward.
             </p>
-            <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <Button href="/contact">Start a project <ArrowUpRight className="h-4 w-4" aria-hidden /></Button>
-              <Button href="/services" variant="secondary">Explore services</Button>
+            <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+              <Button href="/contact">
+                Start a project <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </Button>
+              <Button href="/services" variant="secondary">
+                Explore services
+              </Button>
             </div>
           </Reveal>
         </div>

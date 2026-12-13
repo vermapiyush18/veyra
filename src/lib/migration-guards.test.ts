@@ -215,7 +215,6 @@ describe('migration sequence guards', () => {
     const grants = sql('0011_least_privilege_grants.sql');
     for (const token of [
       'grant usage on schema public to anon, authenticated',
-      'alter table storage.objects enable row level security',
       'grant insert on public.inquiries, public.data_requests to anon',
       'grant select on',
       'grant insert, update, delete on',

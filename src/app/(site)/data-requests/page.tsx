@@ -23,7 +23,7 @@ export default function DataRequestsPage() {
       />
       <div className="shell pb-section pt-14 md:pt-20">
         <div className="mx-auto max-w-3xl">
-          <p className="mb-8 text-sm leading-relaxed text-chrome-400">
+          <p className="mb-8 text-sm leading-relaxed text-ash">
             Do not include passwords, payment details or other sensitive information. The studio will use the email address
             you provide to review and respond to the request.
           </p>

@@ -37,17 +37,17 @@ function safeModelUrl(member: Awaited<ReturnType<typeof getTeamMemberBySlug>>): 
 }
 
 function HistoryList({ entries, empty }: { entries: TeamHistoryEntry[]; empty: string }) {
-  if (!entries.length) return <p className="text-sm leading-relaxed text-chrome-500">{empty}</p>;
+  if (!entries.length) return <p className="text-sm leading-relaxed text-mercury-500">{empty}</p>;
   return (
     <ul className="space-y-5">
       {entries.map((entry, index) => (
-        <li key={`${entry.title ?? 'entry'}-${index}`} className="border-t border-white/[0.08] pt-5">
+        <li key={`${entry.title ?? 'entry'}-${index}`} className="border-t border-[color:var(--line)] pt-5">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h4 className="font-display text-base text-white">{entry.title ?? entry.organization}</h4>
-            {entry.period && <span className="mono-label text-[0.65rem] text-electric-300">{entry.period}</span>}
+            <h4 className="font-display text-base text-bone">{entry.title ?? entry.organization}</h4>
+            {entry.period && <span className="mono-label text-[0.65rem] text-ember-300">{entry.period}</span>}
           </div>
-          {entry.organization && entry.title && <p className="mt-1 text-sm text-chrome-300">{entry.organization}</p>}
-          {entry.description && <p className="mt-3 text-sm leading-relaxed text-chrome-400">{entry.description}</p>}
+          {entry.organization && entry.title && <p className="mt-1 text-sm text-mercury-300">{entry.organization}</p>}
+          {entry.description && <p className="mt-3 text-sm leading-relaxed text-ash">{entry.description}</p>}
         </li>
       ))}
     </ul>
@@ -93,41 +93,41 @@ export default async function TeamMemberPage({ params }: PageProps) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
 
-      <section className="border-b border-white/[0.06] pt-32">
+      <section className="border-b border-[color:var(--line)] pt-32">
         <div className="shell">
           <Reveal>
-            <Link href="/team" className="inline-flex items-center gap-2 text-sm text-chrome-400 transition-colors hover:text-white">
+            <Link href="/team" className="inline-flex items-center gap-2 text-sm text-ash transition-colors hover:text-bone">
               <ArrowLeft className="h-4 w-4" aria-hidden />
               All team profiles
             </Link>
           </Reveal>
           <div className="grid gap-12 py-16 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20 lg:py-24">
             <Reveal>
-              <div className="mx-auto aspect-square w-full max-w-[360px] overflow-hidden rounded-full border border-white/10 bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950">
+              <div className="mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden border border-[color:var(--line)] bg-gradient-to-br from-graphite via-obsidian to-void">
                 {avatar ? (
                   <img src={avatar} alt={`${member.full_name} profile portrait`} className="h-full w-full object-cover" />
                 ) : (
                   <div className="grid-noise flex h-full w-full items-center justify-center">
-                    <span className="font-display text-8xl text-white/[0.14]" aria-hidden>{member.full_name.charAt(0)}</span>
+                    <span className="font-display text-8xl text-bone/[0.14]" aria-hidden>{member.full_name.charAt(0)}</span>
                   </div>
                 )}
               </div>
             </Reveal>
             <Reveal delay={0.08}>
-              <p className="eyebrow text-electric-300">Published team profile</p>
-              <h1 className="mt-7 font-display text-display-md font-medium leading-[0.98] tracking-[-0.04em] text-white">
+              <p className="eyebrow text-ember-300">Published team profile</p>
+              <h1 className="mt-7 font-display text-display-md font-medium leading-[0.98] tracking-[-0.04em] text-bone">
                 {member.full_name}
               </h1>
-              <p className="mt-5 text-lg text-electric-300">{member.role}</p>
+              <p className="mt-5 text-lg text-ember-300">{member.role}</p>
               {member.short_introduction && (
-                <p className="mt-8 max-w-2xl text-lg leading-relaxed text-chrome-200">{member.short_introduction}</p>
+                <p className="mt-8 max-w-2xl text-lg leading-relaxed text-mercury-200">{member.short_introduction}</p>
               )}
-              {member.bio && <p className="mt-6 max-w-2xl text-sm leading-[1.9] text-chrome-400">{member.bio}</p>}
+              {member.bio && <p className="mt-6 max-w-2xl text-sm leading-[1.9] text-ash">{member.bio}</p>}
               {socials.length > 0 && (
                 <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3" aria-label={`Links for ${member.full_name}`}>
                   {socials.map(({ label, href, Icon }) => (
                     <li key={label}>
-                      <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs text-chrome-300 transition-colors hover:text-white">
+                      <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs text-mercury-300 transition-colors hover:text-bone">
                         <Icon className="h-3.5 w-3.5" aria-hidden />
                         {label}
                       </a>
@@ -140,12 +140,12 @@ export default async function TeamMemberPage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="border-b border-white/[0.06] py-section">
+      <section className="border-b border-[color:var(--line)] py-section">
         <div className="shell">
           <Reveal>
             <SectionHeading
               eyebrow="01 / Interactive 3D"
-              title={model ? 'A profile you can inspect.' : 'Profile detail.'}
+              title={model ? <>A profile you can <span className="editorial-emphasis">inspect.</span></> : 'Profile detail.'}
               description={model
                 ? 'Drag to rotate and scroll to zoom. The model loads only on this profile page and can be reset or opened fullscreen.'
                 : 'No interactive model has been approved for this profile. All published details remain available here.'}
@@ -161,8 +161,8 @@ export default async function TeamMemberPage({ params }: PageProps) {
         <div className="shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <Reveal>
             <p className="eyebrow mb-7">02 / Practice</p>
-            <h2 className="font-display text-display-sm font-medium leading-tight text-white">Approved detail, without inventing history.</h2>
-            <p className="mt-6 max-w-md text-sm leading-relaxed text-chrome-400">
+            <h2 className="font-display text-display-sm font-medium leading-tight text-bone">Approved detail, <span className="editorial-emphasis">without inventing history.</span></h2>
+            <p className="mt-6 max-w-md text-sm leading-relaxed text-ash">
               This profile is published with the consent of the person shown. Only the information provided to the studio
               is displayed.
             </p>
@@ -176,7 +176,7 @@ export default async function TeamMemberPage({ params }: PageProps) {
                 { label: 'Technologies', values: member.technologies },
               ].filter((group) => group.values.length > 0).map((group) => (
                 <div key={group.label}>
-                  <p className="mono-label mb-3 text-[0.65rem] uppercase tracking-[0.18em] text-chrome-500">{group.label}</p>
+                  <p className="mono-label mb-3 text-[0.65rem] uppercase tracking-[0.18em] text-mercury-500">{group.label}</p>
                   <ul className="flex flex-wrap gap-2" aria-label={`${group.label} for ${member.full_name}`}>
                     {group.values.map((value) => <li key={value}><Tag>{value}</Tag></li>)}
                   </ul>
@@ -184,11 +184,11 @@ export default async function TeamMemberPage({ params }: PageProps) {
               ))}
               <div className="grid gap-10 sm:grid-cols-2">
                 <div>
-                  <p className="mono-label mb-5 text-[0.65rem] uppercase tracking-[0.18em] text-chrome-500">Experience</p>
+                  <p className="mono-label mb-5 text-[0.65rem] uppercase tracking-[0.18em] text-mercury-500">Experience</p>
                   <HistoryList entries={member.professional_experience} empty="No professional history has been published." />
                 </div>
                 <div>
-                  <p className="mono-label mb-5 text-[0.65rem] uppercase tracking-[0.18em] text-chrome-500">Education</p>
+                  <p className="mono-label mb-5 text-[0.65rem] uppercase tracking-[0.18em] text-mercury-500">Education</p>
                   <HistoryList entries={member.education} empty="No education history has been published." />
                 </div>
               </div>
@@ -197,25 +197,25 @@ export default async function TeamMemberPage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="border-y border-white/[0.06] bg-ink-900/40 py-section">
+      <section className="border-y border-[color:var(--line)] bg-obsidian/40 py-section">
         <div className="shell">
           <Reveal>
             <SectionHeading
               eyebrow="03 / Contributions"
-              title="Published work connected to this profile."
+              title={<>Published work connected <span className="editorial-emphasis">to this profile.</span></>}
               description="Only live, published case studies are linked here."
             />
           </Reveal>
           <Reveal className="mt-12">
             {contributed.length ? (
-              <ul className="grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid gap-px bg-[color:var(--line)] md:grid-cols-2 lg:grid-cols-3">
                 {contributed.map((project) => (
                   <li key={project.id}>
-                    <Link href={`/projects/${project.slug}`} className="group flex h-full min-h-[180px] flex-col bg-ink-900 p-7 transition-colors hover:bg-ink-800">
-                      <span className="mono-label text-[0.65rem] uppercase tracking-[0.18em] text-electric-300">Case study</span>
-                      <h3 className="mt-6 font-display text-xl text-white">{project.title}</h3>
-                      {project.short_description && <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-chrome-400">{project.short_description}</p>}
-                      <span className="mt-auto inline-flex items-center gap-2 pt-6 text-xs text-chrome-300">
+                    <Link href={`/projects/${project.slug}`} className="group flex h-full min-h-[180px] flex-col bg-obsidian p-7 transition-colors duration-180 hover:bg-graphite">
+                      <span className="mono-label text-[0.65rem] uppercase tracking-[0.18em] text-ember-300">Case study</span>
+                      <h3 className="mt-6 font-display text-xl text-bone">{project.title}</h3>
+                      {project.short_description && <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ash">{project.short_description}</p>}
+                      <span className="mt-auto inline-flex items-center gap-2 pt-6 text-xs text-mercury-300">
                         View project <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
                       </span>
                     </Link>
@@ -235,8 +235,8 @@ export default async function TeamMemberPage({ params }: PageProps) {
       <section className="py-section">
         <div className="shell flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
           <Reveal>
-            <p className="font-display text-xl text-white">{settings.studio_name}</p>
-            <p className="mt-2 max-w-lg text-sm leading-relaxed text-chrome-400">{settings.tagline}</p>
+            <p className="font-display text-xl text-bone">{settings.studio_name}</p>
+            <p className="mt-2 max-w-lg text-sm leading-relaxed text-ash">{settings.tagline}</p>
           </Reveal>
           <Reveal delay={0.08}>
             <Button href="/contact">Start a project <ArrowRight className="h-4 w-4" aria-hidden /></Button>

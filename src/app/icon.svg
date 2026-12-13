@@ -1,13 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="v" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="35%" stop-color="#b4c1d3"/>
-      <stop offset="60%" stop-color="#4da3ff"/>
-      <stop offset="100%" stop-color="#9b7bff"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="#05060a"/>
-  <path d="M9 12 29.7 53h6.4L57 12H46L33.8 41.8 20.1 12H9Z" fill="url(#v)"/>
-  <path d="M9 12 29.7 53h3.2L14 12H9Z" fill="#ffffff" opacity="0.22"/>
+  <rect width="64" height="64" rx="12" fill="#050607"/>
+  <g transform="rotate(-22 32 32)" fill="none">
+    <ellipse cx="32" cy="32" rx="24" ry="13" stroke="#EDE8DF" stroke-opacity="0.32" stroke-width="1.2"/>
+    <ellipse cx="32" cy="32" rx="15" ry="8" stroke="#7E8995" stroke-opacity="0.28" stroke-width="0.8"/>
+  </g>
+  <path d="M22.2 25.6 32 44.4l9.8-18.8" fill="none" stroke="#EDE8DF" stroke-width="2.6" stroke-linecap="square"/>
+  <circle cx="32" cy="32" r="1.8" fill="#DD7A47"/>
 </svg>

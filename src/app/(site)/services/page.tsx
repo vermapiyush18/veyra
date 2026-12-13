@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowUpRight, Check } from 'lucide-react';
-import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion/Reveal';
+import { ArrowUpRight } from 'lucide-react';
+import { ApertureField } from '@/components/design/Aperture';
+import { ServiceIndexRow } from '@/components/design/Editorial';
+import { Reveal } from '@/components/motion/Reveal';
 import { Button } from '@/components/ui/Button';
 import { EmptyState, PageIntro, SectionHeading } from '@/components/ui/SectionHeading';
-import { ServiceIcon } from '@/components/ui/ServiceIcon';
 import { getPublishedServices, getSettings } from '@/lib/data/public';
 import { isSupabaseConfigured } from '@/lib/env';
 import { createMetadata } from '@/lib/seo';
@@ -35,11 +35,15 @@ export default async function ServicesPage() {
     <>
       <PageIntro
         eyebrow="01 / Capabilities"
-        title={<>Services shaped around <span className="text-gradient">the problem.</span></>}
+        title={
+          <>
+            Services shaped around <span className="editorial-emphasis">the problem.</span>
+          </>
+        }
         description="A clear view of the published service areas, from first strategy session through to production support."
       >
         <Reveal delay={0.1}>
-          <p className="mt-9 max-w-2xl text-sm leading-relaxed text-chrome-400">
+          <p className="mt-9 max-w-2xl text-sm leading-relaxed text-ash">
             {configured
               ? 'This list shows only service entries published in the studio content system. It reflects configured services, not guaranteed availability.'
               : 'These are the studio’s standard service areas. When the content system is connected, only published service entries will be shown.'}
@@ -61,7 +65,7 @@ export default async function ServicesPage() {
         </section>
       ) : (
         groups.map((group, index) => (
-          <section key={group.category} className="border-b border-white/[0.06] py-section">
+          <section key={group.category} className="border-b border-[color:var(--line)] py-section">
             <div className="shell">
               <Reveal>
                 <SectionHeading
@@ -70,57 +74,39 @@ export default async function ServicesPage() {
                   description={`Published service areas in ${group.category}. Open an entry for scope, features and technologies.`}
                 />
               </Reveal>
-              <StaggerGroup className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {group.items.map((service) => (
-                  <StaggerItem key={service.id} className="h-full">
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="surface-card group flex h-full flex-col p-7 transition-all duration-700 ease-velvet hover:-translate-y-1 hover:border-electric-400/30"
-                    >
-                      <div className="flex items-start justify-between gap-4">
-                        <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/[0.035] text-electric-300">
-                          <ServiceIcon name={service.icon} className="h-5 w-5" />
-                        </span>
-                        <ArrowUpRight className="h-4 w-4 text-chrome-500 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" aria-hidden />
-                      </div>
-                      <h3 className="mt-8 font-display text-xl font-medium text-white transition-colors group-hover:text-electric-200">{service.name}</h3>
-                      {service.short_description && (
-                        <p className="mt-3 text-sm leading-relaxed text-chrome-400">{service.short_description}</p>
-                      )}
-                      {service.features.length > 0 && (
-                        <ul className="mt-7 space-y-2.5" aria-label={`${service.name} features`}>
-                          {service.features.slice(0, 3).map((feature) => (
-                            <li key={feature} className="flex items-start gap-3 text-sm text-chrome-300">
-                              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-electric-400" aria-hidden />
-                              {feature}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      <span className="mono-label mt-auto pt-10 text-[0.65rem] uppercase tracking-[0.18em] text-chrome-500">
-                        View service details
-                      </span>
-                    </Link>
-                  </StaggerItem>
+              <div className="mt-12">
+                {group.items.map((service, itemIndex) => (
+                  <Reveal key={service.id} delay={itemIndex * 0.04}>
+                    <ServiceIndexRow service={service} index={itemIndex} />
+                  </Reveal>
                 ))}
-              </StaggerGroup>
+              </div>
             </div>
           </section>
         ))
       )}
 
-      <section className="relative overflow-hidden border-t border-white/[0.06] py-section">
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-electric-500/[0.09] blur-[150px]" aria-hidden />
+      <section className="relative overflow-hidden border-t border-[color:var(--line)] py-section">
+        <ApertureField
+          muted
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[760px] w-[760px] -translate-x-1/2 -translate-y-1/2 opacity-45"
+        />
         <div className="shell relative text-center">
           <Reveal>
             <p className="eyebrow mx-auto justify-center">{settings.tagline}</p>
-            <h2 className="mx-auto mt-8 max-w-3xl font-display text-display-md font-medium text-white">Have a project in mind?</h2>
-            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-chrome-400">
+            <h2 className="mx-auto mt-8 max-w-3xl font-display text-display-md font-medium text-bone">
+              Have a project <span className="editorial-emphasis">in mind?</span>
+            </h2>
+            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ash">
               Share the brief and the context. We will reply with an honest view of the scope and the next step.
             </p>
-            <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <Button href="/contact">Start a project <ArrowUpRight className="h-4 w-4" aria-hidden /></Button>
-              <Button href="/projects" variant="secondary">See the work</Button>
+            <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+              <Button href="/contact">
+                Start a project <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </Button>
+              <Button href="/projects" variant="secondary">
+                See the work
+              </Button>
             </div>
           </Reveal>
         </div>

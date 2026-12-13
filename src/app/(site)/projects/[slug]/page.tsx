@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Github } from 'lucide-react';
+import { ApertureField } from '@/components/design/Aperture';
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion/Reveal';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import { ProjectGallery } from '@/components/projects/ProjectGallery';
@@ -99,30 +100,23 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: jsonLd([articleSchema, breadcrumbSchema]) }}
       />
 
-      <section className="relative overflow-hidden border-b border-white/[0.06] pb-16 pt-36 md:pb-24 md:pt-48">
-        {cover ? (
-          <div className="absolute inset-0">
-            <img src={cover} alt="" className="h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-b from-ink-950/70 via-ink-950/85 to-ink-950" aria-hidden />
-          </div>
-        ) : (
-          <div className="grid-noise absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(77,163,255,0.12),transparent_60%)]" aria-hidden />
-        )}
+      <section className="relative overflow-hidden border-b border-[color:var(--line)] pb-16 pt-36 md:pb-24 md:pt-44">
+        <ApertureField muted className="pointer-events-none absolute -right-[18%] top-24 h-[720px] w-[720px] opacity-40" />
         <div className="shell relative min-w-0">
           <Reveal>
-            <nav aria-label="Breadcrumb" className="mb-9 flex flex-wrap items-center gap-2 text-xs text-chrome-400">
-              <Link href="/" className="transition-colors hover:text-white">Home</Link>
+            <nav aria-label="Breadcrumb" className="mb-9 flex flex-wrap items-center gap-2 text-xs text-ash">
+              <Link href="/" className="transition-colors hover:text-bone">Home</Link>
               <span aria-hidden>/</span>
-              <Link href="/projects" className="transition-colors hover:text-white">Projects</Link>
+              <Link href="/projects" className="transition-colors hover:text-bone">Projects</Link>
               <span aria-hidden>/</span>
-              <span aria-current="page" className="max-w-[16rem] truncate text-chrome-200">{project.title}</span>
+              <span aria-current="page" className="max-w-[16rem] truncate text-mercury-200">{project.title}</span>
             </nav>
           </Reveal>
           <Reveal delay={0.05}>
             <p className="eyebrow mb-7">{project.category?.name ?? 'Case study'}</p>
-            <h1 className="max-w-5xl font-display text-display-lg font-medium text-white">{project.title}</h1>
+            <h1 className="max-w-5xl font-display text-display-lg font-medium text-bone">{project.title}</h1>
             {project.short_description && (
-              <p className="mt-7 max-w-2xl break-words text-lg leading-relaxed text-chrome-200">{project.short_description}</p>
+              <p className="mt-7 max-w-2xl break-words text-lg leading-relaxed text-mercury-200">{project.short_description}</p>
             )}
           </Reveal>
           {(liveUrl || githubUrl) && (
@@ -145,39 +139,51 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </div>
             </Reveal>
           )}
+          {cover && (
+            <Reveal delay={0.18}>
+              <div className="relative mt-14 aspect-[16/9] overflow-hidden border border-[color:var(--line)] bg-graphite md:mt-20 md:aspect-[21/9]">
+                <img
+                  src={cover}
+                  alt={`${project.title} project cover`}
+                  className="h-full w-full object-cover"
+                  loading="eager"
+                />
+              </div>
+            </Reveal>
+          )}
         </div>
       </section>
 
       {hasMeta && (
-        <section className="border-b border-white/[0.06] bg-ink-900/40">
+        <section className="border-b border-[color:var(--line)] bg-obsidian/40">
           <div className="shell grid gap-8 py-10 sm:grid-cols-3">
             {project.client_name && (
               <div className="min-w-0">
-                <p className="mono-label text-[0.68rem] uppercase tracking-[0.2em] text-chrome-500">Client</p>
-                <p className="mt-2 break-words text-base text-chrome-100">{project.client_name}</p>
+                <p className="mono-label text-[0.68rem] uppercase tracking-[0.2em] text-mercury-500">Client</p>
+                <p className="mt-2 break-words text-base text-bone">{project.client_name}</p>
               </div>
             )}
             {project.completed_on && (
               <div className="min-w-0">
-                <p className="mono-label text-[0.68rem] uppercase tracking-[0.2em] text-chrome-500">Completed</p>
-                <p className="mt-2 text-base text-chrome-100">{formatDate(project.completed_on)}</p>
+                <p className="mono-label text-[0.68rem] uppercase tracking-[0.2em] text-mercury-500">Completed</p>
+                <p className="mt-2 text-base text-bone">{formatDate(project.completed_on)}</p>
               </div>
             )}
             {project.category && (
               <div className="min-w-0">
-                <p className="mono-label text-[0.68rem] uppercase tracking-[0.2em] text-chrome-500">Category</p>
-                <p className="mt-2 break-words text-base text-chrome-100">{project.category.name}</p>
+                <p className="mono-label text-[0.68rem] uppercase tracking-[0.2em] text-mercury-500">Category</p>
+                <p className="mt-2 break-words text-base text-bone">{project.category.name}</p>
               </div>
             )}
           </div>
         </section>
       )}
 
-      <section className="border-b border-white/[0.06] py-section">
+      <section className="border-b border-[color:var(--line)] py-section">
         <div className="shell grid gap-10 lg:grid-cols-[0.45fr_1fr] lg:gap-24">
           <Reveal>
             <p className="eyebrow mb-7">01 / Overview</p>
-            <h2 className="font-display text-display-md font-medium text-white">The brief in context.</h2>
+            <h2 className="font-display text-display-md font-medium text-bone">The brief in context.</h2>
           </Reveal>
           <Reveal delay={0.1} className="min-w-0">
             {overview ? (
@@ -193,24 +199,24 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       </section>
 
       {(project.objectives || project.challenges) && (
-        <section className="border-b border-white/[0.06] py-section">
+        <section className="border-b border-[color:var(--line)] py-section">
           <div className="shell">
             <Reveal>
-              <SectionHeading eyebrow="02 / Discovery" title="Objectives and the problem." />
+              <SectionHeading eyebrow="02 / Discovery" title={<>Objectives and the <span className="editorial-emphasis">problem.</span></>} />
             </Reveal>
             <div className="mt-12 grid gap-8 md:grid-cols-2">
               {project.objectives && (
                 <Reveal>
-                  <article className="surface-card h-full p-8">
-                    <span className="mono-label text-xs uppercase tracking-[0.2em] text-electric-400">Objectives</span>
+                  <article className="h-full border-t border-[color:var(--line)] pt-8">
+                    <span className="mono-label text-xs uppercase tracking-[0.2em] text-ember-400">Objectives</span>
                     <div className="prose-veya mt-6 max-w-none"><p>{project.objectives}</p></div>
                   </article>
                 </Reveal>
               )}
               {project.challenges && (
                 <Reveal delay={0.1}>
-                  <article className="surface-card h-full p-8">
-                    <span className="mono-label text-xs uppercase tracking-[0.2em] text-electric-400">Problem</span>
+                  <article className="h-full border-t border-[color:var(--line)] pt-8">
+                    <span className="mono-label text-xs uppercase tracking-[0.2em] text-ember-400">Problem</span>
                     <div className="prose-veya mt-6 max-w-none"><p>{project.challenges}</p></div>
                   </article>
                 </Reveal>
@@ -221,11 +227,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       )}
 
       {project.solutions && (
-        <section className="border-b border-white/[0.06] bg-ink-900/40 py-section">
+        <section className="border-b border-[color:var(--line)] bg-obsidian/40 py-section">
           <div className="shell grid gap-10 lg:grid-cols-[0.45fr_1fr] lg:gap-24">
             <Reveal>
               <p className="eyebrow mb-7">03 / Approach</p>
-              <h2 className="font-display text-display-md font-medium text-white">Strategy and solution.</h2>
+              <h2 className="font-display text-display-md font-medium text-bone">Strategy and solution.</h2>
             </Reveal>
             <Reveal delay={0.1} className="min-w-0">
               <div className="prose-veya max-w-none"><p>{project.solutions}</p></div>
@@ -235,11 +241,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       )}
 
       {project.design_approach && (
-        <section className="border-b border-white/[0.06] py-section">
+        <section className="border-b border-[color:var(--line)] py-section">
           <div className="shell grid gap-10 lg:grid-cols-[0.45fr_1fr] lg:gap-24">
             <Reveal>
               <p className="eyebrow mb-7">04 / Craft</p>
-              <h2 className="font-display text-display-md font-medium text-white">Design and development.</h2>
+              <h2 className="font-display text-display-md font-medium text-bone">Design and development.</h2>
             </Reveal>
             <Reveal delay={0.1} className="min-w-0">
               <div className="prose-veya max-w-none"><p>{project.design_approach}</p></div>
@@ -249,21 +255,21 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       )}
 
       {project.key_features.length > 0 && (
-        <section className="border-b border-white/[0.06] py-section">
+        <section className="border-b border-[color:var(--line)] py-section">
           <div className="shell">
             <Reveal>
               <SectionHeading
                 eyebrow="05 / Delivered"
-                title="Key features."
+                title={<>Key <span className="editorial-emphasis">features.</span></>}
                 description="The functionality recorded in this published case study."
               />
             </Reveal>
             <StaggerGroup className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {project.key_features.map((feature) => (
                 <StaggerItem key={feature} className="h-full">
-                  <div className="surface-card flex h-full items-start gap-3 p-6">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-electric-400" aria-hidden />
-                    <p className="text-sm leading-relaxed text-chrome-200">{feature}</p>
+                  <div className="flex h-full items-start gap-3 border-t border-[color:var(--line)] pt-5">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-ember-400" aria-hidden />
+                    <p className="text-sm leading-relaxed text-mercury-200">{feature}</p>
                   </div>
                 </StaggerItem>
               ))}
@@ -273,11 +279,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       )}
 
       {(project.technologies?.length ?? 0) > 0 && (
-        <section className="border-b border-white/[0.06] bg-ink-900/40 py-section">
+        <section className="border-b border-[color:var(--line)] bg-obsidian/40 py-section">
           <div className="shell grid gap-8 lg:grid-cols-[0.45fr_1fr] lg:gap-24">
             <Reveal>
               <p className="eyebrow mb-7">06 / Stack</p>
-              <h2 className="font-display text-2xl font-medium text-white">Technologies used.</h2>
+              <h2 className="font-display text-2xl font-medium text-bone">Technologies used.</h2>
             </Reveal>
             <Reveal delay={0.1}>
               <ul className="flex flex-wrap gap-3" aria-label={`Technologies used in ${project.title}`}>
@@ -291,10 +297,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       )}
 
       {hasGallery && (
-        <section className="border-b border-white/[0.06] py-section">
+        <section className="border-b border-[color:var(--line)] py-section">
           <div className="shell">
             <Reveal>
-              <SectionHeading eyebrow="07 / Visuals" title="Project gallery." description="Select an image to open it in full view." />
+              <SectionHeading eyebrow="07 / Visuals" title={<>Project <span className="editorial-emphasis">gallery.</span></>} description="Select an image to open it in full view." />
             </Reveal>
             <Reveal delay={0.1} className="mt-12 min-w-0">
               <ProjectGallery media={gallery} />
@@ -304,12 +310,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       )}
 
       {videoLinks.length > 0 && (
-        <section className="border-b border-white/[0.06] bg-ink-900/40 py-section">
+        <section className="border-b border-[color:var(--line)] bg-obsidian/40 py-section">
           <div className="shell">
             <Reveal>
               <p className="eyebrow mb-7">Video</p>
-              <h2 className="font-display text-2xl font-medium text-white">Watch the project.</h2>
-              <p className="mt-5 text-sm text-chrome-400">Videos open on their hosted platform in a new tab.</p>
+              <h2 className="font-display text-2xl font-medium text-bone">Watch the project.</h2>
+              <p className="mt-5 text-sm text-ash">Videos open on their hosted platform in a new tab.</p>
               <div className="mt-8 flex flex-wrap gap-4">
                 {videoLinks.map((url) => (
                   <Button key={url} href={url} external variant="secondary">
@@ -324,12 +330,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       )}
 
       {project.results && (
-        <section className="border-b border-white/[0.06] py-section">
+        <section className="border-b border-[color:var(--line)] py-section">
           <div className="shell">
             <Reveal>
               <SectionHeading
                 eyebrow="08 / Results"
-                title="Results"
+                title={<>The <span className="editorial-emphasis">outcome.</span></>}
                 description="Reproduced as recorded in the published case study."
               />
               <div className="prose-veya mt-10 max-w-none whitespace-pre-line"><p>{project.results}</p></div>
@@ -339,12 +345,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       )}
 
       {related.length > 0 && (
-        <section className="border-b border-white/[0.06] py-section">
+        <section className="border-b border-[color:var(--line)] py-section">
           <div className="shell">
             <Reveal>
               <SectionHeading
                 eyebrow="09 / More work"
-                title="Related projects."
+                title={<>Related <span className="editorial-emphasis">projects.</span></>}
                 description="Other published work in the same category, or the most recent studies."
                 action={<Button href="/projects" variant="ghost">All projects <ArrowUpRight className="h-4 w-4" aria-hidden /></Button>}
               />
@@ -365,25 +371,25 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           {previous ? (
             <Link
               href={`/projects/${previous.slug}`}
-              className="surface-card group flex min-w-0 flex-col gap-3 p-6 transition-colors hover:border-electric-400/30"
+              className="group flex min-w-0 flex-col gap-3 border-t border-[color:var(--line)] py-6 transition-colors duration-180 hover:border-[color:var(--line-strong)]"
             >
-              <span className="mono-label inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.2em] text-chrome-500">
+              <span className="mono-label inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.2em] text-mercury-500">
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
                 Previous project
               </span>
-              <span className="break-words font-display text-lg text-white group-hover:text-electric-200">{previous.title}</span>
+              <span className="break-words font-display text-lg text-bone group-hover:text-ember-200">{previous.title}</span>
             </Link>
           ) : <span />}
           {next && (
             <Link
               href={`/projects/${next.slug}`}
-              className="surface-card group flex min-w-0 flex-col gap-3 p-6 text-right transition-colors hover:border-electric-400/30"
+              className="group flex min-w-0 flex-col gap-3 border-t border-[color:var(--line)] py-6 text-right transition-colors duration-180 hover:border-[color:var(--line-strong)]"
             >
-              <span className="mono-label inline-flex items-center justify-end gap-2 text-[0.65rem] uppercase tracking-[0.2em] text-chrome-500">
+              <span className="mono-label inline-flex items-center justify-end gap-2 text-[0.65rem] uppercase tracking-[0.2em] text-mercury-500">
                 Next project
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden />
               </span>
-              <span className="break-words font-display text-lg text-white group-hover:text-electric-200">{next.title}</span>
+              <span className="break-words font-display text-lg text-bone group-hover:text-ember-200">{next.title}</span>
             </Link>
           )}
         </div>

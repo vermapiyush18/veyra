@@ -75,10 +75,10 @@ export default async function AdminOverviewPage() {
           <Link key={stat.label} href={stat.href} className="transition-transform hover:-translate-y-0.5">
             <AdminCard className="flex h-full items-start justify-between p-5">
               <div>
-                <p className="text-xs uppercase tracking-[0.14em] text-chrome-500">{stat.label}</p>
-                <p className="mt-4 font-display text-4xl text-white">{stat.value}</p>
+                <p className="text-xs uppercase tracking-[0.14em] text-mercury-500">{stat.label}</p>
+                <p className="mt-4 font-display text-4xl text-bone">{stat.value}</p>
               </div>
-              <stat.icon className="h-5 w-5 text-electric-300" aria-hidden />
+              <stat.icon className="h-5 w-5 text-ember-300" aria-hidden />
             </AdminCard>
           </Link>
         ))}
@@ -88,46 +88,46 @@ export default async function AdminOverviewPage() {
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           <AdminCard className="p-6">
             <div className="mb-5 flex items-center justify-between">
-              <h2 className="font-display text-lg text-white">Recent inquiries</h2>
-              <Link href="/admin/inquiries" className="text-xs text-electric-300 hover:text-white">View all</Link>
+              <h2 className="font-display text-lg text-bone">Recent inquiries</h2>
+              <Link href="/admin/inquiries" className="text-xs text-ember-300 hover:text-bone">View all</Link>
             </div>
             <ul className="space-y-4">
               {(recentInquiries ?? []).map((item) => (
-                <li key={item.id} className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-3 text-sm last:border-0 last:pb-0">
-                  <span className="truncate text-chrome-200">{item.full_name}</span>
-                  <span className="shrink-0 text-xs text-chrome-500">{item.status}</span>
+                <li key={item.id} className="flex items-center justify-between gap-4 border-b border-[color:var(--line)] pb-3 text-sm last:border-0 last:pb-0">
+                  <span className="truncate text-mercury-200">{item.full_name}</span>
+                  <span className="shrink-0 text-xs text-mercury-500">{item.status}</span>
                 </li>
               ))}
-              {(recentInquiries ?? []).length === 0 && <li className="text-sm text-chrome-500">No inquiries received yet.</li>}
+              {(recentInquiries ?? []).length === 0 && <li className="text-sm text-mercury-500">No inquiries received yet.</li>}
             </ul>
           </AdminCard>
 
           <AdminCard className="p-6">
             <div className="mb-5 flex items-center justify-between">
-              <h2 className="font-display text-lg text-white">Recently updated projects</h2>
-              <Link href="/admin/projects" className="text-xs text-electric-300 hover:text-white">View all</Link>
+              <h2 className="font-display text-lg text-bone">Recently updated projects</h2>
+              <Link href="/admin/projects" className="text-xs text-ember-300 hover:text-bone">View all</Link>
             </div>
             <ul className="space-y-4">
               {(recentProjects ?? []).map((item) => (
-                <li key={item.id} className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-3 text-sm last:border-0 last:pb-0">
-                  <span className="truncate text-chrome-200">{item.title}</span>
-                  <span className="shrink-0 text-xs text-chrome-500">{item.status}</span>
+                <li key={item.id} className="flex items-center justify-between gap-4 border-b border-[color:var(--line)] pb-3 text-sm last:border-0 last:pb-0">
+                  <span className="truncate text-mercury-200">{item.title}</span>
+                  <span className="shrink-0 text-xs text-mercury-500">{item.status}</span>
                 </li>
               ))}
-              {(recentProjects ?? []).length === 0 && <li className="text-sm text-chrome-500">No projects yet.</li>}
+              {(recentProjects ?? []).length === 0 && <li className="text-sm text-mercury-500">No projects yet.</li>}
             </ul>
           </AdminCard>
 
           <AdminCard className="p-6 lg:col-span-2">
-            <h2 className="mb-5 font-display text-lg text-white">Recent activity</h2>
+            <h2 className="mb-5 font-display text-lg text-bone">Recent activity</h2>
             <ul className="space-y-4">
               {(recentActivity ?? []).map((item) => (
-                <li key={item.id} className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-3 text-sm last:border-0 last:pb-0">
-                  <span className="truncate text-chrome-200">{item.action.replaceAll('_', ' ')} · {item.resource.replaceAll('_', ' ')}</span>
-                  <span className="shrink-0 text-xs text-chrome-500">{textDate(item.created_at)}</span>
+                <li key={item.id} className="flex items-center justify-between gap-4 border-b border-[color:var(--line)] pb-3 text-sm last:border-0 last:pb-0">
+                  <span className="truncate text-mercury-200">{item.action.replaceAll('_', ' ')} · {item.resource.replaceAll('_', ' ')}</span>
+                  <span className="shrink-0 text-xs text-mercury-500">{textDate(item.created_at)}</span>
                 </li>
               ))}
-              {(recentActivity ?? []).length === 0 && <li className="text-sm text-chrome-500">No activity recorded yet.</li>}
+              {(recentActivity ?? []).length === 0 && <li className="text-sm text-mercury-500">No activity recorded yet.</li>}
             </ul>
           </AdminCard>
         </div>
@@ -135,8 +135,8 @@ export default async function AdminOverviewPage() {
 
       {isAdmin && (
         <AdminCard className="mt-6 flex items-center gap-4 p-5">
-          <Inbox className="h-5 w-5 shrink-0 text-electric-300" aria-hidden />
-          <p className="text-sm text-chrome-300">Manage published content, review inquiries and configure the website from the navigation.</p>
+          <Inbox className="h-5 w-5 shrink-0 text-ember-300" aria-hidden />
+          <p className="text-sm text-mercury-300">Manage published content, review inquiries and configure the website from the navigation.</p>
         </AdminCard>
       )}
     </div>

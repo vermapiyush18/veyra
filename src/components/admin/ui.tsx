@@ -10,8 +10,8 @@ export function AdminPageHeader({ title, description, action }: { title: string;
   return (
     <div className="mb-9 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="font-display text-3xl font-medium text-white md:text-4xl">{title}</h1>
-        {description && <p className="mt-2 max-w-2xl text-sm text-chrome-400">{description}</p>}
+        <h1 className="font-display text-3xl font-medium text-bone md:text-4xl">{title}</h1>
+        {description && <p className="mt-2 max-w-2xl text-sm text-ash">{description}</p>}
       </div>
       {action}
     </div>
@@ -19,7 +19,7 @@ export function AdminPageHeader({ title, description, action }: { title: string;
 }
 
 export function AdminCard({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn('rounded-xl border border-white/[0.08] bg-ink-850', className)}>{children}</div>;
+  return <div className={cn('rounded-xl border border-[color:var(--line)] bg-ink-850', className)}>{children}</div>;
 }
 
 export function StatusBadge({ value }: { value: string }) {
@@ -30,7 +30,7 @@ export function StatusBadge({ value }: { value: string }) {
       'inline-flex rounded-full border px-2.5 py-1 text-[0.65rem] uppercase tracking-[0.1em]',
       good ? 'border-emerald-400/25 bg-emerald-400/10 text-emerald-300'
         : warn ? 'border-amber-400/25 bg-amber-400/10 text-amber-300'
-          : 'border-white/10 bg-white/[0.04] text-chrome-400',
+          : 'border-[color:var(--line)] bg-white/[0.04] text-ash',
     )}>
       {formatStatusLabel(value)}
     </span>
@@ -94,11 +94,11 @@ export function Modal({ open, onClose, title, children, wide = false }: { open: 
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.25 }}
-            className={cn('my-auto w-full rounded-2xl border border-white/10 bg-ink-850 shadow-2xl', wide ? 'max-w-4xl' : 'max-w-2xl')}
+            className={cn('my-auto w-full rounded-2xl border border-[color:var(--line)] bg-ink-850 shadow-2xl', wide ? 'max-w-4xl' : 'max-w-2xl')}
           >
-            <div className="flex items-center justify-between border-b border-white/[0.07] px-6 py-4">
-              <h2 className="font-display text-lg text-white">{title}</h2>
-              <button type="button" onClick={onClose} className="rounded-lg p-2 text-chrome-400 hover:bg-white/[0.06] hover:text-white" aria-label="Close dialog">
+            <div className="flex items-center justify-between border-b border-[color:var(--line)] px-6 py-4">
+              <h2 className="font-display text-lg text-bone">{title}</h2>
+              <button type="button" onClick={onClose} className="rounded-lg p-2 text-ash hover:bg-bone/[0.04] hover:text-bone" aria-label="Close dialog">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -113,10 +113,10 @@ export function Modal({ open, onClose, title, children, wide = false }: { open: 
 export function ConfirmDialog({ open, onClose, onConfirm, title, message, busy }: { open: boolean; onClose: () => void; onConfirm: () => void; title: string; message: string; busy?: boolean }) {
   return (
     <Modal open={open} onClose={onClose} title={title}>
-      <p className="text-sm leading-relaxed text-chrome-300">{message}</p>
+      <p className="text-sm leading-relaxed text-mercury-300">{message}</p>
       <div className="mt-7 flex justify-end gap-3">
         <button type="button" onClick={onClose} className="btn-secondary !py-2.5 text-xs">Cancel</button>
-        <button type="button" onClick={onConfirm} disabled={busy} className="rounded-full bg-red-500/90 px-5 py-2.5 text-xs font-medium text-white hover:bg-red-500 disabled:opacity-50">
+        <button type="button" onClick={onConfirm} disabled={busy} className="rounded-full bg-red-500/90 px-5 py-2.5 text-xs font-medium text-bone hover:bg-red-500 disabled:opacity-50">
           {busy ? 'Deleting…' : 'Delete permanently'}
         </button>
       </div>
@@ -126,9 +126,9 @@ export function ConfirmDialog({ open, onClose, onConfirm, title, message, busy }
 
 export function EmptyAdmin({ title, description }: { title: string; description: string }) {
   return (
-    <div className="rounded-xl border border-dashed border-white/10 px-6 py-14 text-center">
-      <p className="font-display text-lg text-white">{title}</p>
-      <p className="mx-auto mt-2 max-w-md text-sm text-chrome-400">{description}</p>
+    <div className="rounded-xl border border-dashed border-[color:var(--line)] px-6 py-14 text-center">
+      <p className="font-display text-lg text-bone">{title}</p>
+      <p className="mx-auto mt-2 max-w-md text-sm text-ash">{description}</p>
     </div>
   );
 }
