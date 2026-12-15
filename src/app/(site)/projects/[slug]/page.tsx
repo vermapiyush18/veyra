@@ -14,7 +14,18 @@ import { publicMediaUrl } from '@/lib/media';
 import { createMetadata, jsonLd } from '@/lib/seo';
 import { formatDate, safeExternalUrl } from '@/lib/utils';
 
+// Only slugs known at build time are valid. This lets the router return the
+// prerendered branded 404 with a real 404 status instead of a streamed error
+// shell for unknown slugs. New published records require a redeploy/revalidate
+// (Tracked as a Phase 2 publishing-automation item.)
+export const dynamicParams = false;
+
 type PageProps = { params: Promise<{ slug: string }> };
+
+export async function generateStaticParams() {
+  const projects = await getPublishedProjects();
+  return projects.map((project) => ({ slug: project.slug }));
+}
 
 function timestamp(value: string | null | undefined): number {
   if (!value) return 0;
@@ -25,13 +36,13 @@ function timestamp(value: string | null | undefined): number {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const [settings, project] = await Promise.all([getSettings(), getProjectBySlug(slug)]);
+  if (!project) notFound();
   return createMetadata(settings, {
-    title: project?.seo_title ?? project?.title ?? 'Project not found',
-    description: project?.seo_description ?? project?.short_description ?? undefined,
-    path: `/projects/${slug}`,
-    image: publicMediaUrl(project?.cover_image, 'project-covers'),
+    title: project.seo_title ?? project.title,
+    description: project.seo_description ?? project.short_description ?? undefined,
+    path: `/projects/${project.slug}`,
+    image: publicMediaUrl(project.cover_image, 'project-covers'),
     type: 'article',
-    noIndex: !project,
   });
 }
 

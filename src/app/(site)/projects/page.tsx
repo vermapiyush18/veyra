@@ -34,6 +34,7 @@ export default async function ProjectsPage() {
 
       <section className="py-section">
         <div className="shell">
+          <h2 className="sr-only">Project index</h2>
           <ProjectFilters projects={projects} categories={categories} technologies={technologies} />
         </div>
       </section>

@@ -40,13 +40,13 @@ export default async function ServicesPage() {
             Services shaped around <span className="editorial-emphasis">the problem.</span>
           </>
         }
-        description="A clear view of the published service areas, from first strategy session through to production support."
+        description="A clear view of the studio’s service areas, from first strategy session through to production support."
       >
         <Reveal delay={0.1}>
           <p className="mt-9 max-w-2xl text-sm leading-relaxed text-ash">
             {configured
-              ? 'This list shows only service entries published in the studio content system. It reflects configured services, not guaranteed availability.'
-              : 'These are the studio’s standard service areas. When the content system is connected, only published service entries will be shown.'}
+              ? 'Each entry sets out the typical scope, features and technologies for that area of work.'
+              : 'These are the studio’s core service areas.'}
           </p>
         </Reveal>
       </PageIntro>
@@ -71,7 +71,7 @@ export default async function ServicesPage() {
                 <SectionHeading
                   eyebrow={`${String(index + 1).padStart(2, '0')} / Category`}
                   title={group.category}
-                  description={`Published service areas in ${group.category}. Open an entry for scope, features and technologies.`}
+                  description={`Service areas within ${group.category}. Open an entry for scope, features and technologies.`}
                 />
               </Reveal>
               <div className="mt-12">

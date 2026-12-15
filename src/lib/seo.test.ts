@@ -10,6 +10,10 @@ describe('SEO helpers', () => {
     const metadata = createMetadata(DEFAULT_SETTINGS, { title: 'Work', path: '/projects' });
     expect(metadata.alternates?.canonical).toBe('https://veyra.example/projects');
     expect(metadata.openGraph?.url).toBe('https://veyra.example/projects');
+    expect(metadata.openGraph?.images).toEqual([
+      { url: '/og-veyra.png', width: 1200, height: 630, alt: 'Work — VEYRA STUDIO' },
+    ]);
+    expect(metadata.twitter?.images).toEqual(['/og-veyra.png']);
     expect(jsonLd({ name: '</script><script>alert(1)</script>' })).not.toContain('<script>');
     vi.unstubAllEnvs();
   });

@@ -168,11 +168,11 @@ export function LoginPageClient() {
         />
         <div className="relative z-10 max-w-md">
           <SectionLabel>Client access / Secure entry</SectionLabel>
-          <h2 className="mt-7 font-display text-display-sm font-medium leading-[1.02] text-bone">
+          <p className="mt-7 font-display text-display-sm font-medium leading-[1.02] text-bone">
             Built quietly.
             <br />
             <span className="editorial-emphasis">Accessed deliberately.</span>
-          </h2>
+          </p>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-ash">
             A private workspace for studio clients and collaborators. Sign in to continue to your projects, conversations,
             and shared materials.

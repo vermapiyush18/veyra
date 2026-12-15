@@ -11,7 +11,11 @@ import { stripControlCharacters } from './sanitize';
 
 const sanitizedText = (schema: z.ZodString) => z.string().transform(stripControlCharacters).pipe(schema);
 const optionalText = (max: number) => sanitizedText(z.string().trim().max(max)).optional().nullable();
-const requiredText = (min: number, max: number) => sanitizedText(z.string().trim().min(min).max(max));
+const requiredText = (min: number, max: number) => sanitizedText(
+  z.string().trim()
+    .min(min, min <= 1 ? 'This field is required.' : 'This entry is too short.')
+    .max(max, 'This entry is too long.'),
+);
 const safeUrl = z
   .string()
   .trim()
@@ -68,11 +72,24 @@ function refineInquiryRequirement(input: InquiryInput, ctx: z.RefinementCtx) {
 
 const inquiryBase = z.object({
   request_type: inquiryRequestType,
-  full_name: requiredText(2, 160),
-  email: sanitizedText(z.string().trim().email().max(320)),
+  full_name: sanitizedText(
+    z.string().trim()
+      .min(2, 'Please enter your full name.')
+      .max(160, 'Please keep your name under 160 characters.'),
+  ),
+  email: sanitizedText(
+    z.string().trim()
+      .min(1, 'Please enter your email address.')
+      .email('Enter a valid email address.')
+      .max(320, 'Please keep your email address under 320 characters.'),
+  ),
   service: inquiryService,
   custom_requirement: sanitizedText(z.string().trim().max(CUSTOM_REQUIREMENT_MAX)).default(''),
-  project_description: requiredText(20, 10000),
+  project_description: sanitizedText(
+    z.string().trim()
+      .min(20, 'Please describe your project in at least 20 characters.')
+      .max(10000, 'Please keep the description under 10,000 characters.'),
+  ),
   privacy_consent: z.boolean().refine((value) => value === true, {
     message: 'You must agree to the Privacy Policy.',
   }),
@@ -86,8 +103,16 @@ export const consultationSchema = inquiryBase
   .superRefine(refineInquiryRequirement);
 
 export const authSignInSchema = z.object({
-  email: sanitizedText(z.string().trim().email().max(320)),
-  password: z.string().min(8, 'Password must be at least 8 characters.').max(128),
+  email: sanitizedText(
+    z.string().trim()
+      .min(1, 'Please enter your email address.')
+      .email('Enter a valid email address.')
+      .max(320, 'Please keep your email address under 320 characters.'),
+  ),
+  password: z.string()
+    .min(1, 'Enter your password.')
+    .min(8, 'Password must be at least 8 characters.')
+    .max(128, 'Password is too long.'),
 });
 
 export const authSignUpSchema = z.object({
@@ -121,7 +146,12 @@ export const authSignUpSchema = z.object({
 }));
 
 export const authForgotPasswordSchema = z.object({
-  email: sanitizedText(z.string().trim().email().max(320)),
+  email: sanitizedText(
+    z.string().trim()
+      .min(1, 'Please enter your email address.')
+      .email('Enter a valid email address.')
+      .max(320, 'Please keep your email address under 320 characters.'),
+  ),
 });
 
 export const projectSchema = z.object({
@@ -338,9 +368,18 @@ export const studioMessageSchema = clientMessageSchema.extend({
 export const conversationMessageSchema = studioMessageSchema;
 
 export const dataRequestSchema = z.object({
-  email: sanitizedText(z.string().trim().email().max(320)),
+  email: sanitizedText(
+    z.string().trim()
+      .min(1, 'Please enter your email address.')
+      .email('Enter a valid email address.')
+      .max(320, 'Please keep your email address under 320 characters.'),
+  ),
   request_type: z.enum(['access', 'correction', 'deletion', 'portability', 'objection']),
-  details: requiredText(10, 5000),
+  details: sanitizedText(
+    z.string().trim()
+      .min(10, 'Please describe your request in at least 10 characters.')
+      .max(5000, 'Please keep your request under 5,000 characters.'),
+  ),
 });
 
 export const dataRequestUpdateSchema = z.object({

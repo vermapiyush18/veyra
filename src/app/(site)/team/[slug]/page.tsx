@@ -13,20 +13,25 @@ import { createMetadata, jsonLd } from '@/lib/seo';
 import type { TeamHistoryEntry } from '@/lib/types';
 import { safeExternalUrl } from '@/lib/utils';
 
+export const dynamicParams = false;
+
 type PageProps = { params: Promise<{ slug: string }> };
 
-export const dynamic = 'force-dynamic';
+export async function generateStaticParams() {
+  const members = await getTeamMembers();
+  return members.map((member) => ({ slug: member.slug }));
+}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const [settings, member] = await Promise.all([getSettings(), getTeamMemberBySlug(slug)]);
+  if (!member) notFound();
   return createMetadata(settings, {
-    title: member ? `${member.full_name} — ${member.role}` : 'Profile not found',
-    description: member?.short_introduction ?? member?.bio ?? undefined,
-    path: `/team/${slug}`,
-    image: publicMediaUrl(member?.avatar_path, 'team-avatars'),
+    title: `${member.full_name} — ${member.role}`,
+    description: member.short_introduction ?? member.bio ?? undefined,
+    path: `/team/${member.slug}`,
+    image: publicMediaUrl(member.avatar_path, 'team-avatars'),
     type: 'website',
-    noIndex: !member,
   });
 }
 

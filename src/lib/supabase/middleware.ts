@@ -32,6 +32,11 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
     !isAuthPage &&
     (isPathIn('/admin') || isPathIn('/client') || isPathIn('/profile'));
 
+  // Public marketing routes never read the session. Skipping the Supabase auth
+  // round-trip keeps their TTFB low and lets them be cached at the edge.
+  // APIs, auth pages, utility pages and private areas still refresh sessions.
+  const needsSession = isPrivatePath || isAuthPage || isApiRoute || path === '/welcome';
+
   const applyRefreshedCookies = (target: NextResponse): NextResponse => {
     refreshedCookies.forEach(({ name, value, options }) => target.cookies.set(name, value, options));
     return target;
@@ -50,6 +55,8 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
     const next = safeSitePath(`${path}${request.nextUrl.search}`);
     return redirectTo('/welcome', next ? `?next=${encodeURIComponent(next)}` : '', isPrivatePath);
   };
+
+  if (!needsSession) return response;
 
   if (!isSupabaseConfigured()) {
     return isProtectedPath ? redirectToWelcome() : isPrivatePath ? withNoIndex(response) : response;

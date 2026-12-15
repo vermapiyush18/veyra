@@ -3,6 +3,8 @@ import type { SiteSettings } from './types';
 import { SITE_URL } from './env';
 import { publicMediaUrl } from './media';
 
+export const FALLBACK_OG_IMAGE = '/og-veyra.png';
+
 export function jsonLd(value: unknown): string {
   return JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
 }
@@ -23,7 +25,8 @@ export function createMetadata(
   const description = options.description || settings.seo_description || settings.description;
   const path = options.path ?? '/';
   const canonical = options.canonical === false ? undefined : `${SITE_URL}${path}`;
-  const image = publicMediaUrl(options.image || settings.og_image_path || undefined, 'site-assets') ?? undefined;
+  const image =
+    publicMediaUrl(options.image || settings.og_image_path || undefined, 'site-assets') ?? FALLBACK_OG_IMAGE;
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -37,13 +40,13 @@ export function createMetadata(
       description,
       url: canonical,
       siteName: settings.studio_name,
-      images: image ? [{ url: image, width: 1200, height: 630, alt: title }] : undefined,
+      images: [{ url: image, width: 1200, height: 630, alt: title }],
     },
     twitter: {
-      card: image ? 'summary_large_image' : 'summary',
+      card: 'summary_large_image',
       title,
       description,
-      images: image ? [image] : undefined,
+      images: [image],
     },
   };
 }

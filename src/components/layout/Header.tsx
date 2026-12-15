@@ -38,7 +38,6 @@ export function Header({ settings }: { settings: SiteSettings }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [profile, setProfile] = useState<ProfileState | null>(null);
-  const [authReady, setAuthReady] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const reduced = useReducedMotion();
   const menuRef = useRef<HTMLDivElement>(null);
@@ -98,10 +97,7 @@ export function Header({ settings }: { settings: SiteSettings }) {
 
   useEffect(() => {
     const supabase = getBrowserSupabase();
-    if (!supabase) {
-      setAuthReady(true);
-      return;
-    }
+    if (!supabase) return;
 
     let active = true;
     const applyUser = async (authUser: User | null) => {
@@ -127,7 +123,6 @@ export function Header({ settings }: { settings: SiteSettings }) {
       const { data } = await supabase.auth.getUser();
       if (!active) return;
       await applyUser(data.user);
-      if (active) setAuthReady(true);
     })();
 
     const { data: subscription } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -318,7 +313,7 @@ export function Header({ settings }: { settings: SiteSettings }) {
           </nav>
 
           <div className="flex items-center gap-3">
-            {authReady && !profile && (
+            {!profile && (
               <Link
                 href="/login"
                 className="link-editorial hidden text-xs font-medium text-ash transition-colors duration-180 hover:text-bone xl:inline-flex"
@@ -347,6 +342,22 @@ export function Header({ settings }: { settings: SiteSettings }) {
           </div>
         </div>
       </header>
+
+      {/* Without JavaScript the disclosure menu cannot open. Keep the primary
+          routes reachable on small screens with a plain server-rendered row. */}
+      <noscript>
+        <nav aria-label="Main navigation" className="border-b border-[color:var(--line)] bg-void lg:hidden">
+          <div className="shell flex items-center gap-6 overflow-x-auto py-3 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-ash">
+            {NAV_LINKS.map((link) => (
+              <a key={link.href} href={link.href} className="shrink-0 hover:text-bone">
+                {link.label}
+              </a>
+            ))}
+            <a href="/contact" className="shrink-0 text-ember-300 hover:text-bone">Contact</a>
+            <a href="/login" className="shrink-0 hover:text-bone">Sign in</a>
+          </div>
+        </nav>
+      </noscript>
 
       <AnimatePresence>
         {open && (
@@ -413,7 +424,7 @@ export function Header({ settings }: { settings: SiteSettings }) {
               </nav>
 
               <div className="mt-8 grid gap-3">
-                {authReady && !profile && (
+                {!profile && (
                   <Link href="/login" className="btn-secondary w-full">
                     Sign in
                   </Link>

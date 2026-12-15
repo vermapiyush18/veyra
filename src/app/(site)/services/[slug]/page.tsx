@@ -12,19 +12,26 @@ import { isSupabaseConfigured } from '@/lib/env';
 import { publicMediaUrl } from '@/lib/media';
 import { createMetadata } from '@/lib/seo';
 
+export const dynamicParams = false;
+
 type PageProps = { params: Promise<{ slug: string }> };
+
+export async function generateStaticParams() {
+  const services = await getPublishedServices();
+  return services.map((service) => ({ slug: service.slug }));
+}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const [settings, services] = await Promise.all([getSettings(), getPublishedServices()]);
   const service = services.find((item) => item.slug === slug);
+  if (!service) notFound();
   return createMetadata(settings, {
-    title: service ? service.name : 'Service not found',
-    description: service?.short_description ?? service?.description ?? undefined,
-    path: `/services/${slug}`,
-    image: publicMediaUrl(service?.cover_image, 'site-assets'),
+    title: service.name,
+    description: service.short_description ?? service.description ?? undefined,
+    path: `/services/${service.slug}`,
+    image: publicMediaUrl(service.cover_image, 'site-assets'),
     type: 'website',
-    noIndex: !service,
   });
 }
 
@@ -61,8 +68,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <span className="h-4 w-px bg-white/15" aria-hidden />
             <p>
               {configured
-                ? 'Published service entry from the studio content system.'
-                : 'Standard studio service area shown until published content is configured.'}
+                ? 'Scope, features and technologies for this service.'
+                : 'Core studio service area.'}
             </p>
           </div>
         </Reveal>

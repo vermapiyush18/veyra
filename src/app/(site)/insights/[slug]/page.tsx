@@ -13,18 +13,25 @@ import { createMetadata, jsonLd } from '@/lib/seo';
 import { SITE_URL } from '@/lib/env';
 import { formatDate, readingTime } from '@/lib/utils';
 
+export const dynamicParams = false;
+
 type PageProps = { params: Promise<{ slug: string }> };
+
+export async function generateStaticParams() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ slug: post.slug }));
+}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const [settings, post] = await Promise.all([getSettings(), getPostBySlug(slug)]);
+  if (!post) notFound();
   return createMetadata(settings, {
-    title: post?.seo_title ?? post?.title ?? 'Article not found',
-    description: post?.seo_description ?? post?.excerpt ?? undefined,
-    path: `/blog/${slug}`,
-    image: publicMediaUrl(post?.cover_image, 'blog-media'),
+    title: post.seo_title ?? post.title,
+    description: post.seo_description ?? post.excerpt ?? undefined,
+    path: `/blog/${post.slug}`,
+    image: publicMediaUrl(post.cover_image, 'blog-media'),
     type: 'article',
-    noIndex: !post,
   });
 }
 

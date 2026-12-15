@@ -1,1 +1,2 @@
-export { default, generateMetadata } from '../../insights/[slug]/page';
+export const dynamicParams = false;
+export { default, generateMetadata, generateStaticParams } from '../../insights/[slug]/page';

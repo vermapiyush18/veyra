@@ -25,6 +25,7 @@ export function publicMediaUrl(
 ): string | null {
   if (!path) return null;
   if (/^https?:\/\//i.test(path)) return path;
+  if (path.startsWith('/')) return path;
   if (!supabaseConfig.url) return null;
   const cleanPath = path.replace(/^\/+/, '');
   return `${supabaseConfig.url}/storage/v1/object/public/${bucket}/${cleanPath}`;

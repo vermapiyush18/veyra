@@ -80,7 +80,7 @@ export function ProjectFilters({ projects, categories, technologies }: ProjectFi
   return (
     <>
       <div className="mb-10 border-y border-[color:var(--line)] py-6 md:py-7">
-        <div className="grid gap-5 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end">
+        <div className="grid gap-5 sm:grid-cols-2 sm:items-end lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
           <div className="min-w-0">
             <label htmlFor="project-search" className="field-label">Search projects</label>
             <div className="relative min-w-0">
@@ -138,7 +138,7 @@ export function ProjectFilters({ projects, categories, technologies }: ProjectFi
             <motion.div
               key={project.id}
               layout
-              initial={{ opacity: 0, y: reduced ? 0 : 18, scale: reduced ? 1 : 0.98 }}
+              initial={false}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: reduced ? 0 : -12, scale: reduced ? 1 : 0.98 }}
               transition={{ duration: reduced ? 0 : 0.3, ease: [0.16, 1, 0.3, 1] }}

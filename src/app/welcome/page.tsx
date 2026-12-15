@@ -12,6 +12,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: 'Welcome',
     description: settings.description,
     path: '/welcome',
+    noIndex: true,
+    canonical: false,
   });
 }
 

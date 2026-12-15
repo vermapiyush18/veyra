@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowRight, Loader2, Paperclip } from 'lucide-react';
 import { useForm } from 'react-hook-form';
@@ -59,6 +59,7 @@ export function ContactForm({
   const [attachment, setAttachment] = useState<File | null>(null);
   const [attachmentMessage, setAttachmentMessage] = useState('');
   const [attachmentBusy, setAttachmentBusy] = useState(false);
+  const submitLock = useRef(false);
   const consultation = mode === 'consultation';
 
   const {
@@ -68,12 +69,17 @@ export function ContactForm({
     getValues,
     clearErrors,
     reset,
+    setFocus,
     watch,
     formState: { errors, isSubmitting },
   } = useForm<InquiryValues>({
     resolver: zodResolver(inquirySchema),
     defaultValues: initialValues(initialService, initialCustomRequirement, initialRequestType),
     mode: 'onBlur',
+    // Registration order is not field order (the service select is registered
+    // before the inputs below it), so React Hook Form's default focus target is
+    // not reliable here. Focus the first invalid field explicitly instead.
+    shouldFocusError: false,
   });
 
   const selectedService = watch('service');
@@ -88,6 +94,11 @@ export function ContactForm({
   }
 
   const onSubmit = handleSubmit(async (values) => {
+    // Two rapid clicks can both pass the render-time `isSubmitting` check
+    // before React disables the button. A ref makes the guard synchronous so
+    // an inquiry can never be posted twice.
+    if (submitLock.current) return;
+    submitLock.current = true;
     setStatus('idle');
     setApiError('');
 
@@ -133,7 +144,23 @@ export function ContactForm({
     } catch {
       setApiError('The inquiry could not be submitted. Please check your connection and try again.');
       setStatus('error');
+    } finally {
+      submitLock.current = false;
     }
+  }, (invalidFields) => {
+    // Move focus to the first invalid control so keyboard and screen-reader
+    // users land on the field that needs attention. Use the form state rather
+    // than querying the DOM, because error attributes commit asynchronously.
+    const fieldOrder = [
+      'full_name',
+      'email',
+      'service',
+      'custom_requirement',
+      'project_description',
+      'privacy_consent',
+    ] as const;
+    const firstInvalid = fieldOrder.find((field) => invalidFields[field]);
+    if (firstInvalid) setFocus(firstInvalid);
   });
 
   async function uploadAttachment() {

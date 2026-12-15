@@ -1,7 +1,7 @@
 import { cache } from 'react';
 import { DEFAULT_SETTINGS, DEFAULT_SERVICES } from '@/lib/defaults';
 import { isSupabaseConfigured } from '@/lib/env';
-import { getServerSupabase } from '@/lib/supabase/server';
+import { getPublicSupabase } from '@/lib/supabase/public';
 import type {
   BlogPost,
   Category,
@@ -24,9 +24,26 @@ function logDataError(scope: string, error: { message?: string } | null) {
   }
 }
 
+const NARRATIVE_SETTINGS = ['studio_name', 'tagline', 'description', 'footer_text', 'seo_title', 'seo_description'] as const;
+
+/**
+ * Hosted settings currently store empty strings for unpublished fields. Empty
+ * strings must not erase safe studio copy: contact/social fields stay blank so
+ * the owner cannot be misrepresented, while narrative and SEO fields fall back
+ * to the reviewed defaults instead of rendering empty headings or metadata.
+ */
+function mergePublicSettings(row: Partial<SiteSettings>): SiteSettings {
+  const merged: SiteSettings = { ...DEFAULT_SETTINGS, ...row, id: 1 };
+  for (const key of NARRATIVE_SETTINGS) {
+    if (!merged[key]?.trim()) merged[key] = DEFAULT_SETTINGS[key];
+  }
+  if (!merged.theme_accent?.trim()) merged.theme_accent = DEFAULT_SETTINGS.theme_accent;
+  return merged;
+}
+
 export const getSettings = cache(async (): Promise<SiteSettings> => {
   if (!isSupabaseConfigured()) return DEFAULT_SETTINGS;
-  const supabase = await getServerSupabase();
+  const supabase = getPublicSupabase();
   if (!supabase) return DEFAULT_SETTINGS;
 
   const { data, error } = await supabase.rpc('get_public_site_settings');
@@ -37,14 +54,14 @@ export const getSettings = cache(async (): Promise<SiteSettings> => {
   const row = Object.fromEntries(
     Object.entries(data as Record<string, unknown>).filter(([, value]) => value !== null && value !== undefined),
   ) as Partial<SiteSettings>;
-  return { ...DEFAULT_SETTINGS, ...row, id: 1 };
+  return mergePublicSettings(row);
 });
 
 export const getPublishedServices = cache(async (): Promise<Service[]> => {
   if (!isSupabaseConfigured()) {
     return DEFAULT_SERVICES.map((service) => ({ ...service, status: 'published' as const, id: service.slug }));
   }
-  const supabase = await getServerSupabase();
+  const supabase = getPublicSupabase();
   if (!supabase) return [];
   const { data, error } = await supabase
     .from('services')
@@ -64,7 +81,7 @@ export const getPublishedServices = cache(async (): Promise<Service[]> => {
 
 export const getProjectCategories = cache(async (): Promise<Category[]> => {
   if (!isSupabaseConfigured()) return [];
-  const supabase = await getServerSupabase();
+  const supabase = getPublicSupabase();
   if (!supabase) return [];
   const { data, error } = await supabase.from('project_categories').select('*').order('display_order');
   if (error) {
@@ -76,7 +93,7 @@ export const getProjectCategories = cache(async (): Promise<Category[]> => {
 
 export const getTechnologies = cache(async (): Promise<Technology[]> => {
   if (!isSupabaseConfigured()) return [];
-  const supabase = await getServerSupabase();
+  const supabase = getPublicSupabase();
   if (!supabase) return [];
   const { data, error } = await supabase.from('technologies').select('*').order('display_order');
   if (error) {
@@ -112,7 +129,7 @@ function normalizeProject(row: ProjectRow): Project {
 
 export const getPublishedProjects = cache(async (): Promise<Project[]> => {
   if (!isSupabaseConfigured()) return [];
-  const supabase = await getServerSupabase();
+  const supabase = getPublicSupabase();
   if (!supabase) return [];
   const { data, error } = await supabase
     .from('projects')
@@ -130,7 +147,7 @@ export const getPublishedProjects = cache(async (): Promise<Project[]> => {
 
 export const getProjectBySlug = cache(async (slug: string): Promise<Project | null> => {
   if (!isSupabaseConfigured()) return null;
-  const supabase = await getServerSupabase();
+  const supabase = getPublicSupabase();
   if (!supabase) return null;
   const { data, error } = await supabase
     .from('projects')
@@ -243,7 +260,7 @@ function normalizeTeamMember(row: Record<string, unknown>): TeamMember {
 
 export const getTeamMembers = cache(async (): Promise<TeamMember[]> => {
   if (!isSupabaseConfigured()) return [];
-  const supabase = await getServerSupabase();
+  const supabase = getPublicSupabase();
   if (!supabase) return [];
   const { data, error } = await supabase
     .from('team_members')
@@ -266,7 +283,7 @@ export const getTeamMemberBySlug = cache(async (slug: string): Promise<TeamMembe
 export const getTestimonials = cache(async (): Promise<Testimonial[]> => {
   const settings = await getSettings();
   if (!settings.testimonials_enabled || !isSupabaseConfigured()) return [];
-  const supabase = await getServerSupabase();
+  const supabase = getPublicSupabase();
   if (!supabase) return [];
   const { data, error } = await supabase
     .from('testimonials')
@@ -283,7 +300,7 @@ export const getTestimonials = cache(async (): Promise<Testimonial[]> => {
 
 export const getBlogCategories = cache(async (): Promise<Category[]> => {
   if (!isSupabaseConfigured()) return [];
-  const supabase = await getServerSupabase();
+  const supabase = getPublicSupabase();
   if (!supabase) return [];
   const { data, error } = await supabase.from('blog_categories').select('*').order('display_order').order('name');
   if (error) {
@@ -301,7 +318,7 @@ type BlogRow = Omit<BlogPost, 'tags' | 'category'> & {
 export const getPublishedPosts = cache(async (): Promise<BlogPost[]> => {
   const settings = await getSettings();
   if (!settings.insights_enabled || !isSupabaseConfigured()) return [];
-  const supabase = await getServerSupabase();
+  const supabase = getPublicSupabase();
   if (!supabase) return [];
   const { data, error } = await supabase
     .from('blog_posts')
@@ -322,7 +339,7 @@ export const getPublishedPosts = cache(async (): Promise<BlogPost[]> => {
 export const getPostBySlug = cache(async (slug: string): Promise<BlogPost | null> => {
   const settings = await getSettings();
   if (!settings.insights_enabled || !isSupabaseConfigured()) return null;
-  const supabase = await getServerSupabase();
+  const supabase = getPublicSupabase();
   if (!supabase) return null;
   const { data, error } = await supabase
     .from('blog_posts')

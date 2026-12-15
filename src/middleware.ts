@@ -6,5 +6,17 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|woff2?)$).*)'],
+  // Only routes that can read or establish a session need middleware. Public
+  // marketing pages are rendered/cached without it, so they avoid the auth
+  // round-trip (and the extra function invocation) entirely.
+  matcher: [
+    '/admin/:path*',
+    '/client/:path*',
+    '/profile/:path*',
+    '/auth/:path*',
+    '/api/:path*',
+    '/login',
+    '/login/:path*',
+    '/welcome',
+  ],
 };

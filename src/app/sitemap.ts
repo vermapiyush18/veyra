@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next';
 import { getPublishedPosts, getPublishedProjects, getPublishedServices } from '@/lib/data/public';
 import { isSupabaseConfigured, SITE_URL } from '@/lib/env';
 
+export const revalidate = 3600;
+
 type StaticPage = {
   path: string;
   changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];

@@ -56,6 +56,7 @@ export default async function InsightsPage({ searchParams }: PageProps) {
 
       <section className="py-section">
         <div className="shell">
+          <h2 className="sr-only">Article archive</h2>
           {!enabled ? (
             <Reveal>
               <EmptyState
