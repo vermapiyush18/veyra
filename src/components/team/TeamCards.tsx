@@ -18,37 +18,41 @@ function Profile({ member, index }: { member: TeamMember; index: number }) {
   return (
     <Link
       href={`/team/${member.slug}`}
-      className="group flex w-[248px] shrink-0 snap-start flex-col text-left sm:w-[276px]"
+      className="group flex w-[220px] shrink-0 snap-start flex-col items-center text-center sm:w-[248px]"
     >
-      <div className="relative aspect-[4/5] w-full overflow-hidden border border-[color:var(--line)] bg-gradient-to-br from-graphite via-obsidian to-void">
-        {showAvatar && avatar ? (
-          <img
-            src={avatar}
-            alt={`${member.full_name} profile portrait`}
-            loading={index < 3 ? 'eager' : 'lazy'}
-            onError={() => setImageFailed(true)}
-            className="h-full w-full object-cover transition-transform duration-[900ms] ease-instrument group-hover:scale-[1.03]"
-          />
-        ) : (
-          <div className="grid-noise flex h-full w-full items-center justify-center">
-            <span className="font-display text-6xl text-bone/[0.16]" aria-hidden>{member.full_name.charAt(0)}</span>
-          </div>
-        )}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void/55 via-transparent to-transparent" aria-hidden />
-        <span className="absolute left-3 top-3 font-mono text-[0.58rem] tracking-[0.16em] text-mercury-100">
+      <div className="relative aspect-square w-[204px] rounded-full border border-[color:var(--line-strong)] bg-obsidian shadow-[0_0_0_7px_rgba(232,237,242,0.025),0_0_45px_rgba(221,122,71,0.06)] sm:w-[228px]">
+        <div className="absolute inset-[7%] overflow-hidden rounded-full bg-gradient-to-br from-graphite via-obsidian to-void">
+          {showAvatar && avatar ? (
+            <img
+              src={avatar}
+              alt={`${member.full_name} profile portrait`}
+              loading={index < 3 ? 'eager' : 'lazy'}
+              onError={() => setImageFailed(true)}
+              className="h-full w-full object-cover transition-transform duration-[900ms] ease-instrument group-hover:scale-[1.04]"
+            />
+          ) : (
+            <div className="grid-noise flex h-full w-full items-center justify-center">
+              <span className="font-display text-6xl text-bone/[0.18]" aria-hidden>{member.full_name.charAt(0)}</span>
+            </div>
+          )}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void/60 via-transparent to-transparent" aria-hidden />
+        </div>
+        <span className="pointer-events-none absolute inset-[3%] rounded-full border border-ember-400/20" aria-hidden />
+        <span className="pointer-events-none absolute left-1/2 top-0 h-3 w-px -translate-x-1/2 bg-ember-400/70" aria-hidden />
+        <span className="absolute left-4 top-4 font-mono text-[0.58rem] tracking-[0.16em] text-mercury-100">
           {String(index + 1).padStart(2, '0')}
         </span>
         {hasModel && (
-          <span className="absolute right-3 top-3 inline-flex h-7 w-7 items-center justify-center border border-[color:var(--line-strong)] bg-void/60 text-ember-300">
+          <span className="absolute right-3 top-3 inline-flex h-7 w-7 items-center justify-center rounded-full border border-[color:var(--line-strong)] bg-void/70 text-ember-300">
             <Box className="h-3.5 w-3.5" aria-hidden />
             <span className="sr-only">Interactive 3D profile available</span>
           </span>
         )}
-        <span className="absolute bottom-0 left-0 right-0 flex items-center justify-between border-t border-[color:var(--line)] bg-void/55 px-3 py-2.5 font-mono text-[0.56rem] uppercase tracking-[0.16em] text-mercury-200">
-          View profile
-          <ArrowUpRight className="h-3.5 w-3.5 text-mercury-300 transition-[color,transform] duration-180 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ember-300" aria-hidden />
-        </span>
       </div>
+      <span className="mt-5 inline-flex items-center gap-2 font-mono text-[0.56rem] uppercase tracking-[0.16em] text-mercury-200">
+        View profile
+        <ArrowUpRight className="h-3.5 w-3.5 transition-[color,transform] duration-180 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ember-300" aria-hidden />
+      </span>
       <h3 className="mt-5 font-display text-xl font-medium tracking-[-0.02em] text-bone transition-colors duration-180 group-hover:text-ember-200">
         {member.full_name}
       </h3>

@@ -91,9 +91,16 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
   const isClientRole = (role: string | null) => role === 'client';
 
   if (!user && isProtectedPath) return redirectToWelcome();
-  if (user && path === '/welcome') return redirectTo('/');
 
+  // The welcome gateway is the universal entrance, including for signed-in
+  // visitors. Only the explicit ENTER action opens the website.
   const isResetRequest = path === '/login' && request.nextUrl.searchParams.get('mode') === 'reset';
+  const welcomeReturn = request.nextUrl.searchParams.get('next') === '/welcome';
+
+  if ((path === '/login' || path === '/client/login') && welcomeReturn && user) {
+    return redirectTo('/welcome');
+  }
+
   const isProtectedAdminRoute = isPathIn('/admin') && !isAuthPage;
   const isProtectedClientRoute = isPathIn('/client') && !isAuthPage;
 

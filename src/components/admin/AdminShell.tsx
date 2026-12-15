@@ -51,7 +51,7 @@ export function AdminShell({ children, email, role }: { children: React.ReactNod
 
   async function logout() {
     await fetch('/api/admin/logout', { method: 'POST' });
-    window.location.href = '/welcome';
+    window.location.href = '/exit';
   }
 
   const sidebar = (

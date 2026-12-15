@@ -154,6 +154,7 @@ export function Header({ settings }: { settings: SiteSettings }) {
   async function signOut() {
     const supabase = getBrowserSupabase();
     if (supabase) await supabase.auth.signOut();
+    await fetch('/exit', { cache: 'no-store' }).catch(() => undefined);
     setProfileOpen(false);
     setOpen(false);
     setProfile(null);
@@ -178,6 +179,7 @@ export function Header({ settings }: { settings: SiteSettings }) {
     <Logo
       className="transition-opacity duration-180 ease-instrument group-hover:opacity-80"
       ariaLabel={`${settings.studio_name} home`}
+      reveal
     />
   );
 

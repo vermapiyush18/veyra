@@ -46,7 +46,10 @@ export function LoginPageClient() {
   const googleEnabled = isGoogleOAuthEnabled();
   const nextParam = searchParams.get('next');
   const siteNextPath = safeSitePath(nextParam);
-  const nextPath = safeNextPath(nextParam, '/admin') ?? safeNextPath(nextParam, '/client') ?? siteNextPath ?? '/';
+  const nextPath =
+    nextParam === '/welcome'
+      ? '/welcome'
+      : safeNextPath(nextParam, '/admin') ?? safeNextPath(nextParam, '/client') ?? siteNextPath ?? '/';
   const configured = Boolean(supabase);
 
   useEffect(() => {
@@ -94,6 +97,11 @@ export function LoginPageClient() {
     const { data: profile } = await supabase.from('profiles').select('role').eq('id', data.user.id).maybeSingle();
     const role = profile?.role ?? 'viewer';
     setBusy(false);
+    if (nextParam === '/welcome') {
+      router.push('/welcome');
+      router.refresh();
+      return;
+    }
     if (role === 'admin' || role === 'editor') {
       router.push(safeNextPath(nextParam, '/admin') ?? '/admin');
       router.refresh();

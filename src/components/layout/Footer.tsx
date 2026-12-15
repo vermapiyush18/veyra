@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Logo } from '@/components/brand/Logo';
 import { ApertureField } from '@/components/design/Aperture';
 import { SectionLabel } from '@/components/design/Editorial';
-import type { SiteSettings } from '@/lib/types';
+import type { Service, SiteSettings } from '@/lib/types';
 import { publicMediaUrl } from '@/lib/media';
 import { safeExternalUrl, whatsappUrl } from '@/lib/utils';
 
@@ -17,7 +17,7 @@ const NAV = [
   { href: '/contact', label: 'Contact' },
 ];
 
-export function Footer({ settings }: { settings: SiteSettings }) {
+export function Footer({ settings, services = [] }: { settings: SiteSettings; services?: Service[] }) {
   const customLogo = publicMediaUrl(settings.logo_path, 'site-assets');
   const whatsappHref = whatsappUrl(settings.whatsapp_number);
   const phoneHref = settings.phone ? `tel:${settings.phone.replace(/[^\d+]/g, '')}` : null;
@@ -56,7 +56,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             </div>
           </div>
 
-          <div className="grid gap-10 sm:grid-cols-2 lg:col-span-5">
+          <div className="grid gap-10 sm:grid-cols-2 xl:grid-cols-3 lg:col-span-5">
             <div>
               <p className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-mercury-500">Navigate</p>
               <ul className="mt-5 space-y-2.5 text-sm">
@@ -121,6 +121,24 @@ export function Footer({ settings }: { settings: SiteSettings }) {
                 ))}
               </ul>
             </div>
+
+            {services.length > 0 && (
+              <div>
+                <p className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-mercury-500">Services</p>
+                <ul className="mt-5 space-y-2.5 text-sm">
+                  {services.slice(0, 8).map((service) => (
+                    <li key={service.id}>
+                      <Link
+                        href={`/services/${service.slug}`}
+                        className="link-editorial text-ash transition-colors duration-180 hover:text-bone"
+                      >
+                        {service.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
 

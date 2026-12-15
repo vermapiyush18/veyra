@@ -13,6 +13,7 @@ export function ClientHeader() {
     const supabase = getBrowserSupabase();
     if (!supabase) return;
     await supabase.auth.signOut();
+    await fetch('/exit', { cache: 'no-store' }).catch(() => undefined);
     router.replace('/welcome');
     router.refresh();
   }

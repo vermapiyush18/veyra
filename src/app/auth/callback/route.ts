@@ -12,6 +12,7 @@ export async function GET(request: NextRequest) {
   const loginNext = safeNextPath(nextParam, '/login');
   const siteNext = safeSitePath(nextParam);
   const loginPath = adminNext ? '/admin/login' : '/login';
+  const welcomeNext = nextParam === '/welcome';
 
   if (!isSupabaseConfigured()) {
     return NextResponse.redirect(`${origin}${loginPath}?error=not-configured`);
@@ -34,6 +35,10 @@ export async function GET(request: NextRequest) {
   const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle();
   const role = profile?.role ?? 'viewer';
 
+  // Every authentication journey returns to the premium gateway. ENTER is a
+  // separate, explicit action, so signing in never opens the site directly.
+  if (welcomeNext) return NextResponse.redirect(`${origin}/welcome`);
+
   if (adminNext) {
     if (role !== 'admin' && role !== 'editor') {
       const url = new URL('/admin/login', origin);
@@ -53,7 +58,5 @@ export async function GET(request: NextRequest) {
   if (loginNext) return NextResponse.redirect(`${origin}${loginNext}`);
   if (siteNext) return NextResponse.redirect(`${origin}${siteNext}`);
 
-  if (role === 'admin' || role === 'editor') return NextResponse.redirect(`${origin}/admin`);
-  if (role === 'client') return NextResponse.redirect(`${origin}/client/conversations`);
-  return NextResponse.redirect(`${origin}/?auth=signed-in`);
+  return NextResponse.redirect(`${origin}/welcome`);
 }

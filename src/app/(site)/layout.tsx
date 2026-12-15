@@ -1,13 +1,13 @@
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { getSettings } from '@/lib/data/public';
+import { getPublishedServices, getSettings } from '@/lib/data/public';
 
 // Public content is anonymous and cookie-free, so it can be prerendered and
 // refreshed on a short interval instead of rendered from scratch per request.
 export const revalidate = 300;
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSettings();
+  const [settings, services] = await Promise.all([getSettings(), getPublishedServices()]);
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -18,7 +18,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <main id="main-content" className="flex-1">
         {children}
       </main>
-      <Footer settings={settings} />
+      <Footer settings={settings} services={services} />
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { INSTRUMENT_STATE } from './instrument-state';
 
 const InstrumentScene = dynamic(() => import('./InstrumentScene'), { ssr: false });
 
@@ -198,11 +199,50 @@ export function InstrumentStage({ className }: InstrumentStageProps) {
     };
   }, []);
 
+  // Bounded inspection input. Pointer movement writes to a mutable object, so
+  // the R3F scene can damp toward it without re-rendering React on every move.
+  // Nothing is captured, no gestures are prevented, and reduced motion opts out.
+  useEffect(() => {
+    const node = hostRef.current;
+    if (!node) return;
+
+    const onMove = (event: PointerEvent) => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const rect = node.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const scale = event.pointerType === 'mouse' ? 1 : 0.5;
+      INSTRUMENT_STATE.pointer.x = Math.max(
+        -1,
+        Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2 * scale),
+      );
+      INSTRUMENT_STATE.pointer.y = Math.max(
+        -1,
+        Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2 * scale),
+      );
+      INSTRUMENT_STATE.inspecting = true;
+    };
+    const onLeave = () => {
+      INSTRUMENT_STATE.inspecting = false;
+      INSTRUMENT_STATE.pointer.x = 0;
+      INSTRUMENT_STATE.pointer.y = 0;
+    };
+
+    node.addEventListener('pointermove', onMove, { passive: true });
+    node.addEventListener('pointerleave', onLeave);
+    node.addEventListener('pointercancel', onLeave);
+    return () => {
+      node.removeEventListener('pointermove', onMove);
+      node.removeEventListener('pointerleave', onLeave);
+      node.removeEventListener('pointercancel', onLeave);
+      onLeave();
+    };
+  }, []);
+
   return (
     <div ref={hostRef} className={cn('relative isolate overflow-hidden', className)} aria-hidden="true">
       <div
         className={cn(
-          'absolute inset-0 transition-opacity duration-700 ease-instrument',
+          'instrument-layer absolute inset-0 transition-opacity duration-700 ease-instrument',
           ready ? 'opacity-0' : 'opacity-100',
         )}
       >
@@ -211,7 +251,7 @@ export function InstrumentStage({ className }: InstrumentStageProps) {
 
       <div
         className={cn(
-          'absolute inset-0 transition-opacity duration-1000 ease-instrument',
+          'instrument-layer absolute inset-0 transition-opacity duration-1000 ease-instrument',
           ready ? 'opacity-100' : 'opacity-0',
         )}
       >
@@ -224,10 +264,10 @@ export function InstrumentStage({ className }: InstrumentStageProps) {
         <span className="absolute bottom-3 left-3 h-4 w-4 border-b border-l border-mercury-300/25" />
         <span className="absolute bottom-3 right-3 h-4 w-4 border-b border-r border-mercury-300/25" />
         <div className="absolute left-7 top-7 font-mono text-[0.52rem] uppercase tracking-[0.22em] text-mercury-500">
-          Aperture / 01
+          Meridian / 01
         </div>
         <div className="absolute right-7 top-7 hidden font-mono text-[0.52rem] uppercase tracking-[0.22em] text-mercury-500 sm:block">
-          Autonomous field
+          Cursor / inspection
         </div>
         <div className="absolute bottom-7 left-7 flex items-center gap-2 font-mono text-[0.52rem] uppercase tracking-[0.2em] text-mercury-500">
           <span className="signal-dot h-1.5 w-1.5 rounded-full bg-ember-400" />

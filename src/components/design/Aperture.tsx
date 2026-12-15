@@ -1,46 +1,20 @@
 import { cn } from '@/lib/utils';
+import { VeyraSigil } from '@/components/brand/VeyraSigil';
 
 type ApertureMarkProps = {
   className?: string;
   signal?: boolean;
   title?: string;
+  reveal?: boolean;
 };
 
 /**
- * The VEYRA monogram: an architectural V held inside a broken elliptical
- * aperture. The V is built from two folded planes that meet on a hairline seam,
- * and the outer ring opens at the signal side for the single ember marker.
- * Everything is drawn with currentColor so the mark works on dark and light
- * surfaces, and no gradient IDs are emitted (safe to repeat any number of times
- * per document). The favicon (`/icon.svg`) is the same geometry with bolder
- * strokes for 16px rendering.
+ * Public alias for the VEYRA Sigil. Keeping this export means every existing
+ * consumer (header, welcome, page veil, section headings) inherits the new
+ * identity without duplicated geometry.
  */
-export function ApertureMark({ className, signal = true, title }: ApertureMarkProps) {
-  return (
-    <svg
-      viewBox="0 0 64 64"
-      className={cn('h-9 w-9 shrink-0', className)}
-      role={title ? 'img' : undefined}
-      aria-label={title}
-      aria-hidden={title ? undefined : true}
-      focusable="false"
-    >
-      {/* Aperture: one instrument ring, open on the signal side */}
-      <g transform="rotate(-18 32 32)" fill="none" stroke="currentColor">
-        <path
-          d="M53.84 39.88 A27 13.4 0 1 1 58.90 32.94"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          opacity="0.88"
-        />
-        {signal && <circle cx="57.58" cy="28.52" r="1.8" fill="#DD7A47" stroke="none" />}
-      </g>
-
-      {/* The V: two folded planes, a hairline seam, a sharp architectural foot */}
-      <path d="M18.6 13.4H25.0L31.7 44.6V50.6Z" fill="currentColor" />
-      <path d="M45.4 13.4H39.0L32.3 44.6V50.6Z" fill="currentColor" opacity="0.9" />
-    </svg>
-  );
+export function ApertureMark({ className, signal = true, title, reveal = false }: ApertureMarkProps) {
+  return <VeyraSigil className={className} signal={signal} title={title} reveal={reveal} />;
 }
 
 type SignalRingProps = {
