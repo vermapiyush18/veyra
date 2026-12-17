@@ -4,14 +4,12 @@ import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowLeft, LockKeyhole } from 'lucide-react';
-import { Logo } from '@/components/brand/Logo';
-import { ApertureField } from '@/components/design/Aperture';
-import { SectionLabel } from '@/components/design/Editorial';
+import { HearthLogo } from '@/components/hearth/HearthLogo';
 import { getBrowserSupabase } from '@/lib/supabase/client';
 import { safeNextPath } from '@/lib/utils';
 
 const ERRORS: Record<string, string> = {
-  'unauthorized': 'Please sign in with an authorised studio account to access the dashboard.',
+  unauthorized: 'Please sign in with an authorised studio account to access the dashboard.',
   'not-configured': 'Supabase authentication is not configured. Add the environment variables and apply the database migrations first.',
   'auth-failed': 'The sign-in link is invalid or has expired. Please try again.',
 };
@@ -59,58 +57,87 @@ function LoginForm() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-void px-gutter py-16">
-      <ApertureField
-        muted
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[920px] w-[920px] -translate-x-1/2 -translate-y-1/2 opacity-40"
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-hearth-deep px-5 py-16">
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_18%,rgba(217,161,146,0.14),transparent_55%)]"
+        aria-hidden
       />
+      <div className="h-grain pointer-events-none absolute inset-0 opacity-50" aria-hidden />
       <div className="relative w-full max-w-md">
-        <Link
-          href="/"
-          className="link-editorial mb-10 inline-flex items-center gap-2 text-xs text-ash transition-colors duration-180 hover:text-bone"
-        >
+        <Link href="/" className="h-link mb-8 inline-flex items-center gap-2 text-xs">
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Back to website
         </Link>
-        <div className="border border-[color:var(--line)] bg-obsidian p-7 md:p-9">
-          <Logo />
+        <div className="h-card p-7 md:p-9">
+          <HearthLogo studioName="Veyra Studio" />
           <div className="mt-9 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center border border-ember-400/30 bg-ember-400/10 text-ember-300">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full border border-hearth-clay/35 bg-hearth-clay/10 text-hearth-clay-2">
               <LockKeyhole className="h-4 w-4" aria-hidden />
             </div>
-            <SectionLabel>Operator access</SectionLabel>
+            <p className="h-label">Operator access</p>
           </div>
-          <h1 className="mt-6 font-display text-3xl font-medium tracking-[-0.03em] text-bone">Studio sign in</h1>
-          <p className="mt-2 text-sm leading-relaxed text-ash">Secure access for authorised studio administrators.</p>
+          <h1 className="mt-5 font-hearth-display text-3xl leading-tight text-hearth-ink md:text-4xl">Studio sign in</h1>
+          <p className="mt-2 text-sm leading-relaxed text-hearth-muted">Secure access for authorised studio administrators.</p>
 
           {!supabase && (
-            <p className="mt-6 border border-amber-400/25 bg-amber-400/10 p-4 text-xs leading-relaxed text-amber-200">
-              Authentication is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY, apply the migrations, then create the first administrator.
+            <p className="h-message h-message-warn mt-6">
+              Authentication is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY, apply the
+              migrations, then create the first administrator.
             </p>
           )}
 
           <form className="mt-7 space-y-5" onSubmit={(event) => void signIn(event)}>
             <div>
-              <label htmlFor="email" className="field-label">Email</label>
-              <input id="email" type="email" autoComplete="email" required className="field" value={email} onChange={(event) => setEmail(event.target.value)} />
+              <label htmlFor="email" className="h-label mb-2 block">
+                Email
+              </label>
+              <input
+                id="email"
+                type="email"
+                autoComplete="email"
+                required
+                className="h-field"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+              />
             </div>
             <div>
-              <label htmlFor="password" className="field-label">Password</label>
-              <input id="password" type="password" autoComplete="current-password" required className="field" value={password} onChange={(event) => setPassword(event.target.value)} />
+              <label htmlFor="password" className="h-label mb-2 block">
+                Password
+              </label>
+              <input
+                id="password"
+                type="password"
+                autoComplete="current-password"
+                required
+                className="h-field"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+              />
             </div>
-            {error && <p role="alert" className="text-sm text-rose-300">{error}</p>}
-            {notice && <p role="status" className="text-sm text-emerald-300">{notice}</p>}
-            <button type="submit" className="btn-primary w-full" disabled={busy || !supabase}>{busy ? 'Signing in…' : 'Sign in'}</button>
+            {error && (
+              <p role="alert" className="h-message h-message-danger">
+                {error}
+              </p>
+            )}
+            {notice && (
+              <p role="status" className="h-message h-message-success">
+                {notice}
+              </p>
+            )}
+            <button type="submit" className="h-btn h-btn-primary w-full" disabled={busy || !supabase}>
+              {busy ? 'Signing in…' : 'Sign in'}
+            </button>
           </form>
 
           <button
             type="button"
             onClick={() => void resetPassword()}
             disabled={busy || !supabase}
-            className="link-editorial mt-5 w-full text-center text-xs text-ash transition-colors duration-180 hover:text-bone disabled:opacity-50"
+            className="h-link mt-5 text-xs disabled:opacity-50"
           >
             Forgot your password?
           </button>
-          <p className="mt-8 border-t border-[color:var(--line)] pt-6 text-xs leading-relaxed text-mercury-500">
+          <p className="mt-8 border-t border-hearth-line pt-6 text-xs leading-relaxed text-hearth-muted-2">
             Administrator accounts are created by the studio operator. There is no public registration.
           </p>
         </div>
@@ -121,7 +148,13 @@ function LoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <Suspense fallback={<main className="flex min-h-screen items-center justify-center bg-void text-sm text-ash">Loading sign in…</main>}>
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-hearth-deep text-sm text-hearth-muted">
+          Loading sign in…
+        </main>
+      }
+    >
       <LoginForm />
     </Suspense>
   );

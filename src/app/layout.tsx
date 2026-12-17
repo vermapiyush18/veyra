@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import { getSettings } from '@/lib/data/public';
 import { createMetadata } from '@/lib/seo';
 import './globals.css';
+import './hearth.css';
 
 const satoshi = localFont({
   src: [

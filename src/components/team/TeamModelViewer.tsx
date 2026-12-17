@@ -9,8 +9,8 @@ import type { TeamModelSettings } from '@/lib/types';
 const TeamModelScene = dynamic(() => import('./TeamModelScene'), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full w-full items-center justify-center gap-3 text-sm text-ash">
-      <LoaderCircle className="h-4 w-4 animate-spin text-ember-300" aria-hidden />
+    <div className="flex h-full w-full items-center justify-center gap-3 text-sm text-hearth-muted">
+      <LoaderCircle className="h-4 w-4 animate-spin text-hearth-clay" aria-hidden />
       Preparing 3D profile…
     </div>
   ),
@@ -27,9 +27,9 @@ class ModelErrorBoundary extends Component<{ children: ReactNode }, { failed: bo
     if (this.state.failed) {
       return (
         <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-8 text-center">
-          <Box className="h-7 w-7 text-ember-300" aria-hidden />
-          <p className="font-display text-lg text-bone">3D preview unavailable</p>
-          <p className="max-w-sm text-sm leading-relaxed text-ash">
+          <Box className="h-7 w-7 text-hearth-clay" aria-hidden />
+          <p className="font-hearth-display text-lg text-hearth-ink">3D preview unavailable</p>
+          <p className="max-w-sm text-sm leading-relaxed text-hearth-muted">
             The published model could not be loaded on this device. The rest of the profile remains available below.
           </p>
         </div>
@@ -91,31 +91,34 @@ export function TeamModelViewer({
   return (
     <div
       ref={containerRef}
-      className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[color:var(--line)] bg-[#070a0f]"
+      className="relative aspect-[4/3] w-full overflow-hidden rounded-hearth border border-hearth-line bg-hearth-deep"
       aria-label={`Interactive 3D profile for ${name}`}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(77,163,255,0.12),transparent_55%)]" aria-hidden />
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(217,161,146,0.1),transparent_55%)]"
+        aria-hidden
+      />
       {!src ? (
         <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-8 text-center">
-          <Box className="h-7 w-7 text-mercury-500" aria-hidden />
-          <p className="font-display text-lg text-bone">No 3D profile published</p>
-          <p className="max-w-sm text-sm leading-relaxed text-ash">
+          <Box className="h-7 w-7 text-hearth-muted-2" aria-hidden />
+          <p className="font-hearth-display text-lg text-hearth-ink">No 3D profile published</p>
+          <p className="max-w-sm text-sm leading-relaxed text-hearth-muted">
             This profile is available in text and imagery only. No interactive model has been approved for publication.
           </p>
         </div>
       ) : !shouldLoad ? (
         <div className="flex h-full w-full flex-col items-center justify-center gap-5 px-8 text-center">
-          <Box className="h-8 w-8 text-ember-300" aria-hidden />
+          <Box className="h-8 w-8 text-hearth-clay" aria-hidden />
           <div>
-            <p className="font-display text-xl text-bone">Interactive 3D profile</p>
-            <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-ash">
+            <p className="font-hearth-display text-xl text-hearth-ink">Interactive 3D profile</p>
+            <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-hearth-muted">
               The model loads only when this panel comes into view and stays on the device after that.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setShouldLoad(true)}
-            className="rounded-full border border-ember-400/30 bg-electric-400/[0.06] px-5 py-2.5 text-xs uppercase tracking-[0.14em] text-ember-200 transition-colors hover:border-ember-400/60 hover:text-bone"
+            className="h-btn h-btn-secondary h-btn-sm"
           >
             Load 3D profile
           </button>
@@ -132,7 +135,7 @@ export function TeamModelViewer({
             type="button"
             onClick={() => setResetKey((value) => value + 1)}
             aria-label="Reset 3D view"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--line-strong)] bg-ink-950/80 text-mercury-200 backdrop-blur transition-colors hover:border-white/30 hover:text-bone"
+            className="h-icon-btn h-10 w-10 bg-hearth-deep/80"
           >
             <RotateCcw className="h-4 w-4" aria-hidden />
           </button>
@@ -140,7 +143,7 @@ export function TeamModelViewer({
             type="button"
             onClick={toggleFullscreen}
             aria-label={fullscreen ? 'Exit fullscreen 3D view' : 'Enter fullscreen 3D view'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--line-strong)] bg-ink-950/80 text-mercury-200 backdrop-blur transition-colors hover:border-white/30 hover:text-bone"
+            className="h-icon-btn h-10 w-10 bg-hearth-deep/80"
           >
             <Expand className="h-4 w-4" aria-hidden />
           </button>

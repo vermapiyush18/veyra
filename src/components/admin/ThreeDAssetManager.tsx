@@ -59,16 +59,16 @@ export function ThreeDAssetManager() {
 
   return (
     <>
-      {error && <p role="alert" className="mb-4 rounded-lg border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-200">{error}</p>}
+      {error && <p role="alert" className="mb-4 rounded-hearth-sm border border-hearth-danger/30 bg-hearth-danger/10 px-4 py-3 text-sm text-hearth-danger">{error}</p>}
       <AdminCard className="overflow-hidden">
         {loading ? (
-          <p className="p-8 text-sm text-ash">Loading 3D assets…</p>
+          <p className="p-8 text-sm text-hearth-muted">Loading 3D assets…</p>
         ) : rows.length === 0 ? (
           <div className="p-6"><EmptyAdmin title="No 3D assets uploaded" description="Upload a GLB or GLTF model from the Team editor or media library to see it here." /></div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="border-b border-[color:var(--line)] text-[0.65rem] uppercase tracking-[0.14em] text-mercury-500">
+              <thead className="border-b border-hearth-line text-xs text-hearth-muted-2">
                 <tr>
                   <th className="px-5 py-3.5 font-medium">Asset</th>
                   <th className="px-5 py-3.5 font-medium">Library</th>
@@ -77,12 +77,12 @@ export function ThreeDAssetManager() {
                   <th className="px-5 py-3.5 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.05]">
+              <tbody className="divide-y divide-hearth-line">
                 {rows.map((row) => (
-                  <tr key={row.id} className="text-mercury-300">
+                  <tr key={row.id} className="text-hearth-ink-2">
                     <td className="px-5 py-4">
-                      <p className="text-bone">{row.name}</p>
-                      <p className="mt-1 text-xs text-mercury-500">{row.mime_type ?? row.file_type ?? 'Unknown type'}</p>
+                      <p className="text-hearth-ink">{row.name}</p>
+                      <p className="mt-1 text-xs text-hearth-muted-2">{row.mime_type ?? row.file_type ?? 'Unknown type'}</p>
                     </td>
                     <td className="px-5 py-4">{row.bucket === 'team-3d-models' ? 'Published models' : 'Private originals'}</td>
                     <td className="px-5 py-4">{formatBytes(row.size_bytes)}</td>
@@ -90,13 +90,13 @@ export function ThreeDAssetManager() {
                     <td className="px-5 py-4">
                       <div className="flex justify-end gap-2">
                         {row.url ? (
-                          <a href={row.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[color:var(--line)] text-mercury-300 transition-colors hover:border-ember-400/40 hover:text-bone" aria-label={`Download ${row.name}`}>
+                          <a href={row.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hearth-line text-hearth-ink-2 transition-colors hover:border-hearth-clay/40 hover:text-hearth-ink" aria-label={`Download ${row.name}`}>
                             <Download className="h-4 w-4" aria-hidden />
                           </a>
                         ) : (
-                          <span className="text-xs text-mercury-500">Private</span>
+                          <span className="text-xs text-hearth-muted-2">Private</span>
                         )}
-                        <button type="button" onClick={() => setDeleting(row)} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[color:var(--line)] text-mercury-300 transition-colors hover:border-red-400/40 hover:text-red-200" aria-label={`Delete ${row.name}`}>
+                        <button type="button" onClick={() => setDeleting(row)} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hearth-line text-hearth-ink-2 transition-colors hover:border-hearth-danger/40 hover:text-hearth-danger" aria-label={`Delete ${row.name}`}>
                           <Trash2 className="h-4 w-4" aria-hidden />
                         </button>
                       </div>

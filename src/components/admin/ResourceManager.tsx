@@ -18,15 +18,15 @@ export type AdminColumn = {
 function renderFormattedCell(column: AdminColumn, row: Record<string, unknown>): ReactNode {
   switch (column.format) {
     case 'uppercase':
-      return <span className="text-xs uppercase tracking-wide text-ash">{String(row[column.key] ?? '')}</span>;
+      return <span className="text-xs text-hearth-muted">{String(row[column.key] ?? '')}</span>;
     case 'yes-no':
-      return <span className="text-xs text-ash">{row[column.key] ? 'Yes' : 'No'}</span>;
+      return <span className="text-xs text-hearth-muted">{row[column.key] ? 'Yes' : 'No'}</span>;
     case 'uppercase-yes-no':
-      return <span className="text-xs uppercase tracking-wide text-ash">{row[column.key] ? 'Yes' : 'No'}</span>;
+      return <span className="text-xs text-hearth-muted">{row[column.key] ? 'Yes' : 'No'}</span>;
     case 'confirmed-pending':
-      return <span className="text-xs text-ash">{row[column.key] ? 'Confirmed' : 'Pending'}</span>;
+      return <span className="text-xs text-hearth-muted">{row[column.key] ? 'Confirmed' : 'Pending'}</span>;
     case 'model-status':
-      return <span className="text-xs text-ash">{row.model_path || row.model_url ? 'Published' : 'None'}</span>;
+      return <span className="text-xs text-hearth-muted">{row.model_path || row.model_url ? 'Published' : 'None'}</span>;
     default:
       return String(row[column.key] ?? '—');
   }
@@ -205,36 +205,36 @@ export function ResourceManager({
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <label className="relative max-w-md flex-1">
           <span className="sr-only">Search {title}</span>
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mercury-500" aria-hidden />
-          <input className="field !pl-10" placeholder={`Search ${title.toLowerCase()}`} value={search} onChange={(event) => setSearch(event.target.value)} />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-hearth-muted-2" aria-hidden />
+          <input className="h-field !pl-10" placeholder={`Search ${title.toLowerCase()}`} value={search} onChange={(event) => setSearch(event.target.value)} />
         </label>
-        <button type="button" className="btn-primary !py-2.5 text-xs" onClick={openNew}>
+        <button type="button" className="h-btn h-btn-primary h-btn-sm" onClick={openNew}>
           <Plus className="h-4 w-4" aria-hidden /> {newLabel}
         </button>
       </div>
 
-      {error && <p role="alert" className="mb-4 rounded-lg border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-200">{error}</p>}
-      {notice && <p role="status" className="mb-4 rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">{notice}</p>}
+      {error && <p role="alert" className="mb-4 rounded-hearth-sm border border-hearth-danger/30 bg-hearth-danger/10 px-4 py-3 text-sm text-hearth-danger">{error}</p>}
+      {notice && <p role="status" className="mb-4 rounded-hearth-sm border border-hearth-ok/30 bg-hearth-ok/10 px-4 py-3 text-sm text-hearth-ok">{notice}</p>}
 
       <AdminCard className="overflow-hidden">
         {loading ? (
-          <p className="p-8 text-sm text-ash">Loading records…</p>
+          <p className="p-8 text-sm text-hearth-muted">Loading records…</p>
         ) : filtered.length === 0 ? (
           <div className="p-6"><EmptyAdmin title={search ? 'No matching records' : 'Nothing here yet'} description={search ? 'Try a different search term.' : `${title} will appear here after you add the first record.`} /></div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="border-b border-[color:var(--line)] text-[0.65rem] uppercase tracking-[0.14em] text-mercury-500">
+              <thead className="border-b border-hearth-line text-xs text-hearth-muted-2">
                 <tr>
                   {columns.map((column) => <th key={column.key} className={`px-5 py-3.5 font-medium ${column.className ?? ''}`}>{column.label}</th>)}
                   <th className="px-5 py-3.5 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.05]">
+              <tbody className="divide-y divide-hearth-line">
                 {filtered.map((row) => (
-                  <tr key={String(row.id)} className="hover:bg-white/[0.02]">
+                  <tr key={String(row.id)} className="hover:bg-hearth-raised/60">
                     {columns.map((column) => (
-                      <td key={column.key} className={`px-5 py-4 align-middle text-mercury-300 ${column.className ?? ''}`}>
+                      <td key={column.key} className={`px-5 py-4 align-middle text-hearth-ink-2 ${column.className ?? ''}`}>
                         {column.render ? column.render(row) : renderFormattedCell(column, row)}
                       </td>
                     ))}
@@ -242,18 +242,18 @@ export function ResourceManager({
                       <div className="flex items-center justify-end gap-1">
                         {reorder && (
                           <>
-                            <button type="button" onClick={() => void move(row, -1)} disabled={Boolean(search.trim())} className="rounded-md p-2 text-mercury-500 hover:bg-bone/[0.04] hover:text-bone disabled:opacity-30" aria-label={`Move ${String(row.name ?? row.title ?? 'record')} up`}><ArrowUp className="h-3.5 w-3.5" /></button>
-                            <button type="button" onClick={() => void move(row, 1)} disabled={Boolean(search.trim())} className="rounded-md p-2 text-mercury-500 hover:bg-bone/[0.04] hover:text-bone disabled:opacity-30" aria-label={`Move ${String(row.name ?? row.title ?? 'record')} down`}><ArrowDown className="h-3.5 w-3.5" /></button>
+                            <button type="button" onClick={() => void move(row, -1)} disabled={Boolean(search.trim())} className="rounded-hearth-sm p-2 text-hearth-muted-2 hover:bg-hearth-raised/70 hover:text-hearth-ink disabled:opacity-30" aria-label={`Move ${String(row.name ?? row.title ?? 'record')} up`}><ArrowUp className="h-3.5 w-3.5" /></button>
+                            <button type="button" onClick={() => void move(row, 1)} disabled={Boolean(search.trim())} className="rounded-hearth-sm p-2 text-hearth-muted-2 hover:bg-hearth-raised/70 hover:text-hearth-ink disabled:opacity-30" aria-label={`Move ${String(row.name ?? row.title ?? 'record')} down`}><ArrowDown className="h-3.5 w-3.5" /></button>
                           </>
                         )}
                         {toggle && (
-                          <button type="button" onClick={() => void toggleStatus(row)} className="rounded-md px-2 py-2 text-[0.65rem] uppercase tracking-wide text-ash hover:bg-bone/[0.04] hover:text-bone" aria-label={toggle.label}>
+                          <button type="button" onClick={() => void toggleStatus(row)} className="rounded-hearth-sm px-2 py-2 text-xs text-hearth-muted hover:bg-hearth-raised/70 hover:text-hearth-ink" aria-label={toggle.label}>
                             {row[toggle.key] === toggle.on ? 'Hide' : 'Publish'}
                           </button>
                         )}
-                          <button type="button" onClick={() => openEdit(row)} className="rounded-md p-2 text-ash hover:bg-bone/[0.04] hover:text-bone" aria-label={`Edit ${String(row.name ?? row.title ?? 'record')}`}><Pencil className="h-3.5 w-3.5" /></button>
+                          <button type="button" onClick={() => openEdit(row)} className="rounded-hearth-sm p-2 text-hearth-muted hover:bg-hearth-raised/70 hover:text-hearth-ink" aria-label={`Edit ${String(row.name ?? row.title ?? 'record')}`}><Pencil className="h-3.5 w-3.5" /></button>
                           {canDelete && (
-                            <button type="button" onClick={() => setDeleting(row)} className="rounded-md p-2 text-mercury-500 hover:bg-red-400/10 hover:text-red-300" aria-label={`Delete ${String(row.name ?? row.title ?? 'record')}`}><Trash2 className="h-3.5 w-3.5" /></button>
+                            <button type="button" onClick={() => setDeleting(row)} className="rounded-hearth-sm p-2 text-hearth-muted-2 hover:bg-hearth-danger/10 hover:text-hearth-danger" aria-label={`Delete ${String(row.name ?? row.title ?? 'record')}`}><Trash2 className="h-3.5 w-3.5" /></button>
                           )}
                       </div>
                     </td>
@@ -267,9 +267,9 @@ export function ResourceManager({
 
       <Modal open={formOpen} onClose={() => { setFormOpen(false); setError(''); }} title={editing ? `Edit ${title.replace(/s$/, '')}` : newLabel} wide>
         <AdminForm fields={fields} values={formDraft} onChange={setFormDraft} isAdmin={isAdmin} />
-        <div className="mt-8 flex justify-end gap-3 border-t border-[color:var(--line)] pt-5">
-          <button type="button" className="btn-secondary !py-2.5 text-xs" onClick={() => setFormOpen(false)}>Cancel</button>
-          <button type="button" className="btn-primary !py-2.5 text-xs" disabled={saving} onClick={() => void save(formDraft)}>{saving ? 'Saving…' : 'Save record'}</button>
+        <div className="mt-8 flex justify-end gap-3 border-t border-hearth-line pt-5">
+          <button type="button" className="h-btn h-btn-secondary h-btn-sm" onClick={() => setFormOpen(false)}>Cancel</button>
+          <button type="button" className="h-btn h-btn-primary h-btn-sm" disabled={saving} onClick={() => void save(formDraft)}>{saving ? 'Saving…' : 'Save record'}</button>
         </div>
       </Modal>
 

@@ -225,42 +225,42 @@ export function ProjectManager({ role }: { role: string }) {
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <label className="relative max-w-md flex-1">
           <span className="sr-only">Search projects</span>
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mercury-500" aria-hidden />
-          <input className="field !pl-10" placeholder="Search projects" value={search} onChange={(event) => setSearch(event.target.value)} />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-hearth-muted-2" aria-hidden />
+          <input className="h-field !pl-10" placeholder="Search projects" value={search} onChange={(event) => setSearch(event.target.value)} />
         </label>
-        <button type="button" className="btn-primary !py-2.5 text-xs" onClick={() => void open(null)}><Plus className="h-4 w-4" aria-hidden /> New project</button>
+        <button type="button" className="h-btn h-btn-primary h-btn-sm" onClick={() => void open(null)}><Plus className="h-4 w-4" aria-hidden /> New project</button>
       </div>
 
-      {error && <p role="alert" className="mb-4 rounded-lg border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-200">{error}</p>}
-      {notice && <p role="status" className="mb-4 rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">{notice}</p>}
+      {error && <p role="alert" className="mb-4 rounded-hearth-sm border border-hearth-danger/30 bg-hearth-danger/10 px-4 py-3 text-sm text-hearth-danger">{error}</p>}
+      {notice && <p role="status" className="mb-4 rounded-hearth-sm border border-hearth-ok/30 bg-hearth-ok/10 px-4 py-3 text-sm text-hearth-ok">{notice}</p>}
 
       <AdminCard className="overflow-hidden">
-        {loading ? <p className="p-8 text-sm text-ash">Loading projects…</p>
+        {loading ? <p className="p-8 text-sm text-hearth-muted">Loading projects…</p>
           : filtered.length === 0 ? <div className="p-6"><EmptyAdmin title={search ? 'No matching projects' : 'No projects yet'} description={search ? 'Try a different search term.' : 'Create the first project record to start building the portfolio.'} /></div>
             : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[820px] text-left text-sm">
-                  <thead className="border-b border-[color:var(--line)] text-[0.65rem] uppercase tracking-[0.14em] text-mercury-500">
+                  <thead className="border-b border-hearth-line text-xs text-hearth-muted-2">
                     <tr><th className="px-5 py-3.5 font-medium">Project</th><th className="px-5 py-3.5 font-medium">Category</th><th className="px-5 py-3.5 font-medium">Status</th><th className="px-5 py-3.5 font-medium">Featured</th><th className="px-5 py-3.5 text-right font-medium">Actions</th></tr>
                   </thead>
-                  <tbody className="divide-y divide-white/[0.05]">
+                  <tbody className="divide-y divide-hearth-line">
                     {filtered.map((row) => (
-                      <tr key={String(row.id)} className="hover:bg-white/[0.02]">
+                      <tr key={String(row.id)} className="hover:bg-hearth-raised/60">
                         <td className="px-5 py-4">
-                          <p className="font-medium text-bone">{String(row.title ?? 'Untitled')}</p>
-                          <p className="mt-1 text-xs text-mercury-500">/{String(row.slug ?? '')}</p>
+                          <p className="font-medium text-hearth-ink">{String(row.title ?? 'Untitled')}</p>
+                          <p className="mt-1 text-xs text-hearth-muted-2">/{String(row.slug ?? '')}</p>
                         </td>
-                        <td className="px-5 py-4 text-ash">{String(categories.find((item) => item.id === row.category_id)?.name ?? '—')}</td>
+                        <td className="px-5 py-4 text-hearth-muted">{String(categories.find((item) => item.id === row.category_id)?.name ?? '—')}</td>
                         <td className="px-5 py-4"><StatusBadge value={String(row.status ?? 'draft')} /></td>
-                        <td className="px-5 py-4"><button type="button" onClick={() => void toggleFeatured(row)} className={`rounded-full border px-2.5 py-1 text-[0.65rem] uppercase tracking-wide ${row.featured ? 'border-ember-400/40 bg-ember-400/10 text-ember-300' : 'border-[color:var(--line)] text-mercury-500'}`}>{row.featured ? 'Featured' : 'Standard'}</button></td>
+                        <td className="px-5 py-4"><button type="button" onClick={() => void toggleFeatured(row)} className={`rounded-full border px-2.5 py-1 text-xs ${row.featured ? 'border-hearth-clay/40 bg-hearth-clay/10 text-hearth-clay-2' : 'border-hearth-line text-hearth-muted-2'}`}>{row.featured ? 'Featured' : 'Standard'}</button></td>
                         <td className="px-5 py-4">
                           <div className="flex justify-end gap-1">
-                            <button type="button" onClick={() => void move(row, -1)} disabled={Boolean(search.trim())} className="rounded-md p-2 text-mercury-500 hover:text-bone disabled:opacity-30" aria-label={`Move ${String(row.title ?? 'project')} up`}><ArrowUp className="h-3.5 w-3.5" /></button>
-                            <button type="button" onClick={() => void move(row, 1)} disabled={Boolean(search.trim())} className="rounded-md p-2 text-mercury-500 hover:text-bone disabled:opacity-30" aria-label={`Move ${String(row.title ?? 'project')} down`}><ArrowDown className="h-3.5 w-3.5" /></button>
-                            <button type="button" onClick={() => void toggleStatus(row)} className="rounded-md px-2 py-2 text-[0.65rem] uppercase text-ash hover:text-bone">{row.status === 'published' ? 'Unpublish' : 'Publish'}</button>
-                            <Link href={`/admin/preview/projects/${row.id}`} className="rounded-md px-2 py-2 text-[0.65rem] uppercase text-ash hover:text-bone">Preview</Link>
-                            <button type="button" onClick={() => void open(row)} className="rounded-md p-2 text-ash hover:text-bone" aria-label={`Edit ${String(row.title ?? 'project')}`}><Pencil className="h-3.5 w-3.5" /></button>
-                            {role === 'admin' && <button type="button" onClick={() => setDeleting(row)} className="rounded-md p-2 text-mercury-500 hover:text-red-300" aria-label={`Delete ${String(row.title ?? 'project')}`}><Trash2 className="h-3.5 w-3.5" /></button>}
+                            <button type="button" onClick={() => void move(row, -1)} disabled={Boolean(search.trim())} className="rounded-hearth-sm p-2 text-hearth-muted-2 hover:text-hearth-ink disabled:opacity-30" aria-label={`Move ${String(row.title ?? 'project')} up`}><ArrowUp className="h-3.5 w-3.5" /></button>
+                            <button type="button" onClick={() => void move(row, 1)} disabled={Boolean(search.trim())} className="rounded-hearth-sm p-2 text-hearth-muted-2 hover:text-hearth-ink disabled:opacity-30" aria-label={`Move ${String(row.title ?? 'project')} down`}><ArrowDown className="h-3.5 w-3.5" /></button>
+                            <button type="button" onClick={() => void toggleStatus(row)} className="rounded-hearth-sm px-2 py-2 text-xs text-hearth-muted hover:text-hearth-ink">{row.status === 'published' ? 'Unpublish' : 'Publish'}</button>
+                            <Link href={`/admin/preview/projects/${row.id}`} className="rounded-hearth-sm px-2 py-2 text-xs text-hearth-muted hover:text-hearth-ink">Preview</Link>
+                            <button type="button" onClick={() => void open(row)} className="rounded-hearth-sm p-2 text-hearth-muted hover:text-hearth-ink" aria-label={`Edit ${String(row.title ?? 'project')}`}><Pencil className="h-3.5 w-3.5" /></button>
+                            {role === 'admin' && <button type="button" onClick={() => setDeleting(row)} className="rounded-hearth-sm p-2 text-hearth-muted-2 hover:text-hearth-danger" aria-label={`Delete ${String(row.title ?? 'project')}`}><Trash2 className="h-3.5 w-3.5" /></button>}
                           </div>
                         </td>
                       </tr>
@@ -274,13 +274,13 @@ export function ProjectManager({ role }: { role: string }) {
       <Modal open={formOpen} onClose={() => setFormOpen(false)} title={editingId ? 'Edit project' : 'New project'} wide>
         <AdminForm fields={fields} values={draft} onChange={setDraft} isAdmin={isAdmin} />
 
-        <div className="mt-8 rounded-xl border border-[color:var(--line)] bg-ink-900 p-5">
+        <div className="mt-8 rounded-hearth border border-hearth-line bg-hearth-deep p-5">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-display text-base text-bone">Technologies</h3>
-              <p className="mt-1 text-xs text-mercury-500">Select the tools used in this project.</p>
+              <h3 className="font-hearth-display text-base text-hearth-ink">Technologies</h3>
+              <p className="mt-1 text-xs text-hearth-muted-2">Select the tools used in this project.</p>
             </div>
-            <button type="button" className="btn-ghost text-xs" onClick={() => setDraft({ ...draft, slug: slugify(String(draft.title ?? '')) })}>Generate slug</button>
+            <button type="button" className="h-btn h-btn-ghost text-xs" onClick={() => setDraft({ ...draft, slug: slugify(String(draft.title ?? '')) })}>Generate slug</button>
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
             {technologies.map((tech) => {
@@ -290,44 +290,44 @@ export function ProjectManager({ role }: { role: string }) {
                   type="button"
                   key={String(tech.id)}
                   onClick={() => setSelectedTech((prev) => active ? prev.filter((id) => id !== tech.id) : [...prev, String(tech.id)])}
-                  className={`rounded-full border px-3 py-1.5 text-xs transition-colors ${active ? 'border-ember-400/50 bg-ember-400/10 text-ember-200' : 'border-[color:var(--line)] text-ash hover:text-bone'}`}
+                  className={`rounded-full border px-3 py-1.5 text-xs transition-colors ${active ? 'border-hearth-clay/50 bg-hearth-clay/10 text-hearth-clay-2' : 'border-hearth-line text-hearth-muted hover:text-hearth-ink'}`}
                 >
                   {String(tech.name)}
                 </button>
               );
             })}
-            {technologies.length === 0 && <p className="text-xs text-mercury-500">Add technologies in Categories &amp; tech first.</p>}
+            {technologies.length === 0 && <p className="text-xs text-hearth-muted-2">Add technologies in Categories &amp; tech first.</p>}
           </div>
         </div>
 
-        <div className="mt-5 rounded-xl border border-[color:var(--line)] bg-ink-900 p-5">
+        <div className="mt-5 rounded-hearth border border-hearth-line bg-hearth-deep p-5">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-display text-base text-bone">Screenshots &amp; media</h3>
-              <p className="mt-1 text-xs text-mercury-500">Upload an image or video from the media library.</p>
+              <h3 className="font-hearth-display text-base text-hearth-ink">Screenshots &amp; media</h3>
+              <p className="mt-1 text-xs text-hearth-muted-2">Upload an image or video from the media library.</p>
             </div>
-            <button type="button" className="btn-secondary !px-3 !py-2 text-xs" onClick={() => setPickerOpen(true)}><ImagePlus className="h-3.5 w-3.5" aria-hidden /> Add media</button>
+            <button type="button" className="h-btn h-btn-secondary !px-3 !py-2 text-xs" onClick={() => setPickerOpen(true)}><ImagePlus className="h-3.5 w-3.5" aria-hidden /> Add media</button>
           </div>
           <div className="mt-4 space-y-3">
             {gallery.map((item, index) => (
-              <div key={item.id ?? `${item.url}-${index}`} className="flex flex-col gap-3 rounded-lg border border-[color:var(--line)] p-3 sm:flex-row sm:items-center">
-                <div className="h-14 w-20 shrink-0 overflow-hidden rounded bg-ink-950">
-                  {item.media_type === 'image' ? <img src={item.url} alt="" className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-[0.6rem] text-mercury-500">VIDEO</div>}
+              <div key={item.id ?? `${item.url}-${index}`} className="flex flex-col gap-3 rounded-hearth-sm border border-hearth-line p-3 sm:flex-row sm:items-center">
+                <div className="h-14 w-20 shrink-0 overflow-hidden rounded bg-hearth-deep">
+                  {item.media_type === 'image' ? <img src={item.url} alt="" className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-xs text-hearth-muted-2">Video</div>}
                 </div>
-                <input className="field !py-2 text-xs" aria-label={`Alt text for media ${index + 1}`} placeholder="Alt text" value={item.alt_text} onChange={(event) => setGallery((prev) => prev.map((entry, i) => i === index ? { ...entry, alt_text: event.target.value } : entry))} />
-                <input className="field !py-2 text-xs" aria-label={`Caption for media ${index + 1}`} placeholder="Caption" value={item.caption} onChange={(event) => setGallery((prev) => prev.map((entry, i) => i === index ? { ...entry, caption: event.target.value } : entry))} />
-                <button type="button" className="rounded-md p-2 text-mercury-500 hover:text-bone" onClick={() => setGallery((prev) => prev.map((entry, i) => i === Math.max(0, index - 1) ? { ...entry, display_order: index } : i === index ? { ...entry, display_order: index - 1 } : entry).sort((a, b) => a.display_order - b.display_order))} aria-label="Move media up"><ArrowUp className="h-3.5 w-3.5" /></button>
-                <button type="button" className="rounded-md p-2 text-mercury-500 hover:text-bone" onClick={() => setGallery((prev) => prev.map((entry, i) => i === Math.min(prev.length - 1, index + 1) ? { ...entry, display_order: index } : i === index ? { ...entry, display_order: index + 1 } : entry).sort((a, b) => a.display_order - b.display_order))} aria-label="Move media down"><ArrowDown className="h-3.5 w-3.5" /></button>
-                <button type="button" className="rounded-md p-2 text-mercury-500 hover:text-red-300" onClick={() => setGallery((prev) => prev.filter((_, i) => i !== index))} aria-label="Remove media"><X className="h-3.5 w-3.5" /></button>
+                <input className="h-field !py-2 text-xs" aria-label={`Alt text for media ${index + 1}`} placeholder="Alt text" value={item.alt_text} onChange={(event) => setGallery((prev) => prev.map((entry, i) => i === index ? { ...entry, alt_text: event.target.value } : entry))} />
+                <input className="h-field !py-2 text-xs" aria-label={`Caption for media ${index + 1}`} placeholder="Caption" value={item.caption} onChange={(event) => setGallery((prev) => prev.map((entry, i) => i === index ? { ...entry, caption: event.target.value } : entry))} />
+                <button type="button" className="rounded-hearth-sm p-2 text-hearth-muted-2 hover:text-hearth-ink" onClick={() => setGallery((prev) => prev.map((entry, i) => i === Math.max(0, index - 1) ? { ...entry, display_order: index } : i === index ? { ...entry, display_order: index - 1 } : entry).sort((a, b) => a.display_order - b.display_order))} aria-label="Move media up"><ArrowUp className="h-3.5 w-3.5" /></button>
+                <button type="button" className="rounded-hearth-sm p-2 text-hearth-muted-2 hover:text-hearth-ink" onClick={() => setGallery((prev) => prev.map((entry, i) => i === Math.min(prev.length - 1, index + 1) ? { ...entry, display_order: index } : i === index ? { ...entry, display_order: index + 1 } : entry).sort((a, b) => a.display_order - b.display_order))} aria-label="Move media down"><ArrowDown className="h-3.5 w-3.5" /></button>
+                <button type="button" className="rounded-hearth-sm p-2 text-hearth-muted-2 hover:text-hearth-danger" onClick={() => setGallery((prev) => prev.filter((_, i) => i !== index))} aria-label="Remove media"><X className="h-3.5 w-3.5" /></button>
               </div>
             ))}
-            {gallery.length === 0 && <p className="text-xs text-mercury-500">No gallery items yet.</p>}
+            {gallery.length === 0 && <p className="text-xs text-hearth-muted-2">No gallery items yet.</p>}
           </div>
         </div>
 
-        <div className="mt-8 flex justify-end gap-3 border-t border-[color:var(--line)] pt-5">
-          <button type="button" className="btn-secondary !py-2.5 text-xs" onClick={() => setFormOpen(false)}>Cancel</button>
-          <button type="button" className="btn-primary !py-2.5 text-xs" disabled={busy} onClick={() => void save()}>{busy ? 'Saving…' : 'Save project'}</button>
+        <div className="mt-8 flex justify-end gap-3 border-t border-hearth-line pt-5">
+          <button type="button" className="h-btn h-btn-secondary h-btn-sm" onClick={() => setFormOpen(false)}>Cancel</button>
+          <button type="button" className="h-btn h-btn-primary h-btn-sm" disabled={busy} onClick={() => void save()}>{busy ? 'Saving…' : 'Save project'}</button>
         </div>
       </Modal>
 

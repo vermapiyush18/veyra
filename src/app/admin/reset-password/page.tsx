@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
-import { Logo } from '@/components/brand/Logo';
+import { HearthLogo } from '@/components/hearth/HearthLogo';
 import { getBrowserSupabase } from '@/lib/supabase/client';
 
 export default function ResetPasswordPage() {
@@ -39,25 +39,60 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-5 py-16">
-      <div className="w-full max-w-md rounded-2xl border border-[color:var(--line)] bg-ink-900 p-8">
-        <Logo />
-        <h1 className="mt-10 font-display text-3xl text-bone">Set a new password</h1>
-        <p className="mt-2 text-sm text-ash">Choose a strong password for your administrator account.</p>
-        <form className="mt-8 space-y-5" onSubmit={(event) => void update(event)}>
-          <div>
-            <label htmlFor="new-password" className="field-label">New password</label>
-            <input id="new-password" type="password" autoComplete="new-password" className="field" value={password} onChange={(event) => setPassword(event.target.value)} />
-          </div>
-          <div>
-            <label htmlFor="confirm-password" className="field-label">Confirm password</label>
-            <input id="confirm-password" type="password" autoComplete="new-password" className="field" value={confirm} onChange={(event) => setConfirm(event.target.value)} />
-          </div>
-          {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
-          {notice && <p role="status" className="text-sm text-emerald-300">{notice}</p>}
-          <button type="submit" className="btn-primary w-full" disabled={busy || !supabase}>{busy ? 'Updating…' : 'Update password'}</button>
-        </form>
-        <Link href="/admin/login" className="mt-6 inline-flex items-center gap-2 text-xs text-ash hover:text-bone"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Back to sign in</Link>
+    <main className="flex min-h-screen items-center justify-center bg-hearth-deep px-5 py-16">
+      <div className="w-full max-w-md">
+        <div className="h-card p-7 md:p-9">
+          <HearthLogo studioName="Veyra Studio" />
+          <p className="h-label mt-9">Operator access</p>
+          <h1 className="mt-3 font-hearth-display text-3xl leading-tight text-hearth-ink md:text-4xl">Set a new password</h1>
+          <p className="mt-2 text-sm leading-relaxed text-hearth-muted">
+            Choose a strong password for your administrator account.
+          </p>
+          <form className="mt-8 space-y-5" onSubmit={(event) => void update(event)}>
+            <div>
+              <label htmlFor="new-password" className="h-label mb-2 block">
+                New password
+              </label>
+              <input
+                id="new-password"
+                type="password"
+                autoComplete="new-password"
+                className="h-field"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+              />
+            </div>
+            <div>
+              <label htmlFor="confirm-password" className="h-label mb-2 block">
+                Confirm password
+              </label>
+              <input
+                id="confirm-password"
+                type="password"
+                autoComplete="new-password"
+                className="h-field"
+                value={confirm}
+                onChange={(event) => setConfirm(event.target.value)}
+              />
+            </div>
+            {error && (
+              <p role="alert" className="h-message h-message-danger">
+                {error}
+              </p>
+            )}
+            {notice && (
+              <p role="status" className="h-message h-message-success">
+                {notice}
+              </p>
+            )}
+            <button type="submit" className="h-btn h-btn-primary w-full" disabled={busy || !supabase}>
+              {busy ? 'Updating…' : 'Update password'}
+            </button>
+          </form>
+          <Link href="/admin/login" className="h-link mt-6 inline-flex items-center gap-2 text-xs">
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Back to sign in
+          </Link>
+        </div>
       </div>
     </main>
   );

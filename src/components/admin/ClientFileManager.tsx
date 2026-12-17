@@ -58,14 +58,14 @@ export function ClientFileManager() {
 
   function renderGroup(kind: 'message' | 'inquiry', title: string, rows: ClientFile[]) {
     return (
-      <div className="border-t border-[color:var(--line)] first:border-t-0">
-        <h2 className="px-5 py-4 text-xs font-medium uppercase tracking-[0.16em] text-ash">{title}</h2>
+      <div className="border-t border-hearth-line first:border-t-0">
+        <h2 className="px-5 py-4 text-xs font-medium text-hearth-muted">{title}</h2>
         {rows.length === 0 ? (
           <div className="px-5 pb-6"><EmptyAdmin title="No files" description="Files uploaded by clients will appear here." /></div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="border-y border-[color:var(--line)] text-[0.65rem] uppercase tracking-[0.14em] text-mercury-500">
+              <thead className="border-y border-hearth-line text-xs text-hearth-muted-2">
                 <tr>
                   <th className="px-5 py-3 font-medium">File</th>
                   <th className="px-5 py-3 font-medium">Size</th>
@@ -73,25 +73,25 @@ export function ClientFileManager() {
                   <th className="px-5 py-3 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.05]">
+              <tbody className="divide-y divide-hearth-line">
                 {rows.map((file) => (
-                  <tr key={file.id} className="text-mercury-300">
+                  <tr key={file.id} className="text-hearth-ink-2">
                     <td className="px-5 py-4">
-                      <p className="text-bone">{file.file_name}</p>
-                      <p className="mt-1 text-xs text-mercury-500">{file.mime_type}</p>
+                      <p className="text-hearth-ink">{file.file_name}</p>
+                      <p className="mt-1 text-xs text-hearth-muted-2">{file.mime_type}</p>
                     </td>
                     <td className="px-5 py-4">{formatBytes(file.size_bytes)}</td>
                     <td className="px-5 py-4">{formatDate(file.created_at)}</td>
                     <td className="px-5 py-4">
                       <div className="flex justify-end gap-2">
                         {file.url ? (
-                          <a href={file.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[color:var(--line)] text-mercury-300 transition-colors hover:border-ember-400/40 hover:text-bone" aria-label={`Download ${file.file_name}`}>
+                          <a href={file.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hearth-line text-hearth-ink-2 transition-colors hover:border-hearth-clay/40 hover:text-hearth-ink" aria-label={`Download ${file.file_name}`}>
                             <Download className="h-4 w-4" aria-hidden />
                           </a>
                         ) : (
-                          <span className="text-xs text-mercury-500">Link unavailable</span>
+                          <span className="text-xs text-hearth-muted-2">Link unavailable</span>
                         )}
-                        <button type="button" onClick={() => setDeleting({ kind, id: file.id, file_name: file.file_name })} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[color:var(--line)] text-mercury-300 transition-colors hover:border-red-400/40 hover:text-red-200" aria-label={`Delete ${file.file_name}`}>
+                        <button type="button" onClick={() => setDeleting({ kind, id: file.id, file_name: file.file_name })} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hearth-line text-hearth-ink-2 transition-colors hover:border-hearth-danger/40 hover:text-hearth-danger" aria-label={`Delete ${file.file_name}`}>
                           <Trash2 className="h-4 w-4" aria-hidden />
                         </button>
                       </div>
@@ -108,10 +108,10 @@ export function ClientFileManager() {
 
   return (
     <>
-      {error && <p role="alert" className="mb-4 rounded-lg border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-200">{error}</p>}
+      {error && <p role="alert" className="mb-4 rounded-hearth-sm border border-hearth-danger/30 bg-hearth-danger/10 px-4 py-3 text-sm text-hearth-danger">{error}</p>}
       <AdminCard className="overflow-hidden">
         {loading ? (
-          <p className="p-8 text-sm text-ash">Loading client files…</p>
+          <p className="p-8 text-sm text-hearth-muted">Loading client files…</p>
         ) : (
           <>
             {renderGroup('message', 'Conversation attachments', files.message)}

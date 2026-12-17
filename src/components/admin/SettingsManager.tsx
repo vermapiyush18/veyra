@@ -71,16 +71,16 @@ export function SettingsManager({ isAdmin = true }: { isAdmin?: boolean }) {
 
   return (
     <div>
-      {error && <p role="alert" className="mb-4 text-sm text-red-300">{error}</p>}
-      {notice && <p role="status" className="mb-4 text-sm text-emerald-300">{notice}</p>}
+      {error && <p role="alert" className="mb-4 text-sm text-hearth-danger">{error}</p>}
+      {notice && <p role="status" className="mb-4 text-sm text-hearth-ok">{notice}</p>}
       <AdminCard className="p-6 md:p-8">
-        <h2 className="mb-6 font-display text-xl text-bone">Brand &amp; contact</h2>
+        <h2 className="mb-6 font-hearth-display text-xl text-hearth-ink">Brand &amp; contact</h2>
         <AdminForm fields={FIELDS} values={values} onChange={setValues} isAdmin={isAdmin} />
-        <div className="mt-8 flex justify-end border-t border-[color:var(--line)] pt-6">
-          <button type="button" className="btn-primary !py-2.5 text-xs" disabled={busy || !loaded} onClick={() => void save()}>{busy ? 'Saving…' : 'Save settings'}</button>
+        <div className="mt-8 flex justify-end border-t border-hearth-line pt-6">
+          <button type="button" className="h-btn h-btn-primary h-btn-sm" disabled={busy || !loaded} onClick={() => void save()}>{busy ? 'Saving…' : 'Save settings'}</button>
         </div>
       </AdminCard>
-      <p className="mt-5 text-xs leading-relaxed text-mercury-500">
+      <p className="mt-5 text-xs leading-relaxed text-hearth-muted-2">
         The custom logo field stores a storage path or URL. The built-in vector monogram remains the default mark. Contact details appear publicly only after you save them here.
       </p>
     </div>

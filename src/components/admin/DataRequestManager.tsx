@@ -48,27 +48,27 @@ export function DataRequestManager() {
 
   return (
     <div>
-      {error && <p role="alert" className="mb-4 rounded-lg border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-200">{error}</p>}
+      {error && <p role="alert" className="mb-4 rounded-hearth-sm border border-hearth-danger/30 bg-hearth-danger/10 px-4 py-3 text-sm text-hearth-danger">{error}</p>}
       <AdminCard className="overflow-hidden">
         {loading ? (
-          <p className="p-8 text-sm text-ash">Loading privacy requests…</p>
+          <p className="p-8 text-sm text-hearth-muted">Loading privacy requests…</p>
         ) : items.length === 0 ? (
           <div className="p-6"><EmptyAdmin title="No privacy requests" description="Privacy requests from the website will appear here." /></div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="border-b border-[color:var(--line)] text-[0.65rem] uppercase tracking-[0.14em] text-mercury-500">
+              <thead className="border-b border-hearth-line text-xs text-hearth-muted-2">
                 <tr><th className="px-5 py-3.5 font-medium">Received</th><th className="px-5 py-3.5 font-medium">Email</th><th className="px-5 py-3.5 font-medium">Type</th><th className="px-5 py-3.5 font-medium">Details</th><th className="px-5 py-3.5 font-medium">Status</th></tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.05]">
+              <tbody className="divide-y divide-hearth-line">
                 {items.map((item) => (
                   <tr key={item.id} className="align-top">
-                    <td className="px-5 py-4 text-xs text-mercury-500">{new Date(item.created_at).toLocaleDateString()}</td>
-                    <td className="px-5 py-4 text-mercury-200">{item.email}</td>
-                    <td className="px-5 py-4 text-ash">{item.request_type}</td>
-                    <td className="max-w-md px-5 py-4 text-ash"><p className="whitespace-pre-wrap text-xs">{item.details}</p></td>
+                    <td className="px-5 py-4 text-xs text-hearth-muted-2">{new Date(item.created_at).toLocaleDateString()}</td>
+                    <td className="px-5 py-4 text-hearth-ink-2">{item.email}</td>
+                    <td className="px-5 py-4 text-hearth-muted">{item.request_type}</td>
+                    <td className="max-w-md px-5 py-4 text-hearth-muted"><p className="whitespace-pre-wrap text-xs">{item.details}</p></td>
                     <td className="px-5 py-4">
-                      <select className="field !py-2 text-xs" value={item.status} disabled={busyId === item.id} onChange={(event) => void updateStatus(item, event.target.value)} aria-label="Privacy request status">
+                      <select className="h-field !py-2 text-xs" value={item.status} disabled={busyId === item.id} onChange={(event) => void updateStatus(item, event.target.value)} aria-label="Privacy request status">
                         {STATUSES.map((status) => <option key={status} value={status}>{formatStatusLabel(status)}</option>)}
                       </select>
                     </td>

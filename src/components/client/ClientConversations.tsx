@@ -2,12 +2,17 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Plus } from 'lucide-react';
+import { ArrowRight, Plus, X } from 'lucide-react';
 import type { ClientConversation } from '@/lib/types';
 
 function formatDate(value: string): string {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString();
+}
+
+function statusLabel(value: string): string {
+  const spaced = value.replaceAll('_', ' ');
+  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 }
 
 export function ClientConversations() {
@@ -60,48 +65,107 @@ export function ClientConversations() {
 
   return (
     <div>
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
+      <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="eyebrow mb-4">Client workspace</p>
-          <h1 className="font-display text-4xl text-bone md:text-5xl">Conversations</h1>
-          <p className="mt-3 text-sm text-ash">Private messages with the VEYRA STUDIO team.</p>
+          <h1 className="h-display-md">Conversations</h1>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-hearth-muted">
+            Private messages with the VEYRA STUDIO team. Start a thread when you have a question or update to share.
+          </p>
         </div>
-        <button type="button" className="btn-primary" onClick={() => setShowForm((open) => !open)}>
-          <Plus className="h-4 w-4" aria-hidden /> {showForm ? 'Cancel' : 'New conversation'}
+        <button
+          type="button"
+          className={showForm ? 'h-btn h-btn-secondary shrink-0' : 'h-btn h-btn-primary shrink-0'}
+          onClick={() => setShowForm((open) => !open)}
+        >
+          {showForm ? <X className="h-4 w-4" aria-hidden /> : <Plus className="h-4 w-4" aria-hidden />}
+          {showForm ? 'Cancel' : 'New conversation'}
         </button>
       </div>
 
       {showForm && (
-        <form onSubmit={(event) => void create(event)} className="surface-card mb-8 space-y-5 p-6">
+        <form onSubmit={(event) => void create(event)} className="h-card mb-8 space-y-5 p-6 md:p-7">
           <div>
-            <label htmlFor="subject" className="field-label">Subject</label>
-            <input id="subject" className="field" required minLength={3} maxLength={200} value={subject} onChange={(event) => setSubject(event.target.value)} />
+            <label htmlFor="subject" className="h-label mb-2 block">
+              Subject
+            </label>
+            <input
+              id="subject"
+              className="h-field"
+              required
+              minLength={3}
+              maxLength={200}
+              placeholder="What is this about?"
+              value={subject}
+              onChange={(event) => setSubject(event.target.value)}
+            />
           </div>
           <div>
-            <label htmlFor="body" className="field-label">Message</label>
-            <textarea id="body" className="field min-h-[140px] resize-y" required maxLength={8000} value={body} onChange={(event) => setBody(event.target.value)} />
+            <label htmlFor="body" className="h-label mb-2 block">
+              Message
+            </label>
+            <textarea
+              id="body"
+              className="h-field min-h-[140px] resize-y"
+              required
+              maxLength={8000}
+              placeholder="Write your message to the studio."
+              value={body}
+              onChange={(event) => setBody(event.target.value)}
+            />
           </div>
-          <button type="submit" className="btn-primary" disabled={busy}>{busy ? 'Sending…' : 'Start conversation'}</button>
+          <div className="flex justify-end">
+            <button type="submit" className="h-btn h-btn-primary" disabled={busy}>
+              {busy ? 'Sending…' : 'Start conversation'}
+            </button>
+          </div>
         </form>
       )}
 
-      {error && <p role="alert" className="mb-6 rounded-lg border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-200">{error}</p>}
+      {error && (
+        <p role="alert" className="h-message h-message-danger mb-6">
+          {error}
+        </p>
+      )}
 
-      <div className="surface-card divide-y divide-white/[0.06]">
-        {items.length === 0 && <p className="p-6 text-sm text-mercury-500">No conversations yet. Start one when you are ready.</p>}
-        {items.map((item) => (
-          <Link key={item.id} href={`/client/conversations/${item.id}`} className="flex flex-wrap items-center justify-between gap-4 p-5 transition-colors hover:bg-white/[0.02]">
-            <div>
-              <p className="text-bone">{item.subject}</p>
-              <p className="mt-1 text-xs text-mercury-500">Updated {formatDate(item.updated_at)}</p>
-            </div>
-            <div className="flex items-center gap-4">
-              <span className="text-xs uppercase tracking-[0.14em] text-mercury-500">{item.status.replaceAll('_', ' ')}</span>
-              <ArrowRight className="h-4 w-4 text-ember-300" aria-hidden />
-            </div>
-          </Link>
-        ))}
-      </div>
+      {items.length === 0 ? (
+        <div className="h-card h-grain p-8 md:p-12">
+          <h2 className="font-hearth-display text-2xl text-hearth-ink">No conversations yet</h2>
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-hearth-muted">
+            Start a thread when you are ready. Messages stay private between you and the studio team.
+          </p>
+          {!showForm && (
+            <button type="button" className="h-btn h-btn-primary mt-6" onClick={() => setShowForm(true)}>
+              <Plus className="h-4 w-4" aria-hidden />
+              New conversation
+            </button>
+          )}
+        </div>
+      ) : (
+        <ul className="h-card divide-y divide-hearth-line overflow-hidden">
+          {items.map((item) => (
+            <li key={item.id}>
+              <Link
+                href={`/client/conversations/${item.id}`}
+                className="group flex flex-wrap items-center justify-between gap-4 px-5 py-5 transition-colors duration-160 hover:bg-hearth-surface md:px-6"
+              >
+                <div className="min-w-0">
+                  <p className="truncate font-medium text-hearth-ink transition-colors group-hover:text-hearth-clay-2">
+                    {item.subject}
+                  </p>
+                  <p className="mt-1.5 text-xs text-hearth-muted-2">Updated {formatDate(item.updated_at) || 'recently'}</p>
+                </div>
+                <div className="flex items-center gap-4">
+                  <span className="h-tag">{statusLabel(item.status)}</span>
+                  <ArrowRight
+                    className="h-4 w-4 text-hearth-clay transition-transform duration-160 group-hover:translate-x-0.5"
+                    aria-hidden
+                  />
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

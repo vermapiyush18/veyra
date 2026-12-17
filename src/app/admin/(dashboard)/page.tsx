@@ -72,13 +72,15 @@ export default async function AdminOverviewPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((stat) => (
-          <Link key={stat.label} href={stat.href} className="transition-transform hover:-translate-y-0.5">
-            <AdminCard className="flex h-full items-start justify-between p-5">
+          <Link key={stat.label} href={stat.href} className="group block">
+            <AdminCard className="h-card-hover flex h-full items-start justify-between gap-4 p-5">
               <div>
-                <p className="text-xs uppercase tracking-[0.14em] text-mercury-500">{stat.label}</p>
-                <p className="mt-4 font-display text-4xl text-bone">{stat.value}</p>
+                <p className="h-label">{stat.label}</p>
+                <p className="mt-3 font-hearth-display text-4xl leading-none text-hearth-ink">{stat.value}</p>
               </div>
-              <stat.icon className="h-5 w-5 text-ember-300" aria-hidden />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-hearth-line text-hearth-clay transition-colors duration-160 group-hover:border-hearth-clay">
+                <stat.icon className="h-4 w-4" aria-hidden />
+              </span>
             </AdminCard>
           </Link>
         ))}
@@ -87,47 +89,49 @@ export default async function AdminOverviewPage() {
       {isAdmin && (
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           <AdminCard className="p-6">
-            <div className="mb-5 flex items-center justify-between">
-              <h2 className="font-display text-lg text-bone">Recent inquiries</h2>
-              <Link href="/admin/inquiries" className="text-xs text-ember-300 hover:text-bone">View all</Link>
+            <div className="mb-5 flex items-center justify-between gap-4">
+              <h2 className="font-hearth-display text-xl text-hearth-ink">Recent inquiries</h2>
+              <Link href="/admin/inquiries" className="h-link text-xs">View all</Link>
             </div>
-            <ul className="space-y-4">
+            <ul className="divide-y divide-hearth-line">
               {(recentInquiries ?? []).map((item) => (
-                <li key={item.id} className="flex items-center justify-between gap-4 border-b border-[color:var(--line)] pb-3 text-sm last:border-0 last:pb-0">
-                  <span className="truncate text-mercury-200">{item.full_name}</span>
-                  <span className="shrink-0 text-xs text-mercury-500">{item.status}</span>
+                <li key={item.id} className="flex items-center justify-between gap-4 py-3 text-sm first:pt-0 last:pb-0">
+                  <span className="truncate text-hearth-ink-2">{item.full_name}</span>
+                  <span className="shrink-0 text-xs text-hearth-muted-2">{item.status}</span>
                 </li>
               ))}
-              {(recentInquiries ?? []).length === 0 && <li className="text-sm text-mercury-500">No inquiries received yet.</li>}
+              {(recentInquiries ?? []).length === 0 && <li className="py-2 text-sm text-hearth-muted">No inquiries received yet.</li>}
             </ul>
           </AdminCard>
 
           <AdminCard className="p-6">
-            <div className="mb-5 flex items-center justify-between">
-              <h2 className="font-display text-lg text-bone">Recently updated projects</h2>
-              <Link href="/admin/projects" className="text-xs text-ember-300 hover:text-bone">View all</Link>
+            <div className="mb-5 flex items-center justify-between gap-4">
+              <h2 className="font-hearth-display text-xl text-hearth-ink">Recently updated projects</h2>
+              <Link href="/admin/projects" className="h-link text-xs">View all</Link>
             </div>
-            <ul className="space-y-4">
+            <ul className="divide-y divide-hearth-line">
               {(recentProjects ?? []).map((item) => (
-                <li key={item.id} className="flex items-center justify-between gap-4 border-b border-[color:var(--line)] pb-3 text-sm last:border-0 last:pb-0">
-                  <span className="truncate text-mercury-200">{item.title}</span>
-                  <span className="shrink-0 text-xs text-mercury-500">{item.status}</span>
+                <li key={item.id} className="flex items-center justify-between gap-4 py-3 text-sm first:pt-0 last:pb-0">
+                  <span className="truncate text-hearth-ink-2">{item.title}</span>
+                  <span className="shrink-0 text-xs text-hearth-muted-2">{item.status}</span>
                 </li>
               ))}
-              {(recentProjects ?? []).length === 0 && <li className="text-sm text-mercury-500">No projects yet.</li>}
+              {(recentProjects ?? []).length === 0 && <li className="py-2 text-sm text-hearth-muted">No projects yet.</li>}
             </ul>
           </AdminCard>
 
           <AdminCard className="p-6 lg:col-span-2">
-            <h2 className="mb-5 font-display text-lg text-bone">Recent activity</h2>
-            <ul className="space-y-4">
+            <h2 className="mb-5 font-hearth-display text-xl text-hearth-ink">Recent activity</h2>
+            <ul className="divide-y divide-hearth-line">
               {(recentActivity ?? []).map((item) => (
-                <li key={item.id} className="flex items-center justify-between gap-4 border-b border-[color:var(--line)] pb-3 text-sm last:border-0 last:pb-0">
-                  <span className="truncate text-mercury-200">{item.action.replaceAll('_', ' ')} · {item.resource.replaceAll('_', ' ')}</span>
-                  <span className="shrink-0 text-xs text-mercury-500">{textDate(item.created_at)}</span>
+                <li key={item.id} className="flex items-center justify-between gap-4 py-3 text-sm first:pt-0 last:pb-0">
+                  <span className="truncate text-hearth-ink-2">
+                    {item.action.replaceAll('_', ' ')} · {item.resource.replaceAll('_', ' ')}
+                  </span>
+                  <span className="shrink-0 text-xs text-hearth-muted-2">{textDate(item.created_at)}</span>
                 </li>
               ))}
-              {(recentActivity ?? []).length === 0 && <li className="text-sm text-mercury-500">No activity recorded yet.</li>}
+              {(recentActivity ?? []).length === 0 && <li className="py-2 text-sm text-hearth-muted">No activity recorded yet.</li>}
             </ul>
           </AdminCard>
         </div>
@@ -135,8 +139,12 @@ export default async function AdminOverviewPage() {
 
       {isAdmin && (
         <AdminCard className="mt-6 flex items-center gap-4 p-5">
-          <Inbox className="h-5 w-5 shrink-0 text-ember-300" aria-hidden />
-          <p className="text-sm text-mercury-300">Manage published content, review inquiries and configure the website from the navigation.</p>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-hearth-line text-hearth-clay">
+            <Inbox className="h-4 w-4" aria-hidden />
+          </span>
+          <p className="text-sm leading-relaxed text-hearth-muted">
+            Manage published content, review inquiries and configure the website from the navigation.
+          </p>
         </AdminCard>
       )}
     </div>

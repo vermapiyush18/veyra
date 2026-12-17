@@ -126,15 +126,15 @@ export function ConversationManager({ initialConversationId, initialAttachmentId
 
   return (
     <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
-      {error && <p role="alert" className="lg:col-span-2 rounded-lg border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-200">{error}</p>}
+      {error && <p role="alert" className="lg:col-span-2 rounded-hearth-sm border border-hearth-danger/30 bg-hearth-danger/10 px-4 py-3 text-sm text-hearth-danger">{error}</p>}
       <AdminCard className="h-fit overflow-hidden">
-        <div className="border-b border-[color:var(--line)] px-4 py-3 text-[0.65rem] uppercase tracking-[0.14em] text-mercury-500">Threads</div>
+        <div className="border-b border-hearth-line px-4 py-3 text-xs text-hearth-muted-2">Threads</div>
         {items.length === 0 ? <div className="p-4"><EmptyAdmin title="No conversations" description="Client threads will appear here." /></div> : (
-          <div className="divide-y divide-white/[0.05]">
+          <div className="divide-y divide-hearth-line">
             {items.map((item) => (
-              <button key={item.id} type="button" onClick={() => setActiveId(item.id)} className={`w-full px-4 py-4 text-left transition-colors ${item.id === activeId ? 'bg-bone/[0.04]' : 'hover:bg-white/[0.02]'}`}>
-                <p className="truncate text-sm text-bone">{item.subject}</p>
-                <p className="mt-1 truncate text-xs text-mercury-500">{item.client_email ?? item.client_name ?? item.client_user_id}</p>
+              <button key={item.id} type="button" onClick={() => setActiveId(item.id)} className={`w-full px-4 py-4 text-left transition-colors ${item.id === activeId ? 'bg-hearth-raised/70' : 'hover:bg-hearth-raised/60'}`}>
+                <p className="truncate text-sm text-hearth-ink">{item.subject}</p>
+                <p className="mt-1 truncate text-xs text-hearth-muted-2">{item.client_email ?? item.client_name ?? item.client_user_id}</p>
               </button>
             ))}
           </div>
@@ -144,24 +144,24 @@ export function ConversationManager({ initialConversationId, initialAttachmentId
       <AdminCard className="p-5 md:p-6">
         {!active ? <EmptyAdmin title="Select a conversation" description="Choose a thread to review and reply privately." /> : (
           <>
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-[color:var(--line)] pb-5">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-hearth-line pb-5">
               <div>
-                <p className="field-label">Conversation</p>
-                <p className="mt-1 text-lg text-bone">{active.subject}</p>
+                <p className="h-label">Conversation</p>
+                <p className="mt-1 text-lg text-hearth-ink">{active.subject}</p>
               </div>
-              <select className="field !w-auto !py-2 text-xs" value={active.status} disabled={busy} onChange={(event) => void updateStatus(event.target.value)} aria-label="Conversation status">
+              <select className="h-field !w-auto !py-2 text-xs" value={active.status} disabled={busy} onChange={(event) => void updateStatus(event.target.value)} aria-label="Conversation status">
                 {STATUSES.map((status) => <option key={status} value={status}>{status.replaceAll('_', ' ')}</option>)}
               </select>
             </div>
 
             <div className="mb-5 max-h-[50vh] min-h-[280px] space-y-4 overflow-y-auto pr-1">
               {messages.map((message) => (
-                <article key={message.id} className={`rounded-xl border p-4 ${message.is_internal ? 'border-amber-400/20 bg-amber-400/[0.06]' : 'border-[color:var(--line)] bg-ink-900/70'}`}>
-                  <div className="mb-2 flex items-center justify-between gap-4 text-[0.65rem] uppercase tracking-[0.12em] text-mercury-500">
-                    <span className={message.is_internal ? 'text-amber-200' : ''}>{message.is_internal ? 'Internal note' : 'Message'}</span>
+                <article key={message.id} className={`rounded-hearth border p-4 ${message.is_internal ? 'border-hearth-warn/25 bg-hearth-warn/[0.08]' : 'border-hearth-line bg-hearth-deep/70'}`}>
+                  <div className="mb-2 flex items-center justify-between gap-4 text-xs text-hearth-muted-2">
+                    <span className={message.is_internal ? 'text-hearth-warn' : ''}>{message.is_internal ? 'Internal note' : 'Message'}</span>
                     <span>{new Date(message.created_at).toLocaleString()}</span>
                   </div>
-                  <p className="whitespace-pre-wrap text-sm leading-relaxed text-mercury-200">{message.body}</p>
+                  <p className="whitespace-pre-wrap text-sm leading-relaxed text-hearth-ink-2">{message.body}</p>
                    {message.attachments.map((attachment) => (
                      attachment.url ? (
                        <a
@@ -170,12 +170,12 @@ export function ConversationManager({ initialConversationId, initialAttachmentId
                          href={attachment.url}
                          target="_blank"
                          rel="noopener noreferrer"
-                         className={`mt-2 inline-block rounded px-1 text-xs text-ember-300 hover:text-bone ${attachment.id === initialAttachmentId ? 'ring-2 ring-ember-400/60' : ''}`}
+                         className={`mt-2 inline-block rounded px-1 text-xs text-hearth-clay-2 hover:text-hearth-ink ${attachment.id === initialAttachmentId ? 'ring-2 ring-hearth-clay/60' : ''}`}
                        >
                          {attachment.file_name}
                        </a>
                      ) : (
-                       <span key={attachment.id} id={`admin-attachment-${attachment.id}`} className={`mt-2 inline-block rounded px-1 text-xs text-mercury-500 ${attachment.id === initialAttachmentId ? 'ring-2 ring-ember-400/60' : ''}`}>{attachment.file_name} (link unavailable)</span>
+                       <span key={attachment.id} id={`admin-attachment-${attachment.id}`} className={`mt-2 inline-block rounded px-1 text-xs text-hearth-muted-2 ${attachment.id === initialAttachmentId ? 'ring-2 ring-hearth-clay/60' : ''}`}>{attachment.file_name} (link unavailable)</span>
                      )
                    ))}
                 </article>
@@ -183,15 +183,15 @@ export function ConversationManager({ initialConversationId, initialAttachmentId
               <div ref={bottomRef} />
             </div>
 
-            <form onSubmit={(event) => void send(event)} className="space-y-4 border-t border-[color:var(--line)] pt-5">
-              <label htmlFor="admin-message" className="field-label">Reply</label>
-              <textarea id="admin-message" className="field min-h-[110px] resize-y" maxLength={8000} required value={body} onChange={(event) => setBody(event.target.value)} />
+            <form onSubmit={(event) => void send(event)} className="space-y-4 border-t border-hearth-line pt-5">
+              <label htmlFor="admin-message" className="h-label">Reply</label>
+              <textarea id="admin-message" className="h-field min-h-[110px] resize-y" maxLength={8000} required value={body} onChange={(event) => setBody(event.target.value)} />
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <label className={`inline-flex cursor-pointer items-center gap-2 text-xs ${internal ? 'text-amber-200' : 'text-ash'}`}>
-                  <input type="checkbox" checked={internal} onChange={(event) => setInternal(event.target.checked)} className="h-4 w-4 rounded border-[color:var(--line-strong)] bg-ink-900" />
+                <label className={`inline-flex cursor-pointer items-center gap-2 text-xs ${internal ? 'text-hearth-warn' : 'text-hearth-muted'}`}>
+                  <input type="checkbox" checked={internal} onChange={(event) => setInternal(event.target.checked)} className="h-4 w-4 rounded border-hearth-line-strong bg-hearth-deep" />
                   <ShieldAlert className="h-3.5 w-3.5" aria-hidden /> Internal note only
                 </label>
-                <button type="submit" className="btn-primary" disabled={busy || !body.trim()}>
+                <button type="submit" className="h-btn h-btn-primary" disabled={busy || !body.trim()}>
                   {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Send className="h-4 w-4" aria-hidden />}
                   {internal ? 'Save note' : 'Send reply'}
                 </button>

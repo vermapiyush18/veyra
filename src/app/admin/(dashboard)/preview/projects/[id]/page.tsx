@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Eye } from 'lucide-react';
+import { Media } from '@/components/hearth/Media';
 import { isStoragePath, publicMediaUrl } from '@/lib/media';
 import { getServerSupabase } from '@/lib/supabase/server';
 import { cn, safeExternalUrl, stringArray } from '@/lib/utils';
@@ -39,62 +40,81 @@ export default async function ProjectPreviewPage({ params }: { params: Promise<{
   return (
     <div>
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <Link href="/admin/projects" className="inline-flex items-center gap-2 text-xs text-ash hover:text-bone"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Back to projects</Link>
-        <span className={cn('inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs', project.status === 'published' ? 'border-emerald-400/25 bg-emerald-400/10 text-emerald-200' : 'border-amber-400/25 bg-amber-400/10 text-amber-200')}><Eye className="h-3.5 w-3.5" aria-hidden /> {project.status === 'published' ? 'Published preview' : 'Draft preview — not publicly visible'}</span>
+        <Link href="/admin/projects" className="h-link inline-flex items-center gap-2 text-xs">
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Back to projects
+        </Link>
+        <span
+          className={cn(
+            'inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs',
+            project.status === 'published'
+              ? 'border-hearth-ok/30 bg-hearth-ok/10 text-hearth-ok'
+              : 'border-hearth-warn/30 bg-hearth-warn/10 text-hearth-warn',
+          )}
+        >
+          <Eye className="h-3.5 w-3.5" aria-hidden />
+          {project.status === 'published' ? 'Published preview' : 'Draft preview — not publicly visible'}
+        </span>
       </div>
 
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-hearth-line pb-7">
         <div>
-          <p className="text-xs uppercase tracking-[0.18em] text-ember-300">Project preview</p>
-          <h1 className="mt-3 font-display text-4xl text-bone">{project.title}</h1>
-          <p className="mt-2 text-sm text-ash">/{project.slug} · {project.status}</p>
+          <p className="h-label">Project preview</p>
+          <h1 className="mt-2 font-hearth-display text-3xl leading-tight text-hearth-ink md:text-4xl">{project.title}</h1>
+          <p className="mt-2 text-sm text-hearth-muted">/{project.slug} · {project.status}</p>
         </div>
-        {project.status === 'published' && <Link href={`/projects/${project.slug}`} target="_blank" className="btn-secondary !py-2.5 text-xs">View public page</Link>}
-      </div>
+        {project.status === 'published' && (
+          <Link href={`/projects/${project.slug}`} target="_blank" className="h-btn h-btn-secondary h-btn-sm">
+            View public page
+          </Link>
+        )}
+      </header>
 
-      {cover && <div className="mb-10 overflow-hidden rounded-xl border border-[color:var(--line)]"><img src={cover} alt={`${project.title} cover`} className="w-full object-cover" /></div>}
+      {cover && <div className="mb-10 max-w-4xl"><Media src={cover} alt={`${project.title} cover`} aspect="16 / 9" priority /></div>}
 
       <div className="grid gap-8 lg:grid-cols-[1.4fr_0.6fr]">
         <div className="space-y-8">
           {sections.map((section) => (
-            <section key={section.label} className="border-t border-[color:var(--line)] pt-6">
-              <h2 className="font-display text-xl text-bone">{section.label}</h2>
-              <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-mercury-300">{section.value}</p>
+            <section key={section.label} className="h-card p-6 md:p-7">
+              <h2 className="font-hearth-display text-xl text-hearth-ink">{section.label}</h2>
+              <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-hearth-muted">{section.value}</p>
             </section>
           ))}
           {stringArray(project.key_features).length > 0 && (
-            <section className="border-t border-[color:var(--line)] pt-6">
-              <h2 className="font-display text-xl text-bone">Key features</h2>
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-mercury-300">
+            <section className="h-card p-6 md:p-7">
+              <h2 className="font-hearth-display text-xl text-hearth-ink">Key features</h2>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-hearth-muted marker:text-hearth-clay">
                 {stringArray(project.key_features).map((feature) => <li key={feature}>{feature}</li>)}
               </ul>
             </section>
           )}
         </div>
-        <aside className="space-y-5 rounded-xl border border-[color:var(--line)] bg-ink-850 p-5 text-sm">
-          <div><p className="field-label">Client</p><p className="text-mercury-200">{project.client_name || '—'}</p></div>
-          <div><p className="field-label">Completed</p><p className="text-mercury-200">{project.completed_on || '—'}</p></div>
-          <div><p className="field-label">Live URL</p><p className="break-all text-mercury-200">{project.live_url || '—'}</p></div>
-          <div><p className="field-label">SEO title</p><p className="text-mercury-200">{project.seo_title || '—'}</p></div>
-          <div><p className="field-label">SEO description</p><p className="text-mercury-200">{project.seo_description || '—'}</p></div>
+        <aside className="h-card space-y-5 p-5 text-sm lg:sticky lg:top-24 lg:h-fit">
+          <div><p className="h-label">Client</p><p className="mt-1 text-hearth-ink-2">{project.client_name || '—'}</p></div>
+          <div><p className="h-label">Completed</p><p className="mt-1 text-hearth-ink-2">{project.completed_on || '—'}</p></div>
+          <div><p className="h-label">Live URL</p><p className="mt-1 break-all text-hearth-ink-2">{project.live_url || '—'}</p></div>
+          <div><p className="h-label">SEO title</p><p className="mt-1 text-hearth-ink-2">{project.seo_title || '—'}</p></div>
+          <div><p className="h-label">SEO description</p><p className="mt-1 text-hearth-ink-2">{project.seo_description || '—'}</p></div>
         </aside>
       </div>
 
       {media.length > 0 && (
         <section className="mt-12">
-          <h2 className="mb-5 font-display text-xl text-bone">Gallery</h2>
+          <h2 className="mb-5 font-hearth-display text-xl text-hearth-ink">Gallery</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {media.map((item: { id: string; media_type: string; url: string; alt_text: string | null }) => (
-              <div key={item.id} className="overflow-hidden rounded-lg border border-[color:var(--line)]">
-                {safeMediaHref(item.url) ? (
-                  item.media_type === 'image'
-                    ? <img src={safeMediaHref(item.url) ?? undefined} alt={item.alt_text ?? ''} className="aspect-[4/3] w-full object-cover" />
-                    : <a href={safeMediaHref(item.url) ?? undefined} target="_blank" rel="noopener noreferrer" className="flex aspect-[4/3] items-center justify-center bg-ink-950 text-xs text-ember-300">Open video</a>
-                ) : (
-                  <div className="flex aspect-[4/3] items-center justify-center bg-ink-950 text-xs text-mercury-500">Media unavailable</div>
-                )}
-              </div>
-            ))}
+            {media.map((item: { id: string; media_type: string; url: string; alt_text: string | null }) => {
+              const href = safeMediaHref(item.url);
+              return (
+                <div key={item.id} className="overflow-hidden rounded-hearth border border-hearth-line bg-hearth-surface">
+                  {href ? (
+                    item.media_type === 'image'
+                      ? <img src={href} alt={item.alt_text ?? ''} className="aspect-[4/3] w-full object-cover" />
+                      : <a href={href} target="_blank" rel="noopener noreferrer" className="flex aspect-[4/3] items-center justify-center bg-hearth-deep text-xs text-hearth-clay-2">Open video</a>
+                  ) : (
+                    <div className="flex aspect-[4/3] items-center justify-center bg-hearth-deep text-xs text-hearth-muted-2">Media unavailable</div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </section>
       )}

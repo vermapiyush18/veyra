@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { ResourceManager } from './ResourceManager';
+import { StatusBadge } from './ui';
 import type { FieldConfig } from './AdminForm';
 
 export function InsightManager({ canDelete }: { canDelete: boolean }) {
@@ -41,8 +42,8 @@ export function InsightManager({ canDelete }: { canDelete: boolean }) {
       description="Write, review and publish articles. Reading time is calculated automatically."
       columns={[
         { key: 'title', label: 'Title' },
-        { key: 'status', label: 'Status', render: (row) => <span className="text-xs uppercase tracking-wide text-ash">{String(row.status ?? '')}</span> },
-        { key: 'published_at', label: 'Published', render: (row) => <span className="text-xs text-mercury-500">{row.published_at ? String(row.published_at).slice(0, 10) : '—'}</span> },
+        { key: 'status', label: 'Status', render: (row) => <StatusBadge value={String(row.status ?? 'draft')} /> },
+        { key: 'published_at', label: 'Published', render: (row) => <span className="text-xs text-hearth-muted-2">{row.published_at ? String(row.published_at).slice(0, 10) : '—'}</span> },
       ]}
       fields={fields}
       defaults={{ title: '', slug: '', excerpt: '', category_id: '', status: 'draft', cover_image: '', content: '', tags: '', seo_title: '', seo_description: '', display_order: 0 }}

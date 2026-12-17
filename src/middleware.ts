@@ -3,25 +3,11 @@ import { NextResponse } from 'next/server';
 import { updateSession } from '@/lib/supabase/middleware';
 
 const ENTRY_COOKIE = 'veyra_access';
-const GATE_ROOTS = [
-  '/',
-  '/projects',
-  '/services',
-  '/about',
-  '/team',
-  '/process',
-  '/blog',
-  '/insights',
-  '/contact',
-  '/privacy',
-  '/cookies',
-  '/terms',
-  '/data-requests',
-];
 
 function isGatedSiteRoute(path: string): boolean {
-  if (path === '/') return true;
-  return GATE_ROOTS.slice(1).some((root) => path === root || path.startsWith(`${root}/`));
+  // Keep the homepage behind the welcome gateway. Public content pages are
+  // directly accessible; auth-protected areas are handled by updateSession.
+  return path === '/';
 }
 
 export async function middleware(request: NextRequest) {
@@ -42,22 +28,10 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Public pages only need the lightweight cookie check above; updateSession
-  // short-circuits before any Supabase round-trip for non-session routes.
+  // Only / needs the welcome-cookie gate. Public content pages stay directly
+  // accessible; session/auth routes still go through updateSession.
   matcher: [
     '/',
-    '/projects/:path*',
-    '/services/:path*',
-    '/about/:path*',
-    '/team/:path*',
-    '/process/:path*',
-    '/blog/:path*',
-    '/insights/:path*',
-    '/contact/:path*',
-    '/privacy/:path*',
-    '/cookies/:path*',
-    '/terms/:path*',
-    '/data-requests/:path*',
     '/admin/:path*',
     '/client/:path*',
     '/profile/:path*',

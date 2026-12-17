@@ -99,27 +99,27 @@ export function MediaPicker({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <label className="relative flex-1">
           <span className="sr-only">Search media</span>
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mercury-500" aria-hidden />
-          <input className="field !pl-10" placeholder="Search uploaded files" value={search} onChange={(event) => setSearch(event.target.value)} />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-hearth-muted-2" aria-hidden />
+          <input className="h-field !pl-10" placeholder="Search uploaded files" value={search} onChange={(event) => setSearch(event.target.value)} />
         </label>
-        <select className="field sm:w-56" aria-label="Upload destination" value={selectedBucket} onChange={(event) => setSelectedBucket(event.target.value as MediaBucket)}>
+        <select className="h-field sm:w-56" aria-label="Upload destination" value={selectedBucket} onChange={(event) => setSelectedBucket(event.target.value as MediaBucket)}>
           {visibleBuckets.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
         </select>
       </div>
 
-      <div className="mt-4 flex flex-col gap-3 rounded-xl border border-[color:var(--line)] bg-ink-900 p-4 sm:flex-row sm:items-center">
-        <label className="flex flex-1 items-center gap-3 text-xs text-mercury-300">
-          <ImagePlus className="h-4 w-4 text-ember-300" aria-hidden />
+      <div className="mt-4 flex flex-col gap-3 rounded-hearth border border-hearth-line bg-hearth-deep p-4 sm:flex-row sm:items-center">
+        <label className="flex flex-1 items-center gap-3 text-xs text-hearth-ink-2">
+          <ImagePlus className="h-4 w-4 text-hearth-clay-2" aria-hidden />
           <span className="truncate">{file ? file.name : selectedBucket === 'team-3d-models' ? 'Choose a GLB or GLTF model to upload' : 'Choose an image or video to upload'}</span>
           <input type="file" className="sr-only" accept={accept} onChange={(event) => setFile(event.target.files?.[0] ?? null)} />
-          <span className="ml-auto cursor-pointer rounded-full border border-[color:var(--line-strong)] px-3 py-1.5 text-xs text-bone">Browse</span>
+          <span className="ml-auto cursor-pointer rounded-full border border-hearth-line-strong px-3 py-1.5 text-xs text-hearth-ink">Browse</span>
         </label>
-        <button type="button" className="btn-primary !px-4 !py-2 text-xs" disabled={!file || busy} onClick={() => void upload()}>
+        <button type="button" className="h-btn h-btn-primary !px-4 !py-2 text-xs" disabled={!file || busy} onClick={() => void upload()}>
           <Upload className="h-3.5 w-3.5" aria-hidden /> {busy ? 'Uploading…' : 'Upload'}
         </button>
       </div>
 
-      {error && <p role="alert" className="mt-4 text-sm text-red-300">{error}</p>}
+      {error && <p role="alert" className="mt-4 text-sm text-hearth-danger">{error}</p>}
 
       <div className="mt-6 grid max-h-[320px] grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-4">
         {filtered.map((item) => {
@@ -128,25 +128,25 @@ export function MediaPicker({
             <button
               type="button"
               key={item.id}
-              className={cn('rounded-lg border border-[color:var(--line)] bg-ink-900 text-left transition-colors hover:border-ember-400/50')}
+              className={cn('overflow-hidden rounded-hearth-sm border border-hearth-line bg-hearth-deep text-left transition-colors hover:border-hearth-clay/50')}
               onClick={() => { onSelect(url || item.path, item.bucket as MediaBucket); onClose(); }}
             >
-              <div className="aspect-[4/3] overflow-hidden rounded-t-lg bg-ink-950">
+              <div className="aspect-[4/3] overflow-hidden bg-hearth-deep">
                 {url && item.file_type === 'image' ? (
                   <img src={url} alt={item.name} className="h-full w-full object-cover" loading="lazy" />
                 ) : (
-                  <div className="flex h-full items-center justify-center text-mercury-500"><Check className="h-5 w-5" /></div>
+                  <div className="flex h-full items-center justify-center text-hearth-muted-2"><Check className="h-5 w-5" /></div>
                 )}
               </div>
               <div className="p-2">
-                <p className="truncate text-[0.68rem] text-mercury-200">{item.name}</p>
-                <p className="text-[0.6rem] text-mercury-500">{formatBytes(item.size_bytes)} · {item.bucket}</p>
+                <p className="truncate text-xs text-hearth-ink-2">{item.name}</p>
+                <p className="text-xs text-hearth-muted-2">{formatBytes(item.size_bytes)} · {item.bucket}</p>
               </div>
             </button>
           );
         })}
-        {loading && <p className="col-span-full py-10 text-center text-sm text-mercury-500">Loading media…</p>}
-        {!loading && filtered.length === 0 && <p className="col-span-full py-10 text-center text-sm text-mercury-500">No files found in this bucket.</p>}
+        {loading && <p className="col-span-full py-10 text-center text-sm text-hearth-muted-2">Loading media…</p>}
+        {!loading && filtered.length === 0 && <p className="col-span-full py-10 text-center text-sm text-hearth-muted-2">No files found in this bucket.</p>}
       </div>
     </Modal>
   );

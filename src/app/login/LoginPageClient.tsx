@@ -3,11 +3,8 @@
 import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, Eye, EyeOff, LockKeyhole } from 'lucide-react';
-import { Logo } from '@/components/brand/Logo';
-import { ApertureField } from '@/components/design/Aperture';
-import { SectionLabel } from '@/components/design/Editorial';
+import { HearthLogo } from '@/components/hearth/HearthLogo';
 import { isGoogleOAuthEnabled } from '@/lib/env';
 import { getBrowserSupabase } from '@/lib/supabase/client';
 import { authForgotPasswordSchema, authSignInSchema } from '@/lib/validation';
@@ -24,10 +21,15 @@ const ERRORS: Record<string, string> = {
 
 type Mode = 'signin' | 'forgot' | 'reset';
 
-export function LoginPageClient() {
+export function LoginPageClient({
+  studioName = 'Veyra Studio',
+  customLogo = null,
+}: {
+  studioName?: string;
+  customLogo?: string | null;
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const reduced = useReducedMotion();
   const requestedMode = searchParams.get('mode');
   const initialMode: Mode = requestedMode === 'reset' ? 'reset' : 'signin';
   const [mode, setMode] = useState<Mode>(initialMode);
@@ -68,7 +70,10 @@ export function LoginPageClient() {
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'PASSWORD_RECOVERY' || session) setRecoveryReady(true);
     });
-    return () => { mounted = false; sub.subscription.unsubscribe(); };
+    return () => {
+      mounted = false;
+      sub.subscription.unsubscribe();
+    };
   }, [mode, supabase]);
 
   function switchMode(next: Mode) {
@@ -83,8 +88,13 @@ export function LoginPageClient() {
     event.preventDefault();
     if (!supabase) return;
     const parsed = authSignInSchema.safeParse({ email, password });
-    if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? 'Check your details and try again.'); return; }
-    setBusy(true); setError(''); setNotice('');
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? 'Check your details and try again.');
+      return;
+    }
+    setBusy(true);
+    setError('');
+    setNotice('');
     const { data, error: authError } = await supabase.auth.signInWithPassword({
       email: parsed.data.email,
       password: parsed.data.password,
@@ -121,8 +131,13 @@ export function LoginPageClient() {
     event.preventDefault();
     if (!supabase) return;
     const parsed = authForgotPasswordSchema.safeParse({ email });
-    if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? 'Enter a valid email.'); return; }
-    setBusy(true); setError(''); setNotice('');
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? 'Enter a valid email.');
+      return;
+    }
+    setBusy(true);
+    setError('');
+    setNotice('');
     const { error: resetError } = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
       redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent('/login?mode=reset')}`,
     });
@@ -134,13 +149,27 @@ export function LoginPageClient() {
   async function resetPassword(event: React.FormEvent) {
     event.preventDefault();
     if (!supabase) return;
-    if (!recoveryReady) { setError('Open the password reset link from your email to continue.'); return; }
-    if (password.length < 8) { setError('Password must be at least 8 characters.'); return; }
-    if (password !== confirmPassword) { setError('Passwords do not match.'); return; }
-    setBusy(true); setError(''); setNotice('');
+    if (!recoveryReady) {
+      setError('Open the password reset link from your email to continue.');
+      return;
+    }
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters.');
+      return;
+    }
+    if (password !== confirmPassword) {
+      setError('Passwords do not match.');
+      return;
+    }
+    setBusy(true);
+    setError('');
+    setNotice('');
     const { error: updateError } = await supabase.auth.updateUser({ password });
     setBusy(false);
-    if (updateError) { setError('Password could not be updated. Please request a new reset link.'); return; }
+    if (updateError) {
+      setError('Password could not be updated. Please request a new reset link.');
+      return;
+    }
     setNotice('Password updated. You can now sign in.');
     await supabase.auth.signOut();
     setMode('signin');
@@ -150,7 +179,8 @@ export function LoginPageClient() {
 
   async function signInWithGoogle() {
     if (!supabase || !googleEnabled) return;
-    setBusy(true); setError('');
+    setBusy(true);
+    setError('');
     const { error: authError } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
@@ -164,91 +194,90 @@ export function LoginPageClient() {
     }
   }
 
+  const heading = mode === 'forgot' || mode === 'reset' ? 'Reset password' : 'Sign in';
+  const description =
+    mode === 'forgot'
+      ? 'Enter your email and we’ll send a secure password reset link.'
+      : mode === 'reset'
+        ? 'Set a new password for your account.'
+        : 'Sign in to your VEYRA STUDIO account.';
+
   return (
-    <main className="relative min-h-screen bg-void lg:grid lg:grid-cols-2">
-      <section className="relative hidden overflow-hidden border-r border-[color:var(--line)] p-10 lg:flex lg:flex-col lg:justify-between xl:p-14">
-        <Link href="/welcome" aria-label="VEYRA STUDIO welcome" className="relative z-10 inline-flex w-fit">
-          <Logo />
-        </Link>
-        <ApertureField
-          muted
-          className="pointer-events-none absolute -right-[32%] top-1/2 h-[880px] w-[880px] -translate-y-1/2 opacity-60"
+    <main className="grid min-h-screen bg-hearth-paper lg:grid-cols-[1.02fr_0.98fr]">
+      <section className="relative hidden overflow-hidden border-r border-hearth-line bg-hearth-deep p-10 lg:flex lg:flex-col lg:justify-between xl:p-14">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_15%,rgba(217,161,146,0.16),transparent_55%),radial-gradient(ellipse_at_85%_80%,rgba(236,196,184,0.08),transparent_50%)]"
+          aria-hidden
         />
+        <div className="h-grain pointer-events-none absolute inset-0 opacity-60" aria-hidden />
+        <Link href="/welcome" aria-label={`${studioName} welcome`} className="relative z-10 inline-flex w-fit">
+          <HearthLogo studioName={studioName} customLogo={customLogo} />
+        </Link>
         <div className="relative z-10 max-w-md">
-          <SectionLabel>Client access / Secure entry</SectionLabel>
-          <p className="mt-7 font-display text-display-sm font-medium leading-[1.02] text-bone">
+          <p className="h-label">Client access</p>
+          <p className="mt-5 font-hearth-display text-display-md leading-[1.04] text-hearth-ink">
             Built quietly.
             <br />
-            <span className="editorial-emphasis">Accessed deliberately.</span>
+            Accessed deliberately.
           </p>
-          <p className="mt-6 max-w-sm text-sm leading-relaxed text-ash">
+          <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-hearth-muted">
             A private workspace for studio clients and collaborators. Sign in to continue to your projects, conversations,
             and shared materials.
           </p>
         </div>
-        <p className="relative z-10 max-w-xs font-mono text-[0.58rem] uppercase leading-relaxed tracking-[0.16em] text-mercury-500">
-          VEYRA Studio / Access is limited to invited clients and collaborators
+        <p className="relative z-10 max-w-xs text-xs leading-relaxed text-hearth-muted-2">
+          {studioName} / Access is limited to invited clients and collaborators.
         </p>
       </section>
 
-      <section className="relative flex min-h-screen items-center justify-center px-gutter py-14">
-        <motion.div
-          className="w-full max-w-md"
-          initial={{ opacity: 0, y: reduced ? 0 : 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduced ? 0 : 0.52, ease: [0.16, 1, 0.3, 1] as const }}
-        >
+      <section className="relative flex min-h-screen items-center justify-center px-5 py-14 sm:px-8">
+        <div className="w-full max-w-md">
           <div className="mb-9 flex items-center justify-between lg:hidden">
-            <Link href="/welcome" aria-label="VEYRA STUDIO welcome">
-              <Logo />
+            <Link href="/welcome" aria-label={`${studioName} welcome`}>
+              <HearthLogo studioName={studioName} customLogo={customLogo} />
             </Link>
-            <Link href="/welcome" className="link-editorial inline-flex items-center gap-2 text-xs text-ash">
+            <Link href="/welcome" className="h-link inline-flex items-center gap-2 text-xs">
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Welcome
             </Link>
           </div>
 
-          <Link
-            href="/welcome"
-            className="link-editorial mb-10 hidden items-center gap-2 text-xs text-ash transition-colors duration-180 hover:text-bone lg:inline-flex"
-          >
+          <Link href="/welcome" className="h-link mb-9 hidden items-center gap-2 text-xs lg:inline-flex">
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Back to welcome
           </Link>
 
-          <div className="border border-[color:var(--line)] bg-obsidian p-7 md:p-9">
-            <div className="flex h-10 w-10 items-center justify-center border border-ember-400/30 bg-ember-400/10 text-ember-300">
+          <div className="h-card p-7 md:p-9">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-hearth-clay/35 bg-hearth-clay/10 text-hearth-clay-2">
               <LockKeyhole className="h-4 w-4" aria-hidden />
             </div>
-            <h1 className="mt-6 font-display text-3xl font-medium tracking-[-0.03em] text-bone">
-              {mode === 'forgot' || mode === 'reset' ? 'Reset password' : 'Sign in'}
-            </h1>
-            <p className="mt-2 text-sm leading-relaxed text-ash">
-              {mode === 'forgot'
-                ? 'Enter your email and we’ll send a secure password reset link.'
-                : mode === 'reset'
-                  ? 'Set a new password for your account.'
-                  : 'Sign in to your VEYRA STUDIO account.'}
-            </p>
+            <h1 className="mt-6 font-hearth-display text-3xl leading-tight text-hearth-ink md:text-4xl">{heading}</h1>
+            <p className="mt-2 text-sm leading-relaxed text-hearth-muted">{description}</p>
 
             {!configured && (
-              <p className="mt-6 border border-amber-400/25 bg-amber-400/10 p-4 text-xs leading-relaxed text-amber-200">
+              <p className="h-message h-message-warn mt-6">
                 Sign-in is not configured yet. Please try again later.
               </p>
             )}
 
-            <form className="mt-7 space-y-5" noValidate onSubmit={(event) => {
-              if (mode === 'signin') void signIn(event);
-              else if (mode === 'forgot') void forgotPassword(event);
-              else void resetPassword(event);
-            }}>
+            <form
+              className="mt-7 space-y-5"
+              noValidate
+              onSubmit={(event) => {
+                if (mode === 'signin') void signIn(event);
+                else if (mode === 'forgot') void forgotPassword(event);
+                else void resetPassword(event);
+              }}
+            >
               {mode !== 'reset' && (
                 <div>
-                  <label htmlFor="email" className="field-label">Email address</label>
+                  <label htmlFor="email" className="h-label mb-2 block">
+                    Email address
+                  </label>
                   <input
                     id="email"
                     type="email"
                     autoComplete="email"
                     required
-                    className="field"
+                    className="h-field"
                     value={email}
                     placeholder="you@example.com"
                     onChange={(event) => setEmail(event.target.value)}
@@ -258,14 +287,16 @@ export function LoginPageClient() {
 
               {mode !== 'forgot' && (
                 <div>
-                  <label htmlFor="password" className="field-label">{mode === 'reset' ? 'New password' : 'Password'}</label>
+                  <label htmlFor="password" className="h-label mb-2 block">
+                    {mode === 'reset' ? 'New password' : 'Password'}
+                  </label>
                   <div className="relative">
                     <input
                       id="password"
                       type={showPassword ? 'text' : 'password'}
                       autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
                       required
-                      className="field pr-12"
+                      className="h-field pr-12"
                       value={password}
                       placeholder={mode === 'signin' ? 'Your password' : 'At least 8 characters'}
                       onChange={(event) => setPassword(event.target.value)}
@@ -273,10 +304,10 @@ export function LoginPageClient() {
                     <button
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-mercury-500 transition-colors duration-180 hover:text-bone"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-hearth-muted-2 transition-colors duration-160 hover:text-hearth-ink"
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                     >
-                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      {showPassword ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
                     </button>
                   </div>
                 </div>
@@ -284,14 +315,16 @@ export function LoginPageClient() {
 
               {mode === 'reset' && (
                 <div>
-                  <label htmlFor="confirm-password" className="field-label">Confirm password</label>
+                  <label htmlFor="confirm-password" className="h-label mb-2 block">
+                    Confirm password
+                  </label>
                   <div className="relative">
                     <input
                       id="confirm-password"
                       type={showConfirm ? 'text' : 'password'}
                       autoComplete="new-password"
                       required
-                      className="field pr-12"
+                      className="h-field pr-12"
                       value={confirmPassword}
                       placeholder="Re-enter your password"
                       onChange={(event) => setConfirmPassword(event.target.value)}
@@ -299,24 +332,44 @@ export function LoginPageClient() {
                     <button
                       type="button"
                       onClick={() => setShowConfirm((v) => !v)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-mercury-500 transition-colors duration-180 hover:text-bone"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-hearth-muted-2 transition-colors duration-160 hover:text-hearth-ink"
                       aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
                     >
-                      {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      {showConfirm ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
                     </button>
                   </div>
                 </div>
               )}
 
               {mode === 'reset' && !recoveryReady && (
-                <p className="text-xs leading-relaxed text-amber-200">Open the password reset link from your email to set a new password.</p>
+                <p className="h-message h-message-warn">
+                  Open the password reset link from your email to set a new password.
+                </p>
               )}
 
-              {error && <p role="alert" className="text-sm text-rose-300">{error}</p>}
-              {notice && <p role="status" className="text-sm text-emerald-300">{notice}</p>}
+              {error && (
+                <p role="alert" className="h-message h-message-danger">
+                  {error}
+                </p>
+              )}
+              {notice && (
+                <p role="status" className="h-message h-message-success">
+                  {notice}
+                </p>
+              )}
 
-              <button type="submit" className="btn-primary w-full" disabled={busy || !configured || (mode === 'reset' && !recoveryReady)}>
-                {busy ? 'Please wait…' : mode === 'forgot' ? 'Send reset link' : mode === 'reset' ? 'Update password' : 'Sign in'}
+              <button
+                type="submit"
+                className="h-btn h-btn-primary w-full"
+                disabled={busy || !configured || (mode === 'reset' && !recoveryReady)}
+              >
+                {busy
+                  ? 'Please wait…'
+                  : mode === 'forgot'
+                    ? 'Send reset link'
+                    : mode === 'reset'
+                      ? 'Update password'
+                      : 'Sign in'}
               </button>
             </form>
 
@@ -324,39 +377,40 @@ export function LoginPageClient() {
               <button
                 type="button"
                 onClick={() => switchMode('forgot')}
-                className="link-editorial mt-5 text-xs text-ash transition-colors duration-180 hover:text-bone"
+                className="h-link mt-5 text-xs"
               >
                 Forgot password?
               </button>
             )}
             {(mode === 'forgot' || mode === 'reset') && (
-              <button
-                type="button"
-                onClick={() => switchMode('signin')}
-                className="link-editorial mt-5 text-xs text-ash transition-colors duration-180 hover:text-bone"
-              >
+              <button type="button" onClick={() => switchMode('signin')} className="h-link mt-5 text-xs">
                 Back to sign in
               </button>
             )}
 
             {googleEnabled && configured && mode !== 'forgot' && mode !== 'reset' && (
               <div className="mt-7">
-                <div className="flex items-center gap-3 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-mercury-500">
-                  <span className="h-px flex-1 bg-[color:var(--line)]" />
+                <div className="flex items-center gap-3 text-[0.78rem] text-hearth-muted-2">
+                  <span className="h-px flex-1 bg-hearth-line" />
                   <span>or</span>
-                  <span className="h-px flex-1 bg-[color:var(--line)]" />
+                  <span className="h-px flex-1 bg-hearth-line" />
                 </div>
-                <button type="button" onClick={() => void signInWithGoogle()} className="btn-secondary mt-4 w-full" disabled={busy}>
+                <button
+                  type="button"
+                  onClick={() => void signInWithGoogle()}
+                  className="h-btn h-btn-secondary mt-4 w-full"
+                  disabled={busy}
+                >
                   Continue with Google
                 </button>
               </div>
             )}
 
-            <p className="mt-8 border-t border-[color:var(--line)] pt-6 text-xs leading-relaxed text-mercury-500">
+            <p className="mt-8 border-t border-hearth-line pt-6 text-xs leading-relaxed text-hearth-muted-2">
               Accounts are created by the studio. Client workspace access is assigned after approval.
             </p>
           </div>
-        </motion.div>
+        </div>
       </section>
     </main>
   );

@@ -89,50 +89,50 @@ export function MediaManager({ canDelete = true, isAdmin = true }: { canDelete?:
   return (
     <div>
       <AdminCard className="mb-6 flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
-        <label className="flex flex-1 cursor-pointer items-center gap-3 text-xs text-mercury-300">
-          <Upload className="h-4 w-4 text-ember-300" aria-hidden />
+        <label className="flex flex-1 cursor-pointer items-center gap-3 text-xs text-hearth-ink-2">
+          <Upload className="h-4 w-4 text-hearth-clay-2" aria-hidden />
           <span className="truncate">{file ? file.name : 'Choose a file to upload'}</span>
           <input type="file" className="sr-only" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm,video/quicktime" onChange={(event) => setFile(event.target.files?.[0] ?? null)} />
-          <span className="ml-auto rounded-full border border-[color:var(--line-strong)] px-3 py-1.5">Browse</span>
+          <span className="ml-auto rounded-full border border-hearth-line-strong px-3 py-1.5">Browse</span>
         </label>
-        <select className="field sm:w-52" aria-label="Storage bucket" value={bucket} onChange={(event) => setBucket(event.target.value as MediaBucket)}>
+        <select className="h-field sm:w-52" aria-label="Storage bucket" value={bucket} onChange={(event) => setBucket(event.target.value as MediaBucket)}>
           {visibleBuckets.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
         </select>
-        <button type="button" className="btn-primary !py-2.5 text-xs" disabled={!file || busy} onClick={() => void upload()}>{busy ? 'Uploading…' : 'Upload'}</button>
+        <button type="button" className="h-btn h-btn-primary h-btn-sm" disabled={!file || busy} onClick={() => void upload()}>{busy ? 'Uploading…' : 'Upload'}</button>
       </AdminCard>
 
       <div className="mb-6 flex items-center gap-4">
         <label className="relative max-w-sm flex-1">
           <span className="sr-only">Search media</span>
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-mercury-500" aria-hidden />
-          <input className="field !pl-10" placeholder="Search media" value={search} onChange={(event) => setSearch(event.target.value)} />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-hearth-muted-2" aria-hidden />
+          <input className="h-field !pl-10" placeholder="Search media" value={search} onChange={(event) => setSearch(event.target.value)} />
         </label>
-        <span className="text-xs text-mercury-500">{filtered.length} file(s)</span>
+        <span className="text-xs text-hearth-muted-2">{filtered.length} file(s)</span>
       </div>
 
-      {error && <p role="alert" className="mb-4 text-sm text-red-300">{error}</p>}
-      {notice && <p role="status" className="mb-4 text-sm text-emerald-300">{notice}</p>}
+      {error && <p role="alert" className="mb-4 text-sm text-hearth-danger">{error}</p>}
+      {notice && <p role="status" className="mb-4 text-sm text-hearth-ok">{notice}</p>}
 
-      {loading ? <p className="p-8 text-sm text-ash">Loading media…</p>
+      {loading ? <p className="p-8 text-sm text-hearth-muted">Loading media…</p>
         : filtered.length === 0 ? <EmptyAdmin title="No media files" description="Upload an image or video to make it available to pages and projects." /> : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {filtered.map((item) => {
             const url = item.bucket === 'private-team-originals' ? null : publicMediaUrl(item.path, item.bucket as MediaBucket);
             return (
               <AdminCard key={item.id} className="overflow-hidden">
-                <div className="aspect-[4/3] bg-ink-950">
+                <div className="aspect-[4/3] bg-hearth-deep">
                   {url && item.file_type === 'image' ? (
                     <a href={url} target="_blank" rel="noopener noreferrer"><img src={url} alt={item.name} className="h-full w-full object-cover" loading="lazy" /></a>
                   ) : (
-                    <div className="flex h-full items-center justify-center text-xs uppercase tracking-wide text-mercury-500">{item.file_type ?? 'file'}</div>
+                    <div className="flex h-full items-center justify-center text-xs text-hearth-muted-2">{item.file_type ?? 'file'}</div>
                   )}
                 </div>
                 <div className="p-3">
-                  <p className="truncate text-xs text-mercury-200" title={item.name}>{item.name}</p>
-                  <p className="mt-1 text-[0.65rem] text-mercury-500">{formatBytes(item.size_bytes)} · {item.bucket}</p>
+                  <p className="truncate text-xs text-hearth-ink-2" title={item.name}>{item.name}</p>
+                  <p className="mt-1 text-xs text-hearth-muted-2">{formatBytes(item.size_bytes)} · {item.bucket}</p>
                   <div className="mt-3 flex items-center justify-between gap-2">
-                    <button type="button" className="text-[0.65rem] uppercase tracking-wide text-ash hover:text-bone" onClick={() => void copyPath(url || item.path)}>Copy path</button>
-                    {canDelete && <button type="button" className="rounded-md p-1.5 text-mercury-500 hover:text-red-300" onClick={() => setDeleting(item)} aria-label={`Delete ${item.name}`}><Trash2 className="h-3.5 w-3.5" /></button>}
+                    <button type="button" className="text-xs text-hearth-muted hover:text-hearth-ink" onClick={() => void copyPath(url || item.path)}>Copy path</button>
+                    {canDelete && <button type="button" className="rounded-hearth-sm p-1.5 text-hearth-muted-2 hover:text-hearth-danger" onClick={() => setDeleting(item)} aria-label={`Delete ${item.name}`}><Trash2 className="h-3.5 w-3.5" /></button>}
                   </div>
                 </div>
               </AdminCard>

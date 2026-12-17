@@ -57,11 +57,11 @@ export function AdminForm({
 
         if (field.type === 'toggle') {
           return (
-            <label key={field.name} className="flex items-center justify-between rounded-lg border border-[color:var(--line)] bg-ink-900 px-4 py-3 text-sm text-mercury-200">
+            <label key={field.name} className="flex items-center justify-between rounded-hearth-sm border border-hearth-line bg-hearth-deep px-4 py-3 text-sm text-hearth-ink-2">
               <span>{field.label}</span>
               <input
                 type="checkbox"
-                className="h-4 w-4 accent-ember-400"
+                className="h-4 w-4 accent-hearth-clay"
                 checked={Boolean(value)}
                 onChange={(event) => set(field.name, event.target.checked)}
               />
@@ -71,15 +71,15 @@ export function AdminForm({
 
         return (
           <div key={field.name} className={field.type === 'textarea' || field.type === 'tags' || field.type === 'json' ? 'sm:col-span-2' : field.half ? '' : 'sm:col-span-2'}>
-            <label htmlFor={common.id} className="field-label">
-              {field.label}{field.required && <span className="ml-1 text-ember-300">*</span>}
+            <label htmlFor={common.id} className="h-label">
+              {field.label}{field.required && <span className="ml-1 text-hearth-clay">*</span>}
             </label>
 
             {field.type === 'textarea' && (
               <textarea
                 {...common}
                 rows={field.rows ?? 5}
-                className="field resize-y"
+                className="h-field resize-y"
                 placeholder={field.placeholder}
                 value={asString(value)}
                 onChange={(event) => set(field.name, event.target.value)}
@@ -90,7 +90,7 @@ export function AdminForm({
               <textarea
                 {...common}
                 rows={field.rows ?? 5}
-                className="field resize-y font-mono text-xs"
+                className="h-field resize-y font-hearth tabular-nums text-xs"
                 placeholder={field.placeholder ?? (field.jsonShape === 'array' ? '[]' : '{}')}
                 value={asString(value)}
                 onChange={(event) => set(field.name, event.target.value)}
@@ -101,7 +101,7 @@ export function AdminForm({
               <input
                 {...common}
                 type="text"
-                className="field"
+                className="h-field"
                 placeholder={field.placeholder ?? 'Separate values with commas'}
                 value={asString(value)}
                 onChange={(event) => set(field.name, event.target.value)}
@@ -112,7 +112,7 @@ export function AdminForm({
               <input
                 {...common}
                 type="number"
-                className="field"
+                className="h-field"
                 value={asString(value)}
                 onChange={(event) => {
                   const next = event.target.value;
@@ -122,11 +122,11 @@ export function AdminForm({
             )}
 
             {field.type === 'date' && (
-              <input {...common} type="date" className="field" value={asString(value)} onChange={(event) => set(field.name, event.target.value || null)} />
+              <input {...common} type="date" className="h-field" value={asString(value)} onChange={(event) => set(field.name, event.target.value || null)} />
             )}
 
             {field.type === 'select' && (
-              <select {...common} className="field" value={asString(value)} onChange={(event) => set(field.name, event.target.value)}>
+              <select {...common} className="h-field" value={asString(value)} onChange={(event) => set(field.name, event.target.value)}>
                 {(field.options ?? []).map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
             )}
@@ -135,7 +135,7 @@ export function AdminForm({
               <input
                 {...common}
                 type={field.type === 'url' ? 'url' : 'text'}
-                className="field"
+                className="h-field"
                 placeholder={field.placeholder}
                 value={asString(value)}
                 onChange={(event) => set(field.name, event.target.value)}
@@ -147,18 +147,18 @@ export function AdminForm({
                 <input
                   {...common}
                   type="text"
-                  className="field"
+                  className="h-field"
                   placeholder="Storage path or public URL"
                   value={asString(value)}
                   onChange={(event) => set(field.name, event.target.value)}
                 />
-                <button type="button" className="btn-secondary shrink-0 !px-3" onClick={() => setPickerFor(field.name)} aria-label={`Choose ${field.label.toLowerCase()}`}>
+                <button type="button" className="h-btn h-btn-secondary h-btn-sm shrink-0 !px-3" onClick={() => setPickerFor(field.name)} aria-label={`Choose ${field.label.toLowerCase()}`}>
                   <ImageIcon className="h-4 w-4" aria-hidden />
                 </button>
               </div>
             )}
 
-            {field.help && <p id={`help-${field.name}`} className="mt-2 text-xs text-mercury-500">{field.help}</p>}
+            {field.help && <p id={`help-${field.name}`} className="mt-2 text-xs leading-relaxed text-hearth-muted-2">{field.help}</p>}
 
             {pickerFor === field.name && (
               <MediaPicker

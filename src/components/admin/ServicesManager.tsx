@@ -1,6 +1,7 @@
 'use client';
 
 import { ResourceManager, type AdminColumn } from './ResourceManager';
+import { StatusBadge } from './ui';
 import type { FieldConfig } from './AdminForm';
 
 const FIELDS: FieldConfig[] = [
@@ -20,7 +21,7 @@ const FIELDS: FieldConfig[] = [
 const COLUMNS: AdminColumn[] = [
   { key: 'name', label: 'Service' },
   { key: 'category', label: 'Category' },
-  { key: 'status', label: 'Status', render: (row) => <span className="text-xs uppercase tracking-wide text-ash">{String(row.status ?? '')}</span> },
+  { key: 'status', label: 'Status', render: (row) => <StatusBadge value={String(row.status ?? 'draft')} /> },
   { key: 'display_order', label: 'Order' },
 ];
 
