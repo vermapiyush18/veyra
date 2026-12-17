@@ -39,7 +39,7 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-hearth-deep px-5 py-16">
+    <main className="flex min-h-screen items-center justify-center px-5 py-16">
       <div className="w-full max-w-md">
         <div className="h-card p-7 md:p-9">
           <HearthLogo studioName="Veyra Studio" />

@@ -97,24 +97,6 @@
   max-width: 100%;
 }
 
-/* Nocturne atmosphere: subtle spectrum lighting, not flat blocks. */
-.hearth::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(ellipse 55% 45% at 12% 10%, rgba(118, 85, 139, 0.18), transparent 62%),
-    radial-gradient(ellipse 45% 40% at 82% 18%, rgba(49, 91, 89, 0.16), transparent 58%),
-    radial-gradient(ellipse 40% 35% at 68% 78%, rgba(180, 123, 145, 0.12), transparent 60%),
-    radial-gradient(ellipse 30% 25% at 25% 75%, rgba(32, 38, 56, 0.9), transparent 70%);
-}
-
-.hearth > * {
-  position: relative;
-  z-index: 1;
-}
 
 
 /* ---------- Layout ---------- */
@@ -144,13 +126,13 @@
 .h-well {
   border: 1px solid var(--h-line);
   border-radius: var(--h-radius);
-  background-color: var(--h-paper-deep);
+  background-color: color-mix(in srgb, var(--h-paper-deep) 82%, transparent);
 }
 
 .h-card {
   border: 1px solid var(--h-line);
   border-radius: var(--h-radius);
-  background-color: var(--h-surface);
+  background-color: color-mix(in srgb, var(--h-surface) 84%, transparent);
 }
 
 .h-card-hover {
@@ -159,7 +141,7 @@
 
 .h-card-hover:hover {
   border-color: var(--h-line-strong);
-  background-color: var(--h-raised);
+  background-color: color-mix(in srgb, var(--h-raised) 86%, transparent);
 }
 
 .h-grain {
@@ -385,7 +367,7 @@
   padding: 0.75rem 1rem;
   border: 1px solid var(--h-line-strong);
   border-radius: var(--h-radius-sm);
-  background-color: var(--h-paper-deep);
+  background-color: color-mix(in srgb, var(--h-paper-deep) 88%, transparent);
   color: var(--h-ink);
   font-family: var(--h-font-body);
   font-size: 0.9375rem;

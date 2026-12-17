@@ -234,7 +234,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-hearth-line bg-hearth-paper">
+      <header className="sticky top-0 z-50 border-b border-hearth-line bg-[#101116]/72 backdrop-blur-md">
         {settings.announcement_enabled && settings.announcement_text && (
           <div className="border-b border-hearth-line bg-hearth-surface px-4 py-2 text-center text-[0.82rem] leading-snug text-hearth-muted">
             {settings.announcement_text}

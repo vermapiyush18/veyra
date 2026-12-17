@@ -27,7 +27,7 @@ export function ClientHeader({
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-hearth-line bg-hearth-paper/90 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-hearth-line bg-[#101116]/78 backdrop-blur-md">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-4 md:px-8">
         <Link href="/client/conversations" aria-label={`${studioName} client workspace`} className="inline-flex shrink-0 items-center">
           <HearthLogo studioName={studioName} customLogo={customLogo} />

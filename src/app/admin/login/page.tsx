@@ -57,14 +57,8 @@ function LoginForm() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-hearth-deep px-5 py-16">
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_18%,rgba(118,85,139,0.2),transparent_50%),radial-gradient(ellipse_at_75%_25%,rgba(49,91,89,0.18),transparent_46%),radial-gradient(ellipse_at_60%_80%,rgba(180,123,145,0.12),transparent_55%)]"
-        aria-hidden
-      />
-      <div className="h-grain pointer-events-none absolute inset-0 opacity-50" aria-hidden />
-      <div className="pointer-events-none absolute right-[8%] top-[12%] h-64 w-64 rounded-full border border-hearth-clay/15" aria-hidden />
-      <div className="pointer-events-none absolute right-[5%] top-[8%] h-80 w-80 rounded-full border border-hearth-violet/10" aria-hidden />
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-16">
+      <div className="h-grain pointer-events-none absolute inset-0 opacity-30" aria-hidden />
       <div className="relative w-full max-w-md">
         <Link href="/" className="h-link mb-8 inline-flex items-center gap-2 text-xs">
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Back to website

@@ -81,7 +81,7 @@ export function AdminShell({ children, email, role }: { children: React.ReactNod
     .find((item) => pathname === item.href || (item.href !== '/admin' && pathname.startsWith(item.href)));
 
   const sidebar = (
-    <div className="flex h-full flex-col bg-hearth-deep">
+    <div className="flex h-full flex-col bg-[#101116]/88 backdrop-blur-md">
       <div className="flex h-[72px] shrink-0 items-center gap-3 border-b border-hearth-line px-5">
         <Link href="/admin" onClick={() => setOpen(false)} aria-label="Admin overview" className="inline-flex items-center">
           <HearthLogo studioName="Veyra Studio" />
@@ -152,7 +152,7 @@ export function AdminShell({ children, email, role }: { children: React.ReactNod
   );
 
   return (
-    <div className="min-h-screen bg-hearth-paper">
+    <div className="min-h-screen">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[272px] border-r border-hearth-line lg:block">{sidebar}</aside>
 
       {open && (
@@ -177,7 +177,7 @@ export function AdminShell({ children, email, role }: { children: React.ReactNod
       )}
 
       <div className="lg:pl-[272px]">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-hearth-line bg-hearth-paper/90 px-4 backdrop-blur-md md:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-hearth-line bg-[#101116]/72 px-4 backdrop-blur-md md:px-8">
           <button
             type="button"
             className="h-icon-btn h-10 w-10 lg:hidden"
