@@ -2,9 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { ArrowLeft, Eye, EyeOff, LockKeyhole } from 'lucide-react';
 import { HearthLogo } from '@/components/hearth/HearthLogo';
+
+const LoginFlower = dynamic(() => import('./LoginFlower'), { ssr: false });
 import { isGoogleOAuthEnabled } from '@/lib/env';
 import { getBrowserSupabase } from '@/lib/supabase/client';
 import { authForgotPasswordSchema, authSignInSchema } from '@/lib/validation';
@@ -203,27 +206,30 @@ export function LoginPageClient({
         : 'Sign in to your VEYRA STUDIO account.';
 
   return (
-    <main className="grid min-h-screen lg:grid-cols-[1.02fr_0.98fr]">
-      <section className="relative hidden overflow-hidden border-r border-hearth-line bg-hearth-deep/40 p-10 lg:flex lg:flex-col lg:justify-between xl:p-14">
-        <div className="h-grain pointer-events-none absolute inset-0 opacity-40" aria-hidden />
-        <Link href="/welcome" aria-label={`${studioName} welcome`} className="relative z-10 inline-flex w-fit">
-          <HearthLogo studioName={studioName} customLogo={customLogo} />
-        </Link>
-        <div className="relative z-10 max-w-md">
-          <p className="h-label">Client access</p>
-          <p className="mt-5 font-hearth-display text-display-md leading-[1.04] text-hearth-ink">
-            Built quietly.
-            <br />
-            Accessed deliberately.
-          </p>
-          <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-hearth-muted">
-            A private workspace for studio clients and collaborators. Sign in to continue to your projects, conversations,
-            and shared materials.
+    <main className="relative grid min-h-screen overflow-hidden lg:grid-cols-[1.02fr_0.98fr]">
+      <LoginFlower />
+      <section className="relative hidden overflow-hidden border-r border-hearth-line bg-hearth-deep/40 lg:flex">
+        <div className="h-grain pointer-events-none absolute inset-0 opacity-35" aria-hidden />
+        <div className="relative z-10 flex w-full flex-col justify-between p-10 xl:p-14">
+          <Link href="/welcome" aria-label={`${studioName} welcome`} className="inline-flex w-fit">
+            <HearthLogo studioName={studioName} customLogo={customLogo} />
+          </Link>
+          <div className="max-w-md">
+            <p className="h-label">Client access</p>
+            <p className="mt-5 font-hearth-display text-display-md leading-[1.04] text-hearth-ink">
+              Built quietly.
+              <br />
+              Accessed deliberately.
+            </p>
+            <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-hearth-muted">
+              A private workspace for studio clients and collaborators. Sign in to continue to your projects, conversations,
+              and shared materials.
+            </p>
+          </div>
+          <p className="max-w-xs text-xs leading-relaxed text-hearth-muted-2">
+            {studioName} / Access is limited to invited clients and collaborators.
           </p>
         </div>
-        <p className="relative z-10 max-w-xs text-xs leading-relaxed text-hearth-muted-2">
-          {studioName} / Access is limited to invited clients and collaborators.
-        </p>
       </section>
 
       <section className="relative flex min-h-screen items-center justify-center px-5 py-14 sm:px-8">
