@@ -1,35 +1,43 @@
-/* Hallmark · shape: editorial studio · genre: portfolio · theme: custom Hearth · job: hire
- * axes: warm dark, calm · contrast: pass · fold: pass
- * Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: consistency, answered with one shared .h-* kit
- *
- * Hearth is the design system for every route except / and /welcome.
- * Every rule is scoped to .hearth so the two preserved pages never move.
+/* Hearth scope: design system for every route except / and /welcome.
+ * Nocturne Spectrum palette: midnight charcoal, deep blue-charcoal, muted
+ * emerald, dusty violet, muted rose, warm silver-white. Colours are expressed
+ * through atmospheric lighting and translucent gradients, not flat blocks.
+ * Every rule is scoped to .hearth.
  */
 
 .hearth {
   color-scheme: dark;
-  --h-paper: #151110;
-  --h-paper-deep: #0f0c0b;
-  --h-surface: #1d1816;
-  --h-raised: #28211e;
-  --h-line: rgba(244, 235, 222, 0.11);
-  --h-line-strong: rgba(244, 235, 222, 0.22);
-  --h-ink: #f3eadd;
-  --h-ink-2: #e4d9ca;
-  --h-muted: #b9ac9d;
-  --h-muted-2: #93877b;
-  --h-clay: #d9a192;
-  --h-clay-2: #ecc4b8;
-  --h-clay-soft: rgba(217, 161, 146, 0.13);
-  --h-clay-ink: #2a1614;
-  --h-ok: #a8c7ab;
-  --h-warn: #e4c08d;
-  --h-danger: #eba8a4;
+  /* Nocturne Spectrum */
+  --h-midnight: #101116;
+  --h-charcoal: #202638;
+  --h-emerald: #315b59;
+  --h-violet: #76558b;
+  --h-rose: #b47b91;
+  --h-silver: #e9e5e2;
+
+  --h-paper: #101116;
+  --h-paper-deep: #0c0e14;
+  --h-surface: #181c28;
+  --h-raised: #202638;
+  --h-line: rgba(233, 229, 226, 0.1);
+  --h-line-strong: rgba(233, 229, 226, 0.2);
+  --h-ink: #e9e5e2;
+  --h-ink-2: #d6d2ce;
+  --h-muted: #a8adb8;
+  --h-muted-2: #848a97;
+  /* Signal: muted rose, supported by violet/emerald atmospherics */
+  --h-clay: #b47b91;
+  --h-clay-2: #c995a8;
+  --h-clay-soft: rgba(180, 123, 145, 0.14);
+  --h-clay-ink: #101116;
+  --h-ok: #7fa8a3;
+  --h-warn: #d2b28a;
+  --h-danger: #d08a96;
   --h-font-display: var(--font-young-serif), Georgia, 'Times New Roman', serif;
   --h-font-body: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
   --h-radius: 14px;
   --h-radius-sm: 10px;
-  --h-shadow: 0 20px 55px rgba(0, 0, 0, 0.28);
+  --h-shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
   --h-ease: cubic-bezier(0.23, 1, 0.32, 1);
   --h-gutter: clamp(1.25rem, 4vw, 3rem);
   --h-container: 1240px;
@@ -58,6 +66,7 @@
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+  position: relative;
 }
 
 .hearth *,
@@ -67,12 +76,12 @@
 }
 
 .hearth ::selection {
-  background: rgba(217, 161, 146, 0.32);
+  background: rgba(180, 123, 145, 0.3);
   color: var(--h-ink);
 }
 
 .hearth :focus-visible {
-  outline: 2px solid var(--h-clay);
+  outline: 2px solid #c995a8;
   outline-offset: 3px;
 }
 
@@ -87,6 +96,26 @@
 .hearth img {
   max-width: 100%;
 }
+
+/* Nocturne atmosphere: subtle spectrum lighting, not flat blocks. */
+.hearth::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 55% 45% at 12% 10%, rgba(118, 85, 139, 0.18), transparent 62%),
+    radial-gradient(ellipse 45% 40% at 82% 18%, rgba(49, 91, 89, 0.16), transparent 58%),
+    radial-gradient(ellipse 40% 35% at 68% 78%, rgba(180, 123, 145, 0.12), transparent 60%),
+    radial-gradient(ellipse 30% 25% at 25% 75%, rgba(32, 38, 56, 0.9), transparent 70%);
+}
+
+.hearth > * {
+  position: relative;
+  z-index: 1;
+}
+
 
 /* ---------- Layout ---------- */
 
@@ -134,10 +163,36 @@
 }
 
 .h-grain {
-  background-image: radial-gradient(rgba(243, 234, 221, 0.055) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(233, 229, 226, 0.038) 1px, transparent 1px);
   background-size: 7px 7px;
 }
 
+
+/* Atmospheric spectrum surfaces */
+.h-spectrum {
+  background:
+    radial-gradient(ellipse 60% 70% at 15% 20%, rgba(118, 85, 139, 0.2), transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 30%, rgba(49, 91, 89, 0.18), transparent 58%),
+    radial-gradient(ellipse 45% 50% at 60% 85%, rgba(180, 123, 145, 0.14), transparent 62%),
+    linear-gradient(180deg, rgba(32, 38, 56, 0.5), rgba(16, 17, 22, 0));
+}
+
+.h-orbit {
+  position: relative;
+}
+.h-orbit::after {
+  content: '';
+  position: absolute;
+  inset: -8% -4% auto auto;
+  width: min(320px, 40vw);
+  aspect-ratio: 1;
+  border: 1px solid rgba(180, 123, 145, 0.2);
+  border-radius: 999px;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 28px rgba(118, 85, 139, 0.04),
+    0 0 0 56px rgba(49, 91, 89, 0.03);
+}
 /* ---------- Type ---------- */
 
 .h-display-xl,
@@ -261,14 +316,14 @@
 }
 
 .h-btn-primary {
-  background-color: var(--h-clay);
-  border-color: var(--h-clay);
-  color: var(--h-clay-ink);
+  background-color: #e9e5e2;
+  border-color: #e9e5e2;
+  color: #101116;
 }
 
 .h-btn-primary:hover {
-  background-color: var(--h-clay-2);
-  border-color: var(--h-clay-2);
+  background-color: #f3f0ed;
+  border-color: #f3f0ed;
 }
 
 .h-btn-secondary {
@@ -343,14 +398,14 @@
 }
 
 .hearth .h-field:hover {
-  border-color: rgba(244, 235, 222, 0.34);
+  border-color: rgba(233, 229, 226, 0.34);
 }
 
 .hearth .h-field:focus,
 .hearth .h-field:focus-visible {
   outline: none;
   border-color: var(--h-clay);
-  box-shadow: 0 0 0 3px rgba(217, 161, 146, 0.18);
+  box-shadow: 0 0 0 3px rgba(180, 123, 145, 0.2);
   background-color: var(--h-paper);
 }
 
@@ -382,7 +437,7 @@ select.h-field optgroup {
 .h-link {
   color: var(--h-ink);
   text-decoration: underline;
-  text-decoration-color: rgba(217, 161, 146, 0.55);
+  text-decoration-color: rgba(180, 123, 145, 0.55);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
   transition: color 150ms var(--h-ease), text-decoration-color 150ms var(--h-ease);
@@ -584,7 +639,7 @@ select.h-field optgroup {
 .h-prose a {
   color: var(--h-clay-2);
   text-decoration: underline;
-  text-decoration-color: rgba(217, 161, 146, 0.5);
+  text-decoration-color: rgba(180, 123, 145, 0.5);
   text-underline-offset: 0.2em;
   transition: color 150ms var(--h-ease);
 }
@@ -748,7 +803,7 @@ select.h-field optgroup {
 }
 
 .hearth [class*='border-ember-400/'] {
-  border-color: rgba(217, 161, 146, 0.36);
+  border-color: rgba(180, 123, 145, 0.38);
 }
 
 .hearth .eyebrow {
@@ -803,13 +858,13 @@ select.h-field optgroup {
 }
 
 .hearth .field:hover {
-  border-color: rgba(244, 235, 222, 0.34);
+  border-color: rgba(233, 229, 226, 0.34);
 }
 
 .hearth .field:focus {
   outline: none;
   border-color: var(--h-clay);
-  box-shadow: 0 0 0 3px rgba(217, 161, 146, 0.18);
+  box-shadow: 0 0 0 3px rgba(180, 123, 145, 0.2);
   background-color: var(--h-paper);
 }
 
@@ -846,16 +901,16 @@ select.h-field optgroup {
 }
 
 .hearth .btn-primary {
-  background-color: var(--h-clay);
-  border-color: var(--h-clay);
-  color: var(--h-clay-ink);
+  background-color: #e9e5e2;
+  border-color: #e9e5e2;
+  color: #101116;
   box-shadow: none;
 }
 
 .hearth .btn-primary:hover {
-  background-color: var(--h-clay-2);
-  border-color: var(--h-clay-2);
-  color: var(--h-clay-ink);
+  background-color: #f3f0ed;
+  border-color: #f3f0ed;
+  color: #101116;
   transform: none;
 }
 
@@ -922,7 +977,7 @@ select.h-field optgroup {
 
 .hearth .prose-veya a {
   color: var(--h-clay-2);
-  text-decoration-color: rgba(217, 161, 146, 0.5);
+  text-decoration-color: rgba(180, 123, 145, 0.5);
 }
 
 .hearth .prose-veya a:hover {

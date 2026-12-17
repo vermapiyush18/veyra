@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CtaBand, EmptyState, PageHeader } from '@/components/hearth/ui';
-import { TeamCards } from '@/components/team/TeamCards';
+import { TeamCards } from '@/components/hearth/TeamCards';
 import { getSettings, getTeamMembers } from '@/lib/data/public';
 import { createMetadata } from '@/lib/seo';
 

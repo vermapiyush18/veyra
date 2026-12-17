@@ -179,7 +179,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
         <div
           role="menu"
           aria-label="Profile menu"
-          className="h-pop absolute right-0 top-[calc(100%+10px)] z-50 w-64 overflow-hidden rounded-hearth border border-hearth-line-strong bg-hearth-surface shadow-[0_20px_55px_rgba(0,0,0,0.38)]"
+          className="h-pop absolute right-0 top-[calc(100%+10px)] z-50 w-64 overflow-hidden rounded-hearth border border-hearth-line-strong bg-hearth-surface shadow-[0_24px_70px_rgba(0,0,0,0.42)]"
         >
           <div className="border-b border-hearth-line px-4 py-4">
             <p className="truncate text-sm font-medium text-hearth-ink">{name}</p>

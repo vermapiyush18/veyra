@@ -49,7 +49,11 @@ export function PageHeader({
   className?: string;
 }) {
   return (
-    <header className={cn('border-b border-hearth-line', className)}>
+    <header className={cn('relative overflow-hidden border-b border-hearth-line', className)}>
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_10%_20%,rgba(118,85,139,0.14),transparent_58%),radial-gradient(ellipse_45%_55%_at_85%_25%,rgba(49,91,89,0.12),transparent_55%),radial-gradient(ellipse_35%_45%_at_70%_80%,rgba(180,123,145,0.1),transparent_60%)]"
+        aria-hidden
+      />
       {crumbs && <JsonLd data={breadcrumbList(crumbs)} />}
       <div className="h-shell pb-14 pt-8 md:pb-20 md:pt-12">
         {crumbs && <Breadcrumbs items={crumbs} />}
@@ -122,7 +126,16 @@ export function CtaBand({
   return (
     <section className="border-t border-hearth-line">
       <div className="h-shell py-20 md:py-28">
-        <div className="h-well h-grain px-6 py-12 md:px-14 md:py-16">
+        <div className="h-well h-grain h-spectrum relative overflow-hidden px-6 py-12 md:px-14 md:py-16">
+          <div
+            className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 rounded-full border border-hearth-clay/20"
+            aria-hidden
+          />
+          <div
+            className="pointer-events-none absolute -right-2 -top-2 h-40 w-40 rounded-full border border-hearth-violet/15"
+            aria-hidden
+            style={{boxShadow:'0 0 0 28px rgba(49,91,89,0.04), 0 0 0 56px rgba(118,85,139,0.03)'}}
+          />
           <div className="max-w-3xl">
             <h2 className="h-display-md">{title}</h2>
             <p className="h-lede mt-5">{description}</p>

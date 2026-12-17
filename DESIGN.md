@@ -1,10 +1,12 @@
 # VEYRA · Hearth
 
 A humane dark system for every page except `/` and `/welcome`, which keep their
-existing design untouched. Hearth is warm, quiet and handmade: coffee-black
-ground, parchment ink, one clay-rose signal, Young Serif over Instrument Sans,
-soft 12–14px surfaces, a fine grain on wells, and motion that answers rather
-than performs.
+existing design untouched. Hearth uses the **Nocturne Spectrum** palette:
+midnight charcoal, deep blue-charcoal, muted emerald, dusty violet, muted rose
+and warm silver-white. Colours are expressed as atmospheric lighting, soft
+gradients and translucent curves rather than flat blocks. Type is Young Serif
+over Instrument Sans, with soft 12–14px surfaces, a fine grain on wells, and
+motion that answers rather than performs.
 
 ## Tokens
 
@@ -15,17 +17,19 @@ redesigned page.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--h-paper` | warm near-black | page ground |
-| `--h-paper-deep` | darker warm black | inputs, sunken wells |
-| `--h-surface` | one step up | cards, bands |
-| `--h-raised` | two steps up | hover, selected |
-| `--h-ink` | parchment | headings, primary text |
-| `--h-ink-2` | warm off-white | body on dark |
-| `--h-muted` | warm grey | secondary text |
-| `--h-muted-2` | dim warm grey | captions, meta |
-| `--h-clay` | oyster clay rose | the one signal |
-| `--h-clay-2` | lighter clay | hover |
-| `--h-clay-ink` | dark text on clay | primary button label |
+| `--h-paper` | #101116 midnight charcoal | page ground |
+| `--h-paper-deep` | #0C0E14 deep midnight | inputs, sunken wells |
+| `--h-surface` | #181C28 charcoal surface | cards, bands |
+| `--h-raised` | #202638 deep blue-charcoal | hover, selected |
+| `--h-ink` | #E9E5E2 warm silver-white | headings, primary text |
+| `--h-ink-2` | #D6D2CE soft silver | body on dark |
+| `--h-muted` | #A8ADB8 cool silver | secondary text |
+| `--h-muted-2` | #848A97 dim silver | captions, meta |
+| `--h-clay` | #B47B91 muted rose | the one signal |
+| `--h-clay-2` | #C995A8 light rose | hover / emphasis |
+| `--h-clay-ink` | #101116 midnight | dark text on light primary |
+| `--h-emerald` | #315B59 muted emerald | atmospheric accent |
+| `--h-violet` | #76558B dusty violet | atmospheric accent |
 
 ## Type
 

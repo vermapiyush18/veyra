@@ -95,7 +95,7 @@ export function TeamModelViewer({
       aria-label={`Interactive 3D profile for ${name}`}
     >
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(217,161,146,0.1),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_35%_30%,rgba(118,85,139,0.18),transparent_45%),radial-gradient(circle_at_70%_35%,rgba(49,91,89,0.16),transparent_42%),radial-gradient(circle_at_55%_75%,rgba(180,123,145,0.14),transparent_50%)]"
         aria-hidden
       />
       {!src ? (

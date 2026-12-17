@@ -9,7 +9,7 @@ import { getPublishedServices, getSettings } from '@/lib/data/public';
 export const revalidate = 300;
 
 export const viewport: Viewport = {
-  themeColor: '#151110',
+  themeColor: '#101116',
   colorScheme: 'dark',
 };
 

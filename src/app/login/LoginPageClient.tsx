@@ -206,7 +206,7 @@ export function LoginPageClient({
     <main className="grid min-h-screen bg-hearth-paper lg:grid-cols-[1.02fr_0.98fr]">
       <section className="relative hidden overflow-hidden border-r border-hearth-line bg-hearth-deep p-10 lg:flex lg:flex-col lg:justify-between xl:p-14">
         <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_15%,rgba(217,161,146,0.16),transparent_55%),radial-gradient(ellipse_at_85%_80%,rgba(236,196,184,0.08),transparent_50%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_18%_16%,rgba(118,85,139,0.22),transparent_52%),radial-gradient(ellipse_at_82%_22%,rgba(49,91,89,0.2),transparent_48%),radial-gradient(ellipse_at_65%_82%,rgba(180,123,145,0.16),transparent_52%)]"
           aria-hidden
         />
         <div className="h-grain pointer-events-none absolute inset-0 opacity-60" aria-hidden />
