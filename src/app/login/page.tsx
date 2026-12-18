@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { LoginPageClient } from './LoginPageClient';
 import { getSettings } from '@/lib/data/public';
-import { publicMediaUrl } from '@/lib/media';
 import { createMetadata } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -15,18 +14,10 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function LoginPage() {
-  const settings = await getSettings();
+export default function LoginPage() {
   return (
-    <Suspense
-      fallback={
-        <main className="flex min-h-screen items-center justify-center text-sm text-hearth-muted">Loading…</main>
-      }
-    >
-      <LoginPageClient
-        studioName={settings.studio_name}
-        customLogo={publicMediaUrl(settings.logo_path, 'site-assets')}
-      />
+    <Suspense fallback={<main className="flex min-h-screen items-center justify-center text-sm text-ash">Loading…</main>}>
+      <LoginPageClient />
     </Suspense>
   );
 }
