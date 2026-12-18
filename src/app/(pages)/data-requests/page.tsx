@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { DataRequestForm } from '@/components/legal/DataRequestForm';
 import { PageHeader } from '@/components/hearth/ui';
+import { ChamberScene } from '@/components/visuals/ChamberScene';
 import { getSettings } from '@/lib/data/public';
 import { createMetadata } from '@/lib/seo';
 
@@ -23,6 +24,7 @@ export default function DataRequestsPage() {
         ]}
         title="Data requests"
         lede="Use this form to ask the studio to access, correct, delete or provide a portable copy of information you submitted through the website."
+        visual={<ChamberScene variant="panel" shapes={['orb','diamond','octa','ring']} className="min-h-[240px] md:min-h-[320px]" />}
       />
       <div className="h-shell py-16 md:py-24">
         <div className="mx-auto max-w-3xl">

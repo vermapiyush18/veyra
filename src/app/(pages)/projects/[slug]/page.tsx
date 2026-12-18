@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Github } from 'lucide-react
 import { JsonLd } from '@/components/hearth/JsonLd';
 import { Media } from '@/components/hearth/Media';
 import { Breadcrumbs, CtaBand, EmptyState } from '@/components/hearth/ui';
+import { ChamberScene } from '@/components/visuals/ChamberScene';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import { ProjectGallery } from '@/components/projects/ProjectGallery';
 import { getProjectBySlug, getPublishedProjects, getSettings } from '@/lib/data/public';

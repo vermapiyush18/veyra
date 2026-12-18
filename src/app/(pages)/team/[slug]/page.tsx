@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Globe2, Linkedin } from 'l
 import { JsonLd } from '@/components/hearth/JsonLd';
 import { Media } from '@/components/hearth/Media';
 import { Breadcrumbs, CtaBand, EmptyState } from '@/components/hearth/ui';
+import { ChamberScene } from '@/components/visuals/ChamberScene';
 import { TeamModelViewer } from '@/components/team/TeamModelViewer';
 import { getPublishedProjects, getSettings, getTeamMemberBySlug, getTeamMembers } from '@/lib/data/public';
 import { absoluteUrl, breadcrumbList } from '@/lib/hearth-seo';

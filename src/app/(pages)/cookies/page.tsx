@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { PageHeader } from '@/components/hearth/ui';
+import { ChamberScene } from '@/components/visuals/ChamberScene';
 import { getSettings } from '@/lib/data/public';
 import { createMetadata } from '@/lib/seo';
 
@@ -35,6 +36,7 @@ export default async function CookiesPage() {
         ]}
         title="Cookie policy"
         lede="A plain-language explanation of the cookies used by this website and its private workspaces."
+        visual={<ChamberScene variant="panel" shapes={['diamond','orb','ring']} className="min-h-[240px] md:min-h-[320px]" />}
       />
 
       <div className="h-shell py-16 md:py-24">

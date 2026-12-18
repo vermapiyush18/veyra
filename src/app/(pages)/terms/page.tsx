@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { PageHeader } from '@/components/hearth/ui';
+import { ChamberScene } from '@/components/visuals/ChamberScene';
 import { getSettings } from '@/lib/data/public';
 import { createMetadata } from '@/lib/seo';
 
@@ -36,6 +37,7 @@ export default async function TermsPage() {
         ]}
         title="Terms of use"
         lede="These terms explain how this website may be used and how to interpret the information published on it."
+        visual={<ChamberScene variant="panel" shapes={['icosa','diamond','ring']} className="min-h-[240px] md:min-h-[320px]" />}
       />
 
       <div className="h-shell py-16 md:py-24">

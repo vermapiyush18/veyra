@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { PageHeader } from '@/components/hearth/ui';
+import { ChamberScene } from '@/components/visuals/ChamberScene';
 import { getSettings } from '@/lib/data/public';
 import { createMetadata } from '@/lib/seo';
 
@@ -36,6 +37,7 @@ export default async function PrivacyPage() {
         ]}
         title="Privacy policy"
         lede="A clear overview of the information this website handles, the reasons it is used and the choices available to you."
+        visual={<ChamberScene variant="panel" shapes={['octa','diamond','ring']} className="min-h-[240px] md:min-h-[320px]" />}
       />
 
       <div className="h-shell py-16 md:py-24">

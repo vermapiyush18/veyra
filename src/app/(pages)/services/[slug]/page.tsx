@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { JsonLd } from '@/components/hearth/JsonLd';
 import { Media } from '@/components/hearth/Media';
 import { CtaBand, PageHeader } from '@/components/hearth/ui';
+import { ChamberScene } from '@/components/visuals/ChamberScene';
 import { ServiceIcon } from '@/components/ui/ServiceIcon';
 import { getPublishedServices, getSettings } from '@/lib/data/public';
 import { isSupabaseConfigured } from '@/lib/env';
@@ -82,6 +83,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         crumbs={crumbs}
         title={service.name}
         lede={service.short_description ?? undefined}
+        visual={<ChamberScene variant="panel" shapes={['knot','diamond','ring']} className="min-h-[240px] md:min-h-[340px]" />}
       >
         <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-hearth-muted">
           <Link href="/services" className="h-link inline-flex items-center gap-2">

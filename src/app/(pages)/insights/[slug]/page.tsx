@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { JsonLd } from '@/components/hearth/JsonLd';
 import { Media } from '@/components/hearth/Media';
 import { Breadcrumbs, CtaBand, EmptyState } from '@/components/hearth/ui';
+import { ChamberScene } from '@/components/visuals/ChamberScene';
 import { getPostBySlug, getPublishedPosts, getSettings } from '@/lib/data/public';
 import { articleSchema, breadcrumbList } from '@/lib/hearth-seo';
 import { publicMediaUrl } from '@/lib/media';
