@@ -41,7 +41,20 @@ export const viewport: Viewport = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
-  return createMetadata(settings);
+  const meta = createMetadata(settings);
+  return {
+    ...meta,
+    title: {
+      default: (meta.title as string) || 'Veyra — Creative digital studio',
+      template: '%s | Veyra',
+    },
+    manifest: '/manifest.webmanifest',
+    icons: {
+      icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+      shortcut: ['/icon.svg'],
+      apple: [{ url: '/icon.svg' }],
+    },
+  };
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

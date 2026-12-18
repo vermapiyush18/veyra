@@ -24,6 +24,17 @@ export default async function AboutPage() {
   return (
     <>
       <JsonLd data={organizationSchema(settings)} />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          name: 'About Veyra',
+          url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://veyra.co.in'}/about`,
+          description: settings.description,
+          isPartOf: { '@type': 'WebSite', name: settings.studio_name || 'Veyra', url: process.env.NEXT_PUBLIC_SITE_URL || 'https://veyra.co.in' },
+          about: { '@type': 'Organization', name: settings.studio_name || 'Veyra' },
+        }}
+      />
 
       <PageHeader
         crumbs={[
