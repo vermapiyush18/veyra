@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { getServerSupabase } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
+import { safeWelcomeReturn } from '@/lib/gateway';
 import { safeNextPath, safeSitePath } from '@/lib/utils';
 
 export async function GET(request: NextRequest) {
@@ -12,7 +13,7 @@ export async function GET(request: NextRequest) {
   const loginNext = safeNextPath(nextParam, '/login');
   const siteNext = safeSitePath(nextParam);
   const loginPath = adminNext ? '/admin/login' : '/login';
-  const welcomeNext = nextParam === '/welcome';
+  const welcomeNext = safeWelcomeReturn(nextParam);
 
   if (!isSupabaseConfigured()) {
     return NextResponse.redirect(`${origin}${loginPath}?error=not-configured`);
@@ -37,7 +38,7 @@ export async function GET(request: NextRequest) {
 
   // Every authentication journey returns to the premium gateway. ENTER is a
   // separate, explicit action, so signing in never opens the site directly.
-  if (welcomeNext) return NextResponse.redirect(`${origin}/welcome`);
+  if (welcomeNext) return NextResponse.redirect(`${origin}${welcomeNext}`);
 
   if (adminNext) {
     if (role !== 'admin' && role !== 'editor') {

@@ -34,7 +34,7 @@ const plexMono = localFont({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#050607',
+  themeColor: '#070a0a',
   colorScheme: 'dark',
 };
 

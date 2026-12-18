@@ -1,13 +1,11 @@
 /**
- * Shared, mutable inspection state for the homepage instrument.
+ * Shared, mutable choreography state for the homepage instrument.
  *
- * These values are deliberately outside React state: pointer movement and
- * scroll must never trigger a component re-render. The stage writes, the R3F
- * scene reads inside useFrame and damps toward the target.
+ * These values live outside React state so scroll and the one-time intro never
+ * trigger a component re-render. The instrument is autonomous: there is no
+ * pointer, cursor or hover input — only scroll progress and elapsed time.
  */
 export const INSTRUMENT_STATE = {
-  pointer: { x: 0, y: 0 },
-  inspecting: false,
   scroll: 0,
   intro: 0,
 };

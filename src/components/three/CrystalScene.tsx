@@ -59,8 +59,10 @@ function SceneContents() {
 
   useFrame((state) => {
     if (!group.current) return;
-    const targetY = state.pointer.x * 0.15;
-    const targetX = -state.pointer.y * 0.1;
+    // Autonomous, art-directed drift only — the scene never follows the cursor.
+    const elapsed = state.clock.elapsedTime;
+    const targetY = Math.sin(elapsed * 0.11) * 0.12;
+    const targetX = Math.cos(elapsed * 0.08) * 0.06;
     group.current.rotation.y += (targetY - group.current.rotation.y) * 0.035;
     group.current.rotation.x += (targetX - group.current.rotation.x) * 0.035;
   });

@@ -17,7 +17,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
         }}
       >
         <div style={{ maxWidth: 520 }}>
-          <p style={{ color: '#DD7A47', letterSpacing: '0.2em', fontSize: 11, textTransform: 'uppercase' }}>
+          <p style={{ color: '#F2E5C8', letterSpacing: '0.2em', fontSize: 11, textTransform: 'uppercase' }}>
             VEYRA STUDIO
           </p>
           <h1 style={{ fontSize: 34, fontWeight: 500, letterSpacing: '-0.03em', margin: '20px 0 12px' }}>

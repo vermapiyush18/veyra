@@ -61,7 +61,7 @@ function CapabilityModule({ kind }: { kind: ModuleKind }) {
         ].map(([x, y], index) => (
           <circle key={index} cx={x} cy={y} r={index === 2 ? 5 : 3} fill="currentColor" opacity={index === 2 ? 0.9 : 0.5} />
         ))}
-        <circle cx="156" cy="222" r="11" stroke="#DD7A47" strokeWidth="1" />
+        <circle cx="156" cy="222" r="11" stroke="#2BB79E" strokeWidth="1" />
       </svg>
     );
   }
@@ -73,7 +73,7 @@ function CapabilityModule({ kind }: { kind: ModuleKind }) {
         <rect x="158" y="50" width="164" height="260" rx="2" stroke="currentColor" strokeWidth="0.7" opacity="0.22" />
         <rect x="196" y="66" width="88" height="6" rx="1" fill="currentColor" opacity="0.3" />
         <rect x="196" y="86" width="128" height="58" stroke="currentColor" strokeWidth="0.7" opacity="0.28" />
-        <g stroke="#DD7A47" strokeWidth="1" opacity="0.8">
+        <g stroke="#2BB79E" strokeWidth="1" opacity="0.8">
           <path d="M198 176H310" />
           <path d="M198 192H276" />
         </g>
@@ -94,7 +94,7 @@ function CapabilityModule({ kind }: { kind: ModuleKind }) {
             opacity="0.7"
           />
           <path d="M44.5 6.6A25.5 18.5 0 0 1 57.4 26.6" stroke="currentColor" strokeWidth="0.8" opacity="0.5" />
-          <circle cx="57.4" cy="26.6" r="2" fill="#DD7A47" />
+          <circle cx="57.4" cy="26.6" r="2" fill="#2BB79E" />
         </g>
         <path d="M56 284H424" stroke="currentColor" strokeWidth="0.7" opacity="0.2" />
       </svg>
@@ -111,7 +111,7 @@ function CapabilityModule({ kind }: { kind: ModuleKind }) {
       <g transform="translate(240 180)" stroke="currentColor" strokeWidth="1" opacity="0.5">
         <ellipse rx="138" ry="74" transform="rotate(-20)" />
         <ellipse rx="104" ry="56" transform="rotate(-20)" opacity="0.5" />
-        <circle cx="132" cy="-45" r="4" fill="#DD7A47" stroke="none" />
+        <circle cx="132" cy="-45" r="4" fill="#2BB79E" stroke="none" />
       </g>
       <g fill="currentColor" opacity="0.35">
         <rect x="88" y="74" width="34" height="3" />

@@ -3,7 +3,6 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
-import { INSTRUMENT_STATE } from './instrument-state';
 
 const InstrumentScene = dynamic(() => import('./InstrumentScene'), { ssr: false });
 
@@ -18,6 +17,13 @@ function supportsWebGL(): boolean {
 
 function InstrumentPoster() {
   const ticks = Array.from({ length: 72 }, (_, index) => index);
+  // Transcendental functions can differ in the last bit between the Node V8
+  // that renders on the server and the V8 in the visitor's browser. SVG geometry
+  // is emitted during render, so those raw doubles produced different x1/x2/
+  // y1/y2 strings and a hydration mismatch. Quantising to a fixed precision
+  // makes server and client markup byte-identical while being visually exact
+  // at this viewBox scale (matching the approach already used for the arc paths).
+  const fixed = (value: number) => value.toFixed(3);
 
   return (
     <div className="instrument-poster absolute inset-0">
@@ -53,7 +59,7 @@ function InstrumentPoster() {
               cy="0"
               rx="392"
               ry="251"
-              stroke="#DD7A47"
+              stroke="#2BB79E"
               strokeWidth="1.6"
               strokeDasharray="610 2100"
               strokeLinecap="round"
@@ -68,17 +74,17 @@ function InstrumentPoster() {
                 return (
                   <line
                     key={tick}
-                    x1={Math.cos(angle) * inner}
-                    y1={Math.sin(angle) * inner * 0.64}
-                    x2={Math.cos(angle) * outer}
-                    y2={Math.sin(angle) * outer * 0.64}
+                    x1={fixed(Math.cos(angle) * inner)}
+                    y1={fixed(Math.sin(angle) * inner * 0.64)}
+                    x2={fixed(Math.cos(angle) * outer)}
+                    y2={fixed(Math.sin(angle) * outer * 0.64)}
                     stroke="currentColor"
                     strokeWidth={long ? 0.9 : 0.55}
                   />
                 );
               })}
             </g>
-            <circle cx="392" cy="0" r="4.2" fill="#DD7A47" />
+            <circle cx="392" cy="0" r="4.2" fill="#2BB79E" />
           </g>
 
           <circle cx="0" cy="0" r="226" fill="#070A0D" stroke="currentColor" strokeWidth="0.8" opacity="0.94" />
@@ -111,7 +117,7 @@ function InstrumentPoster() {
           })}
 
           <circle cx="0" cy="0" r="216" stroke="currentColor" strokeWidth="0.8" opacity="0.24" />
-          <circle cx="0" cy="0" r="176" stroke="#DD7A47" strokeWidth="0.8" opacity="0.2" />
+          <circle cx="0" cy="0" r="176" stroke="#2BB79E" strokeWidth="0.8" opacity="0.2" />
           <circle cx="0" cy="0" r="148" stroke="currentColor" strokeWidth="0.6" opacity="0.1" />
 
           <g transform="scale(8.2) translate(-32 -32)">
@@ -119,9 +125,9 @@ function InstrumentPoster() {
             <path d="M45.4 13.4H39.0L32.3 44.6V50.6Z" fill="#AEB8C1" opacity="0.76" />
           </g>
 
-          <line x1="0" y1="-318" x2="0" y2="-248" stroke="#DD7A47" strokeWidth="1" opacity="0.72" />
+          <line x1="0" y1="-318" x2="0" y2="-248" stroke="#2BB79E" strokeWidth="1" opacity="0.72" />
           <line x1="0" y1="248" x2="0" y2="318" stroke="currentColor" strokeWidth="0.7" opacity="0.16" />
-          <circle cx="0" cy="-322" r="3" fill="#DD7A47" />
+          <circle cx="0" cy="-322" r="3" fill="#2BB79E" />
         </g>
 
       </svg>
@@ -199,45 +205,6 @@ export function InstrumentStage({ className }: InstrumentStageProps) {
     };
   }, []);
 
-  // Bounded inspection input. Pointer movement writes to a mutable object, so
-  // the R3F scene can damp toward it without re-rendering React on every move.
-  // Nothing is captured, no gestures are prevented, and reduced motion opts out.
-  useEffect(() => {
-    const node = hostRef.current;
-    if (!node) return;
-
-    const onMove = (event: PointerEvent) => {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const rect = node.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const scale = event.pointerType === 'mouse' ? 1 : 0.5;
-      INSTRUMENT_STATE.pointer.x = Math.max(
-        -1,
-        Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2 * scale),
-      );
-      INSTRUMENT_STATE.pointer.y = Math.max(
-        -1,
-        Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2 * scale),
-      );
-      INSTRUMENT_STATE.inspecting = true;
-    };
-    const onLeave = () => {
-      INSTRUMENT_STATE.inspecting = false;
-      INSTRUMENT_STATE.pointer.x = 0;
-      INSTRUMENT_STATE.pointer.y = 0;
-    };
-
-    node.addEventListener('pointermove', onMove, { passive: true });
-    node.addEventListener('pointerleave', onLeave);
-    node.addEventListener('pointercancel', onLeave);
-    return () => {
-      node.removeEventListener('pointermove', onMove);
-      node.removeEventListener('pointerleave', onLeave);
-      node.removeEventListener('pointercancel', onLeave);
-      onLeave();
-    };
-  }, []);
-
   return (
     <div ref={hostRef} className={cn('relative isolate overflow-hidden', className)} aria-hidden="true">
       <div
@@ -267,11 +234,11 @@ export function InstrumentStage({ className }: InstrumentStageProps) {
           Meridian / 01
         </div>
         <div className="absolute right-7 top-7 hidden font-mono text-[0.52rem] uppercase tracking-[0.22em] text-mercury-500 sm:block">
-          Cursor / inspection
+          Autonomous / study
         </div>
         <div className="absolute bottom-7 left-7 flex items-center gap-2 font-mono text-[0.52rem] uppercase tracking-[0.2em] text-mercury-500">
           <span className="signal-dot h-1.5 w-1.5 rounded-full bg-ember-400" />
-          Signal / Ember
+          Signal / Core
         </div>
         <div className="absolute bottom-7 right-7 hidden font-mono text-[0.52rem] uppercase tracking-[0.2em] text-mercury-500 sm:block">
           V / 2026

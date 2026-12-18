@@ -24,7 +24,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   og_image_path: '',
   insights_enabled: true,
   testimonials_enabled: true,
-  theme_accent: '#DD7A47',
+  theme_accent: '#20B89A',
 };
 
 export const PROCESS_STEPS = [

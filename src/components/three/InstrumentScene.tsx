@@ -6,11 +6,11 @@ import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 import { INSTRUMENT_STATE } from './instrument-state';
 
-const EMBER = '#DD7A47';
+const EMBER = '#2BB79E';
 const MERCURY = '#B6BFC8';
 
-// Scene-wide choreography lives outside React state: scroll, intro and the
-// bounded cursor inspection never trigger a component re-render.
+// Scene-wide choreography lives outside React state: scroll and the one-time
+// intro never trigger a component re-render. The instrument moves autonomously.
 
 type Vec3 = [number, number, number];
 
@@ -638,10 +638,10 @@ function Glow() {
     const context = canvas.getContext('2d');
     if (!context) return null;
     const gradient = context.createRadialGradient(128, 128, 0, 128, 128, 128);
-    gradient.addColorStop(0, 'rgba(221, 122, 71, 0.48)');
-    gradient.addColorStop(0.32, 'rgba(221, 122, 71, 0.14)');
-    gradient.addColorStop(0.7, 'rgba(221, 122, 71, 0.03)');
-    gradient.addColorStop(1, 'rgba(221, 122, 71, 0)');
+    gradient.addColorStop(0, 'rgba(43, 183, 158, 0.48)');
+    gradient.addColorStop(0.32, 'rgba(43, 183, 158, 0.14)');
+    gradient.addColorStop(0.7, 'rgba(43, 183, 158, 0.03)');
+    gradient.addColorStop(1, 'rgba(43, 183, 158, 0)');
     context.fillStyle = gradient;
     context.fillRect(0, 0, 256, 256);
     const result = new THREE.CanvasTexture(canvas);
@@ -692,22 +692,16 @@ function Rig() {
     const progress = INSTRUMENT_STATE.scroll;
     const intro = ease(INSTRUMENT_STATE.intro);
 
-    const inspecting = INSTRUMENT_STATE.inspecting;
-    const pointerX = inspecting ? INSTRUMENT_STATE.pointer.x : 0;
-    const pointerY = inspecting ? INSTRUMENT_STATE.pointer.y : 0;
-
     if (group.current) {
       group.current.rotation.y = THREE.MathUtils.damp(
         group.current.rotation.y,
-        -0.32 +
-          (inspecting ? pointerX * 0.3 : Math.sin(elapsed * 0.07) * 0.1) +
-          progress * 0.4,
+        -0.32 + Math.sin(elapsed * 0.07) * 0.1 + progress * 0.4,
         2.4,
         delta,
       );
       group.current.rotation.x = THREE.MathUtils.damp(
         group.current.rotation.x,
-        0.06 + (inspecting ? -pointerY * 0.15 : Math.sin(elapsed * 0.1) * 0.016) + progress * 0.05,
+        0.06 + Math.sin(elapsed * 0.1) * 0.016 + progress * 0.05,
         2.4,
         delta,
       );

@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 const STEPS = [
@@ -39,8 +38,20 @@ const STEPS = [
  */
 export function ProcessSequence() {
   const host = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  // The media query is only known in the browser. Reading it during render
+  // makes the server produce 0% while a reduced-motion client produces 100%,
+  // which is a hydration mismatch. Start deterministically, then settle after
+  // mount from matchMedia.
+  const [reduced, setReduced] = useState(false);
   const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(query.matches);
+    const onChange = (event: MediaQueryListEvent) => setReduced(event.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
     if (reduced) {

@@ -24,7 +24,7 @@ const FIELDS: FieldConfig[] = [
   { name: 'announcement_text', label: 'Announcement text', type: 'text', half: true },
   { name: 'insights_enabled', label: 'Enable insights section', type: 'toggle', half: true },
   { name: 'testimonials_enabled', label: 'Enable testimonials section', type: 'toggle', half: true },
-  { name: 'theme_accent', label: 'Theme accent colour', type: 'text', half: true, help: 'Hex value, e.g. #DD7A47.' },
+  { name: 'theme_accent', label: 'Theme accent colour', type: 'text', half: true, help: 'Hex value, e.g. #2BB79E.' },
   { name: 'footer_text', label: 'Footer text', type: 'textarea', rows: 2 },
   { name: 'seo_title', label: 'Default SEO title', type: 'text', half: true },
   { name: 'seo_description', label: 'Default SEO description', type: 'text', half: true },

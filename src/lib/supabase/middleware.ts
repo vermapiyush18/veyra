@@ -2,8 +2,15 @@ import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { isSupabaseConfigured, supabaseConfig } from '@/lib/env';
+import {
+  ENTRY_COOKIE,
+  isGatedSiteRoute,
+  safeEntryDestination,
+  safeWelcomeReturn,
+  welcomeUrlForDestination,
+} from '@/lib/gateway';
 import type { Database } from '@/lib/database.types';
-import { safeNextPath, safeSitePath } from '@/lib/utils';
+import { safeNextPath } from '@/lib/utils';
 
 function withNoIndex(response: NextResponse): NextResponse {
   response.headers.set('X-Robots-Tag', 'noindex, nofollow');
@@ -31,11 +38,15 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
     !isApiRoute &&
     !isAuthPage &&
     (isPathIn('/admin') || isPathIn('/client') || isPathIn('/profile'));
+  const isGatedRoute = isGatedSiteRoute(path);
+  const isWelcome = path === '/welcome';
+  const isEnter = path === '/enter';
 
-  // Public marketing routes never read the session. Skipping the Supabase auth
-  // round-trip keeps their TTFB low and lets them be cached at the edge.
-  // APIs, auth pages, utility pages and private areas still refresh sessions.
-  const needsSession = isPrivatePath || isAuthPage || isApiRoute || path === '/welcome';
+  // Gated public routes, auth pages, APIs, private areas and the gateway
+  // itself verify/refresh the Supabase session. Login and Welcome are exempt
+  // from auth-required redirects but still refresh cookies when present.
+  const needsSession =
+    isPrivatePath || isAuthPage || isApiRoute || isWelcome || isEnter || isGatedRoute;
 
   const applyRefreshedCookies = (target: NextResponse): NextResponse => {
     refreshedCookies.forEach(({ name, value, options }) => target.cookies.set(name, value, options));
@@ -52,14 +63,34 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
   };
 
   const redirectToWelcome = (): NextResponse => {
-    const next = safeSitePath(`${path}${request.nextUrl.search}`);
-    return redirectTo('/welcome', next ? `?next=${encodeURIComponent(next)}` : '', isPrivatePath);
+    const welcome = welcomeUrlForDestination(`${path}${request.nextUrl.search}`);
+    const queryIndex = welcome.indexOf('?');
+    const pathname = queryIndex === -1 ? welcome : welcome.slice(0, queryIndex);
+    const search = queryIndex === -1 ? '' : welcome.slice(queryIndex);
+    return redirectTo(pathname, search, isPrivatePath);
   };
 
   if (!needsSession) return response;
 
+  const redirectToEnterAuth = (): NextResponse => {
+    const destination = safeEntryDestination(request.nextUrl.searchParams.get('next'));
+    const search =
+      destination === '/'
+        ? '?auth=required'
+        : `?auth=required&next=${encodeURIComponent(destination)}`;
+    const target = redirectTo('/welcome', search);
+    target.cookies.delete(ENTRY_COOKIE);
+    return target;
+  };
+
   if (!isSupabaseConfigured()) {
-    return isProtectedPath ? redirectToWelcome() : isPrivatePath ? withNoIndex(response) : response;
+    if (isEnter) return redirectToEnterAuth();
+    if (isProtectedPath || isGatedRoute) {
+      const target = redirectToWelcome();
+      target.cookies.delete(ENTRY_COOKIE);
+      return target;
+    }
+    return isPrivatePath ? withNoIndex(response) : response;
   }
 
   const supabase = createServerClient<Database>(supabaseConfig.url!, supabaseConfig.anonKey!, {
@@ -90,15 +121,32 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
   const isStudioRole = (role: string | null) => role === 'admin' || role === 'editor';
   const isClientRole = (role: string | null) => role === 'client';
 
-  if (!user && isProtectedPath) return redirectToWelcome();
+  // The website is never served on a bare gateway cookie: a verified Supabase
+  // user is required. Unsigned requests are sent back to the Welcome gate.
+  if (isGatedRoute && !user) {
+    const target = redirectToWelcome();
+    target.cookies.delete(ENTRY_COOKIE);
+    return target;
+  }
 
-  // The welcome gateway is the universal entrance, including for signed-in
-  // visitors. Only the explicit ENTER action opens the website.
+  // /enter verifies the visitor before setting the gateway pass. Unsigned
+  // requests open Welcome with the authentication gate already raised.
+  if (isEnter && !user) return redirectToEnterAuth();
+
+  if (!user && isProtectedPath) {
+    const target = redirectToWelcome();
+    target.cookies.delete(ENTRY_COOKIE);
+    return target;
+  }
+
+  // Signed-in visitors returning from authentication always land on Welcome,
+  // including when Welcome remembers a public destination.
   const isResetRequest = path === '/login' && request.nextUrl.searchParams.get('mode') === 'reset';
-  const welcomeReturn = request.nextUrl.searchParams.get('next') === '/welcome';
+  const welcomeReturn = safeWelcomeReturn(request.nextUrl.searchParams.get('next'));
 
   if ((path === '/login' || path === '/client/login') && welcomeReturn && user) {
-    return redirectTo('/welcome');
+    const destination = new URL(welcomeReturn, request.nextUrl.origin);
+    return redirectTo(destination.pathname, destination.search);
   }
 
   const isProtectedAdminRoute = isPathIn('/admin') && !isAuthPage;
@@ -134,6 +182,12 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
     const next = safeNextPath(request.nextUrl.searchParams.get('next'), '/admin') ?? '/admin';
     const destination = new URL(next, request.nextUrl.origin);
     return redirectTo(destination.pathname, destination.search, true);
+  }
+
+  // An unsigned visitor cannot keep an authenticated-entry preference from an
+  // expired or revoked session.
+  if (!user && (isWelcome || isAuthPage) && request.cookies.has(ENTRY_COOKIE)) {
+    response.cookies.delete(ENTRY_COOKIE);
   }
 
   return isPrivatePath ? withNoIndex(response) : response;

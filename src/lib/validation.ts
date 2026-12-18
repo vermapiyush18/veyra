@@ -328,7 +328,7 @@ export const settingsSchema = z.object({
   og_image_path: optionalText(2000),
   insights_enabled: z.boolean().default(true),
   testimonials_enabled: z.boolean().default(true),
-  theme_accent: z.string().regex(/^#[0-9a-fA-F]{6}$/).default('#DD7A47'),
+  theme_accent: z.string().regex(/^#[0-9a-fA-F]{6}$/).default('#20B89A'),
 });
 
 export const categorySchema = z.object({

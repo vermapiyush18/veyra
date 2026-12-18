@@ -33,7 +33,9 @@ const contentSecurityPolicy = [
   `connect-src ${connectSources.join(' ')}`,
   "media-src 'self' blob:",
   "worker-src 'self' blob:",
-  'upgrade-insecure-requests',
+  // All assets are same-origin ('self'). Omitting upgrade-insecure-requests
+  // keeps local HTTP sessions and Next.js route prefetches working; on an HTTPS
+  // deployment every request is already secure by construction.
 ].join('; ');
 
 const nextConfig = {
