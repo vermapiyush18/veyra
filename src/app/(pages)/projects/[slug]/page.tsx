@@ -153,6 +153,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </div>
       </header>
 
+      <section className="border-b border-hearth-line bg-[#050808]" aria-hidden="true">
+        <div className="h-shell py-4 md:py-6">
+          <ChamberScene variant="compact" shapes={['diamond','icosa','ring','orb']} className="min-h-[180px] md:min-h-[240px]" />
+        </div>
+      </section>
+
       {hasMeta && (
         <section className="border-b border-hearth-line bg-hearth-surface">
           <div className="h-shell grid gap-8 py-10 sm:grid-cols-3">

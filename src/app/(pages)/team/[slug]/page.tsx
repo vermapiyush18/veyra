@@ -159,6 +159,12 @@ export default async function TeamMemberPage({ params }: PageProps) {
         </div>
       </header>
 
+      <section className="border-b border-hearth-line bg-[#050808]" aria-hidden="true">
+        <div className="h-shell py-4 md:py-6">
+          <ChamberScene variant="compact" shapes={['orb','diamond','icosa','ring']} className="min-h-[180px] md:min-h-[240px]" />
+        </div>
+      </section>
+
       <section className="border-b border-hearth-line py-16 md:py-24">
         <div className="h-shell">
           <div className="max-w-2xl">

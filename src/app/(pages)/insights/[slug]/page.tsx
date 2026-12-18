@@ -105,6 +105,12 @@ export default async function InsightDetailPage({ params }: PageProps) {
         </div>
       </header>
 
+      <section className="border-b border-hearth-line bg-[#050808]" aria-hidden="true">
+        <div className="h-shell py-4 md:py-6">
+          <ChamberScene variant="compact" shapes={['diamond','ring','octa']} className="min-h-[180px] md:min-h-[240px]" />
+        </div>
+      </section>
+
       {cover && (
         <section className="border-b border-hearth-line py-10 md:py-14">
           <div className="h-shell">
