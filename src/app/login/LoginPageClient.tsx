@@ -1,30 +1,68 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, Eye, EyeOff, LockKeyhole, UserPlus } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, LockKeyhole, ShieldAlert, UserPlus } from 'lucide-react';
 import { Logo } from '@/components/brand/Logo';
-import { ApertureField } from '@/components/design/Aperture';
-import { SectionLabel } from '@/components/design/Editorial';
+import { LoginChamber } from '@/components/login/LoginChamber';
+import { LoginChamberPoster } from '@/components/login/LoginChamberPoster';
 import { isGoogleOAuthEnabled } from '@/lib/env';
 import { safeWelcomeReturn } from '@/lib/gateway';
 import { DEFAULT_PHONE_COUNTRY, getDialCode, getPhoneCountryOptions } from '@/lib/phone';
 import { getBrowserSupabase } from '@/lib/supabase/client';
 import { authForgotPasswordSchema, authSignInSchema, authSignUpSchema } from '@/lib/validation';
 import { safeNextPath, safeSitePath } from '@/lib/utils';
+import styles from './LoginPageClient.module.css';
+
+const CONFIG_ERROR_MESSAGE = 'Secure access is not configured in this environment. Please contact the studio.';
 
 const ERRORS: Record<string, string> = {
   unauthorized: 'Please sign in to continue.',
-  'not-configured': 'Sign-in is not configured. Please try again later.',
+  'not-configured': CONFIG_ERROR_MESSAGE,
   'missing-code': 'The sign-in link is invalid or incomplete. Please try again.',
   'auth-failed': 'Sign-in could not be completed. Please try again.',
   unavailable: 'Sign-in is temporarily unavailable. Please try again.',
-  'workspace-pending': 'Your account is signed in, but client workspace access has not been assigned yet. Please contact the studio.',
+  'workspace-pending':
+    'Your account is signed in, but client workspace access has not been assigned yet. Please contact the studio.',
 };
 
 type Mode = 'signin' | 'signup' | 'forgot' | 'reset';
+
+type AuthFailure = {
+  code?: string;
+  message?: string;
+};
+
+function signInFailureMessage(error: AuthFailure): string {
+  const message = error.message?.toLowerCase() ?? '';
+  if (/email.*not.*confirmed|confirm.*email/.test(message)) {
+    return 'Please confirm your email address before signing in. Check your inbox for the confirmation link.';
+  }
+  if (/rate limit|too many|over_request/.test(message) || /rate_limit/.test(error.code ?? '')) {
+    return 'Too many attempts. Please wait a moment and try again.';
+  }
+  return 'Sign-in failed. Check your email and password.';
+}
+
+function signUpFailureMessage(error: AuthFailure): string {
+  const message = error.message?.toLowerCase() ?? '';
+  if (/disabled|not allowed|signups? not/.test(message)) {
+    return 'New account registration is currently closed. Please contact the studio.';
+  }
+  if (error.code === 'user_already_exists' || /already registered|already exists/.test(message)) {
+    return 'An account with this email already exists. Try signing in instead.';
+  }
+  if (/rate limit|too many/.test(message)) {
+    return 'Too many attempts. Please wait a moment and try again.';
+  }
+  return 'Account could not be created. Please check your details and try again.';
+}
+
+function revealStyle(index: number): CSSProperties {
+  return { animationDelay: `${index * 55}ms` };
+}
 
 export function LoginPageClient() {
   const router = useRouter();
@@ -47,6 +85,9 @@ export function LoginPageClient() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(ERRORS[searchParams.get('error') ?? ''] ?? '');
   const [notice, setNotice] = useState('');
+  const [compact, setCompact] = useState<boolean | null>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const modeSettled = useRef(false);
   const supabase = getBrowserSupabase();
   const googleEnabled = isGoogleOAuthEnabled();
   const nextParam = searchParams.get('next');
@@ -59,14 +100,41 @@ export function LoginPageClient() {
     siteNextPath ??
     '/';
   const configured = Boolean(supabase);
+  const missingConfigKeys = [
+    !process.env.NEXT_PUBLIC_SUPABASE_URL && 'NEXT_PUBLIC_SUPABASE_URL',
+    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY && 'NEXT_PUBLIC_SUPABASE_ANON_KEY',
+  ].filter((key): key is string => Boolean(key));
   const countryOptions = getPhoneCountryOptions();
   const dialCode = getDialCode(phoneCountry) ?? '';
   const passwordLabel = mode === 'reset' ? 'New password' : 'Password';
+  const backHref = welcomeReturnPath ?? '/welcome';
+  const visibleError = !configured && error === CONFIG_ERROR_MESSAGE ? '' : error;
 
   useEffect(() => {
     const err = searchParams.get('error');
     if (err && ERRORS[err]) setError(ERRORS[err]);
   }, [searchParams]);
+
+  // Only one Logo may be mounted at a time: the locked sigil uses fixed SVG
+  // gradient IDs, and a second, hidden copy would capture those paint servers.
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 1023px)');
+    const update = () => setCompact(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+
+  // Moving between sign in, sign up and recovery replaces the action that
+  // opened the mode; park focus on the new heading so keyboard and screen
+  // reader users continue from the top of the changed panel.
+  useEffect(() => {
+    if (!modeSettled.current) {
+      modeSettled.current = true;
+      return;
+    }
+    headingRef.current?.focus({ preventScroll: true });
+  }, [mode]);
 
   useEffect(() => {
     if (mode !== 'reset' || !supabase) return;
@@ -110,7 +178,7 @@ export function LoginPageClient() {
     });
     if (authError || !data.user) {
       setBusy(false);
-      setError('Sign-in failed. Check your email and password.');
+      setError(signInFailureMessage(authError ?? {}));
       return;
     }
     const { data: profile } = await supabase.from('profiles').select('role').eq('id', data.user.id).maybeSingle();
@@ -174,12 +242,7 @@ export function LoginPageClient() {
     });
     setBusy(false);
     if (authError) {
-      const message = /disabled|not allowed|signups? not/i.test(authError.message ?? '')
-        ? 'New account registration is currently closed. Please contact the studio.'
-        : authError.code === 'user_already_exists'
-          ? 'An account with this email already exists. Try signing in instead.'
-          : 'Account could not be created. Please check your details and try again.';
-      setError(message);
+      setError(signUpFailureMessage(authError));
       return;
     }
     if (data.session) {
@@ -280,323 +343,363 @@ export function LoginPageClient() {
           : 'Sign in';
 
   return (
-    <main className="relative min-h-screen bg-void lg:grid lg:grid-cols-2">
-      <section className="relative hidden overflow-hidden border-r border-[color:var(--line)] p-10 lg:flex lg:flex-col lg:justify-between xl:p-14">
-        <Link href="/welcome" aria-label="VEYRA STUDIO welcome" className="relative z-10 inline-flex w-fit">
-          <Logo />
-        </Link>
-        <ApertureField
-          muted
-          className="pointer-events-none absolute -right-[32%] top-1/2 h-[880px] w-[880px] -translate-y-1/2 opacity-60"
-        />
-        <div className="relative z-10 max-w-md">
-          <SectionLabel>Client access / Secure entry</SectionLabel>
-          <p className="mt-7 font-display text-display-sm font-medium leading-[1.02] text-bone">
-            Built quietly.
-            <br />
-            <span className="editorial-emphasis">Accessed deliberately.</span>
-          </p>
-          <p className="mt-6 max-w-sm text-sm leading-relaxed text-ash">
-            A private gateway for studio clients and collaborators. Sign in or create an account to continue to your
-            projects, conversations, and shared materials.
-          </p>
-        </div>
-        <p className="relative z-10 max-w-xs font-mono text-[0.58rem] uppercase leading-relaxed tracking-[0.16em] text-mercury-500">
-          VEYRA Studio / Accounts are protected by Supabase authentication
-        </p>
-      </section>
+    <main className={styles.page} aria-labelledby="login-heading">
+      <div className={styles.atmosphere} aria-hidden="true">
+        {compact === true && <LoginChamberPoster className={styles.mobilePoster} />}
+      </div>
 
-      <section className="relative flex min-h-screen items-center justify-center px-gutter py-14">
-        <motion.div
-          className="w-full max-w-md"
-          initial={{ opacity: 0, y: reduced ? 0 : 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduced ? 0 : 0.52, ease: [0.16, 1, 0.3, 1] as const }}
-        >
-          <div className="mb-9 flex items-center justify-between lg:hidden">
-            <Link href="/welcome" aria-label="VEYRA STUDIO welcome">
-              <Logo />
+      <div className={styles.layout}>
+        <section className={styles.cinematic} aria-label="The Intelligence Chamber">
+          <div className={styles.chamberMount} aria-hidden="true">
+            <LoginChamber />
+          </div>
+
+          <header className={styles.cinematicTop}>
+            <Link href="/welcome" aria-label="VEYRA STUDIO welcome" className={styles.brandLink}>
+              {compact !== true && <Logo />}
             </Link>
-            <Link href="/welcome" className="link-editorial inline-flex items-center gap-2 text-xs text-ash">
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Welcome
+            <span className={styles.chamberCode}>Chamber 01 / Secure</span>
+          </header>
+
+          <div className={styles.copy}>
+            <p className={styles.eyebrow}>Access / Private studio</p>
+            <h2 className={styles.headline}>
+              Built quietly.
+              <span className={styles.headlineSerif}>Engineered beyond ordinary.</span>
+            </h2>
+            <p className={styles.support}>
+              Secure access to VEYRA STUDIO projects, intelligent systems and private collaboration.
+            </p>
+          </div>
+
+          <footer className={styles.cinematicFoot}>
+            <span>Veyra Studio / Intelligence Chamber</span>
+            <span className={styles.status}>
+              <i className={styles.statusDot} aria-hidden="true" />
+              System online
+            </span>
+          </footer>
+        </section>
+
+        <section className={styles.access} aria-labelledby="login-heading">
+          <div className={styles.mobileTop}>
+            <Link href="/welcome" aria-label="VEYRA STUDIO welcome" className={styles.mobileBrand}>
+              {compact === true && <Logo showWordmark={false} />}
+              <span className={styles.mobileBrandMeta}>Veyra Studio / Secure access</span>
+            </Link>
+            <Link href={backHref} className={styles.mobileBack}>
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              Welcome
             </Link>
           </div>
 
-          <Link
-            href="/welcome"
-            className="link-editorial mb-10 hidden items-center gap-2 text-xs text-ash transition-colors duration-180 hover:text-bone lg:inline-flex"
+          <div className={styles.mobileIntro}>
+            <p className={styles.mobileEyebrow}>Access / Private studio</p>
+            <p className={styles.mobileHeadline}>
+              Built quietly. <em>Engineered beyond ordinary.</em>
+            </p>
+          </div>
+
+          <motion.div
+            className={styles.panel}
+            initial={reduced ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduced ? 0 : 0.68, ease: [0.16, 1, 0.3, 1] as const }}
           >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Back to welcome
-          </Link>
+            <div className={styles.panelFrame}>
+              <div className={styles.panelMeta}>
+                <p className={styles.panelEyebrow}>Secure access / 02</p>
+                <Link href={backHref} className={styles.backLink}>
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  Welcome
+                </Link>
+              </div>
 
-          <div className="border border-[color:var(--line)] bg-obsidian p-7 md:p-9">
-            <div className="flex h-10 w-10 items-center justify-center border border-ember-400/30 bg-ember-400/10 text-ember-300">
-              {mode === 'signup' ? (
-                <UserPlus className="h-4 w-4" aria-hidden />
-              ) : (
-                <LockKeyhole className="h-4 w-4" aria-hidden />
-              )}
-            </div>
-            <h1 className="mt-6 font-display text-3xl font-medium tracking-[-0.03em] text-bone">{heading}</h1>
-            <p className="mt-2 text-sm leading-relaxed text-ash">{description}</p>
+              <div className={styles.accessMark} aria-hidden="true">
+                {mode === 'signup' ? <UserPlus className="h-4 w-4" /> : <LockKeyhole className="h-4 w-4" />}
+              </div>
 
-            {!configured && (
-              <p className="mt-6 border border-amber-400/25 bg-amber-400/10 p-4 text-xs leading-relaxed text-amber-200">
-                Sign-in is not configured yet. Please try again later.
-              </p>
-            )}
+              <h1 id="login-heading" ref={headingRef} tabIndex={-1} className={styles.title}>
+                {heading}
+              </h1>
+              <p className={styles.description}>{description}</p>
 
-            <form
-              className="mt-7 space-y-5"
-              noValidate
-              onSubmit={(event) => {
-                if (mode === 'signin') void signIn(event);
-                else if (mode === 'signup') void signUp(event);
-                else if (mode === 'forgot') void forgotPassword(event);
-                else void resetPassword(event);
-              }}
-            >
-              {mode === 'signup' && (
-                <div>
-                  <label htmlFor="full-name" className="field-label">
-                    Full name
-                  </label>
-                  <input
-                    id="full-name"
-                    type="text"
-                    autoComplete="name"
-                    required
-                    className="field"
-                    value={fullName}
-                    placeholder="Your full name"
-                    onChange={(event) => setFullName(event.target.value)}
-                  />
-                </div>
-              )}
-
-              {mode !== 'reset' && (
-                <div>
-                  <label htmlFor="email" className="field-label">
-                    Email address
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    className="field"
-                    value={email}
-                    placeholder="you@example.com"
-                    onChange={(event) => setEmail(event.target.value)}
-                  />
-                </div>
-              )}
-
-              {mode === 'signup' && (
-                <>
+              {!configured && (
+                <div className={styles.configNotice} role="alert">
+                  <ShieldAlert className={`${styles.configIcon} h-4 w-4`} aria-hidden="true" />
                   <div>
-                    <label htmlFor="phone-country" className="field-label">
-                      Phone country
-                    </label>
-                    <select
-                      id="phone-country"
-                      className="field service-select"
-                      value={phoneCountry}
-                      onChange={(event) => setPhoneCountry(event.target.value)}
-                    >
-                      {countryOptions.map((option) => (
-                        <option key={option.code} value={option.code}>
-                          {option.name} ({option.dialCode})
-                        </option>
-                      ))}
-                    </select>
+                    <span className={styles.configTitle}>Secure access unavailable</span>
+                    <p className={styles.configBody}>
+                      This environment is not connected to Supabase. Authentication is disabled until the deployment
+                      credentials are configured.
+                    </p>
+                    {missingConfigKeys.length > 0 && (
+                      <span className={styles.configHint}>Missing: {missingConfigKeys.join(' · ')}</span>
+                    )}
                   </div>
-                  <div>
-                    <label htmlFor="phone" className="field-label">
-                      Phone number{dialCode ? ` (${dialCode})` : ''}
+                </div>
+              )}
+
+              <form
+                className={styles.form}
+                noValidate
+                aria-busy={busy}
+                onSubmit={(event) => {
+                  if (mode === 'signin') void signIn(event);
+                  else if (mode === 'signup') void signUp(event);
+                  else if (mode === 'forgot') void forgotPassword(event);
+                  else void resetPassword(event);
+                }}
+              >
+                {mode === 'signup' && (
+                  <div className={`${styles.field} ${styles.reveal}`} style={revealStyle(0)}>
+                    <label htmlFor="full-name" className={styles.fieldLabel}>
+                      Full name
                     </label>
                     <input
-                      id="phone"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
+                      id="full-name"
+                      type="text"
+                      autoComplete="name"
                       required
-                      className="field"
-                      value={phone}
-                      placeholder="Your phone number"
-                      onChange={(event) => setPhone(event.target.value)}
+                      aria-describedby={visibleError ? 'auth-error' : undefined}
+                      className={styles.input}
+                      value={fullName}
+                      placeholder="Your full name"
+                      onChange={(event) => setFullName(event.target.value)}
                     />
                   </div>
+                )}
+
+                {mode !== 'reset' && (
+                  <div className={`${styles.field} ${styles.reveal}`} style={revealStyle(mode === 'signup' ? 1 : 0)}>
+                    <label htmlFor="email" className={styles.fieldLabel}>
+                      Email address
+                    </label>
+                    <input
+                      id="email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      aria-describedby={visibleError ? 'auth-error' : undefined}
+                      className={styles.input}
+                      value={email}
+                      placeholder="you@example.com"
+                      onChange={(event) => setEmail(event.target.value)}
+                    />
+                  </div>
+                )}
+
+                {mode === 'signup' && (
+                  <>
+                    <div className={`${styles.field} ${styles.reveal}`} style={revealStyle(2)}>
+                      <label htmlFor="phone-country" className={styles.fieldLabel}>
+                        Phone country
+                      </label>
+                      <select
+                        id="phone-country"
+                        className={styles.select}
+                        value={phoneCountry}
+                        onChange={(event) => setPhoneCountry(event.target.value)}
+                      >
+                        {countryOptions.map((option) => (
+                          <option key={option.code} value={option.code}>
+                            {option.name} ({option.dialCode})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className={`${styles.field} ${styles.reveal}`} style={revealStyle(3)}>
+                      <label htmlFor="phone" className={styles.fieldLabel}>
+                        Phone number{dialCode ? ` (${dialCode})` : ''}
+                      </label>
+                      <input
+                        id="phone"
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        required
+                        aria-describedby={visibleError ? 'auth-error' : undefined}
+                        className={styles.input}
+                        value={phone}
+                        placeholder="Your phone number"
+                        onChange={(event) => setPhone(event.target.value)}
+                      />
+                    </div>
+                  </>
+                )}
+
+                {mode !== 'forgot' && (
+                  <div className={`${styles.field} ${styles.reveal}`} style={revealStyle(mode === 'signup' ? 4 : 1)}>
+                    <label htmlFor="password" className={styles.fieldLabel}>
+                      {passwordLabel}
+                    </label>
+                    <div className={styles.inputShell}>
+                      <input
+                        id="password"
+                        type={showPassword ? 'text' : 'password'}
+                        autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
+                        required
+                        aria-describedby={visibleError ? 'auth-error' : undefined}
+                        className={`${styles.input} ${styles.inputWithAction}`}
+                        value={password}
+                        placeholder={mode === 'signin' ? 'Your password' : 'At least 8 characters'}
+                        onChange={(event) => setPassword(event.target.value)}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword((value) => !value)}
+                        className={styles.passwordToggle}
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                        aria-pressed={showPassword}
+                      >
+                        {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {(mode === 'reset' || mode === 'signup') && (
+                  <div className={`${styles.field} ${styles.reveal}`} style={revealStyle(mode === 'signup' ? 5 : 1)}>
+                    <label htmlFor="confirm-password" className={styles.fieldLabel}>
+                      Confirm password
+                    </label>
+                    <div className={styles.inputShell}>
+                      <input
+                        id="confirm-password"
+                        type={showConfirm ? 'text' : 'password'}
+                        autoComplete="new-password"
+                        required
+                        aria-describedby={visibleError ? 'auth-error' : undefined}
+                        className={`${styles.input} ${styles.inputWithAction}`}
+                        value={confirmPassword}
+                        placeholder="Re-enter your password"
+                        onChange={(event) => setConfirmPassword(event.target.value)}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowConfirm((value) => !value)}
+                        className={styles.passwordToggle}
+                        aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
+                        aria-pressed={showConfirm}
+                      >
+                        {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {mode === 'signup' && (
+                  <label className={`${styles.checkboxRow} ${styles.reveal}`} style={revealStyle(6)}>
+                    <input
+                      type="checkbox"
+                      required
+                      checked={privacyConsent}
+                      onChange={(event) => setPrivacyConsent(event.target.checked)}
+                      className={styles.checkbox}
+                    />
+                    <span>
+                      I agree to the{' '}
+                      <Link
+                        href="/privacy"
+                        onClick={(event) => event.stopPropagation()}
+                        className={styles.inlineLink}
+                      >
+                        Privacy Policy
+                      </Link>{' '}
+                      and consent to VEYRA STUDIO storing my details to manage my account.
+                    </span>
+                  </label>
+                )}
+
+                {mode === 'reset' && !recoveryReady && (
+                  <p className={styles.resetHint}>Open the password reset link from your email to set a new password.</p>
+                )}
+
+                {visibleError && (
+                  <motion.p
+                    key={visibleError}
+                    id="auth-error"
+                    role="alert"
+                    className={styles.error}
+                    initial={reduced ? false : { opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: reduced ? 0 : 0.24, ease: [0.16, 1, 0.3, 1] as const }}
+                  >
+                    {visibleError}
+                  </motion.p>
+                )}
+
+                {notice && (
+                  <motion.p
+                    key={notice}
+                    role="status"
+                    className={styles.notice}
+                    initial={reduced ? false : { opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: reduced ? 0 : 0.24, ease: [0.16, 1, 0.3, 1] as const }}
+                  >
+                    {notice}
+                  </motion.p>
+                )}
+
+                <button
+                  type="submit"
+                  className={styles.submit}
+                  disabled={busy || !configured || (mode === 'reset' && !recoveryReady)}
+                  aria-busy={busy}
+                >
+                  {busy && <span className={styles.spinner} aria-hidden="true" />}
+                  {submitLabel}
+                </button>
+              </form>
+
+              {mode === 'signin' && (
+                <div className={styles.linkRow}>
+                  <button type="button" onClick={() => switchMode('forgot')} className={styles.textButton}>
+                    Forgot password?
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => switchMode('signup')}
+                    className={`${styles.textButton} ${styles.textButtonStrong}`}
+                  >
+                    Create account
+                  </button>
+                </div>
+              )}
+              {mode === 'signup' && (
+                <button type="button" onClick={() => switchMode('signin')} className={`${styles.textButton} ${styles.linkRow}`}>
+                  Already have an account? Sign in
+                </button>
+              )}
+              {(mode === 'forgot' || mode === 'reset') && (
+                <button type="button" onClick={() => switchMode('signin')} className={`${styles.textButton} ${styles.linkRow}`}>
+                  Back to sign in
+                </button>
+              )}
+
+              {googleEnabled && configured && (mode === 'signin' || mode === 'signup') && (
+                <>
+                  <div className={styles.divider}>or continue with</div>
+                  <button
+                    type="button"
+                    onClick={() => void signInWithGoogle()}
+                    className={styles.googleButton}
+                    disabled={busy}
+                  >
+                    Continue with Google
+                  </button>
                 </>
               )}
 
-              {mode !== 'forgot' && (
-                <div>
-                  <label htmlFor="password" className="field-label">
-                    {passwordLabel}
-                  </label>
-                  <div className="relative">
-                    <input
-                      id="password"
-                      type={showPassword ? 'text' : 'password'}
-                      autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
-                      required
-                      className="field pr-12"
-                      value={password}
-                      placeholder={mode === 'signin' ? 'Your password' : 'At least 8 characters'}
-                      onChange={(event) => setPassword(event.target.value)}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword((v) => !v)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-mercury-500 transition-colors duration-180 hover:text-bone"
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    >
-                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {(mode === 'reset' || mode === 'signup') && (
-                <div>
-                  <label htmlFor="confirm-password" className="field-label">
-                    Confirm password
-                  </label>
-                  <div className="relative">
-                    <input
-                      id="confirm-password"
-                      type={showConfirm ? 'text' : 'password'}
-                      autoComplete="new-password"
-                      required
-                      className="field pr-12"
-                      value={confirmPassword}
-                      placeholder="Re-enter your password"
-                      onChange={(event) => setConfirmPassword(event.target.value)}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowConfirm((v) => !v)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-mercury-500 transition-colors duration-180 hover:text-bone"
-                      aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
-                    >
-                      {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {mode === 'signup' && (
-                <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-ash">
-                  <input
-                    type="checkbox"
-                    required
-                    checked={privacyConsent}
-                    onChange={(event) => setPrivacyConsent(event.target.checked)}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#20B89A]"
-                  />
-                  <span>
-                    I agree to the{' '}
-                    <Link
-                      href="/privacy"
-                      onClick={(event) => event.stopPropagation()}
-                      className="link-editorial text-bone"
-                    >
-                      Privacy Policy
-                    </Link>{' '}
-                    and consent to VEYRA STUDIO storing my details to manage my account.
-                  </span>
-                </label>
-              )}
-
-              {mode === 'reset' && !recoveryReady && (
-                <p className="text-xs leading-relaxed text-amber-200">
-                  Open the password reset link from your email to set a new password.
-                </p>
-              )}
-
-              {error && (
-                <p role="alert" className="text-sm text-rose-300">
-                  {error}
-                </p>
-              )}
-              {notice && (
-                <p role="status" className="text-sm text-emerald-300">
-                  {notice}
-                </p>
-              )}
-
-              <button
-                type="submit"
-                className="btn-primary w-full"
-                disabled={busy || !configured || (mode === 'reset' && !recoveryReady)}
-              >
-                {submitLabel}
-              </button>
-            </form>
-
-            {mode === 'signin' && (
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => switchMode('forgot')}
-                  className="link-editorial text-xs text-ash transition-colors duration-180 hover:text-bone"
-                >
-                  Forgot password?
-                </button>
-                <button
-                  type="button"
-                  onClick={() => switchMode('signup')}
-                  className="link-editorial text-xs text-bone"
-                >
-                  Create account
-                </button>
-              </div>
-            )}
-            {mode === 'signup' && (
-              <button
-                type="button"
-                onClick={() => switchMode('signin')}
-                className="link-editorial mt-5 text-xs text-ash transition-colors duration-180 hover:text-bone"
-              >
-                Already have an account? Sign in
-              </button>
-            )}
-            {(mode === 'forgot' || mode === 'reset') && (
-              <button
-                type="button"
-                onClick={() => switchMode('signin')}
-                className="link-editorial mt-5 text-xs text-ash transition-colors duration-180 hover:text-bone"
-              >
-                Back to sign in
-              </button>
-            )}
-
-            {googleEnabled && configured && (mode === 'signin' || mode === 'signup') && (
-              <div className="mt-7">
-                <div className="flex items-center gap-3 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-mercury-500">
-                  <span className="h-px flex-1 bg-[color:var(--line)]" />
-                  <span>or</span>
-                  <span className="h-px flex-1 bg-[color:var(--line)]" />
-                </div>
-                <button
-                  type="button"
-                  onClick={() => void signInWithGoogle()}
-                  className="btn-secondary mt-4 w-full"
-                  disabled={busy}
-                >
-                  Continue with Google
-                </button>
-              </div>
-            )}
-
-            <p className="mt-8 border-t border-[color:var(--line)] pt-6 text-xs leading-relaxed text-mercury-500">
-              New accounts start with standard access. Studio and client workspace permissions are assigned by the
-              studio after review.
-            </p>
-          </div>
-        </motion.div>
-      </section>
+              <p className={styles.finePrint}>
+                New accounts start with standard access. Studio and client workspace permissions are assigned by the
+                studio after review. Protected by Supabase authentication.
+              </p>
+            </div>
+          </motion.div>
+        </section>
+      </div>
     </main>
   );
 }
