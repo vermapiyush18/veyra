@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
-import { hearthFontVariables } from '@/app/hearth-fonts';
 import { ClientHeader } from '@/components/client/ClientHeader';
 import { getSettings } from '@/lib/data/public';
 import { publicMediaUrl } from '@/lib/media';
-
 import { AtmosphericBackground } from '@/components/hearth/atmosphere';
 import '@/components/hearth/atmosphere/atmospheric.css';
 
@@ -16,7 +14,7 @@ export const metadata: Metadata = {
 export default async function ClientLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings();
   return (
-    <div className={`hearth ${hearthFontVariables} relative min-h-screen`}>
+    <div className="hearth relative min-h-screen">
       <AtmosphericBackground variant="page" fixed />
       <div className="relative z-[1]">
         <ClientHeader

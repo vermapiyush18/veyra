@@ -27,7 +27,8 @@ export function SiteFooter({ settings, services = [] }: { settings: SiteSettings
   ].filter((item): item is { label: string; href: string } => Boolean(item.href));
 
   return (
-    <footer className="border-t border-hearth-line bg-hearth-paper">
+    <footer className="relative overflow-hidden border-t border-hearth-line bg-[#050808]">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_80%_0%,rgba(32,184,154,0.1),transparent_60%),radial-gradient(ellipse_40%_50%_at_10%_100%,rgba(130,221,240,0.06),transparent_60%)]" aria-hidden />
       <div className="h-shell grid gap-10 border-b border-hearth-line py-16 md:py-20 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-6">
           <h2 className="h-display-md max-w-xl">Let&apos;s shape something worth building.</h2>

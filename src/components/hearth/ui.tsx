@@ -39,6 +39,7 @@ export function PageHeader({
   crumbs,
   children,
   aside,
+  visual,
   className,
 }: {
   title: React.ReactNode;
@@ -46,26 +47,38 @@ export function PageHeader({
   crumbs?: Crumb[];
   children?: React.ReactNode;
   aside?: React.ReactNode;
+  visual?: React.ReactNode;
   className?: string;
 }) {
   return (
     <header className={cn('relative overflow-hidden border-b border-hearth-line', className)}>
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_10%_20%,rgba(118,85,139,0.14),transparent_58%),radial-gradient(ellipse_45%_55%_at_85%_25%,rgba(49,91,89,0.12),transparent_55%),radial-gradient(ellipse_35%_45%_at_70%_80%,rgba(180,123,145,0.1),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_10%_20%,rgba(32,184,154,0.14),transparent_58%),radial-gradient(ellipse_45%_55%_at_85%_25%,rgba(130,221,240,0.10),transparent_55%),radial-gradient(ellipse_35%_45%_at_70%_80%,rgba(214,198,163,0.10),transparent_60%)]"
         aria-hidden
       />
+      <div className="pointer-events-none absolute inset-0 opacity-[0.35]" aria-hidden style={{backgroundImage:'linear-gradient(rgba(214,198,163,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(214,198,163,0.05) 1px, transparent 1px)', backgroundSize:'88px 88px'}} />
       {crumbs && <JsonLd data={breadcrumbList(crumbs)} />}
-      <div className="h-shell pb-14 pt-8 md:pb-20 md:pt-12">
+      <div className="h-shell relative pb-10 pt-8 md:pb-16 md:pt-12">
         {crumbs && <Breadcrumbs items={crumbs} />}
-        <div className={cn('mt-8 grid gap-8', aside ? 'lg:grid-cols-[1.4fr_0.6fr] lg:items-end lg:gap-14' : undefined)}>
-          <div>
+        <div className={cn('mt-8 grid items-end gap-8', (aside || visual) ? 'lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10' : undefined)}>
+          <div className="relative z-[2]">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="inline-block h-px w-8 bg-[var(--h-clay)]" aria-hidden />
+              <span className="h-label">Veyra Studio</span>
+            </div>
             <h1 className="h-display-lg max-w-4xl">{title}</h1>
             {lede && <p className="h-lede mt-6">{lede}</p>}
             {children}
           </div>
-          {aside}
+          {(visual || aside) && (
+            <div className="relative min-w-0">
+              {visual ? <div className="relative">{visual}</div> : aside}
+            </div>
+          )}
         </div>
+        {aside && visual ? <div className="mt-8">{aside}</div> : null}
       </div>
+      <div className="h-glow-line" aria-hidden />
     </header>
   );
 }

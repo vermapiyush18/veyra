@@ -42,8 +42,8 @@ export function HearthLogo({
     <span className={cn('inline-flex items-center gap-2.5', className)}>
       <HearthMark />
       <span className="flex flex-col leading-none">
-        <span className="font-hearth-display text-[1.12rem] leading-none text-hearth-ink">Veyra</span>
-        <span className="mt-1 text-[0.68rem] font-medium leading-none text-hearth-muted">Studio</span>
+        <span className="font-hearth-display text-[0.86rem] font-medium uppercase leading-none tracking-[0.32em] text-hearth-ink">Veyra</span>
+        <span className="mt-1 font-hearth-mono text-[0.54rem] uppercase leading-none tracking-[0.22em] text-hearth-muted">Studio</span>
       </span>
     </span>
   );

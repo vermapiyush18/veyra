@@ -1,5 +1,4 @@
 import type { Viewport } from 'next';
-import { hearthFontVariables } from '@/app/hearth-fonts';
 import { SiteFooter } from '@/components/hearth/SiteFooter';
 import { SiteHeader } from '@/components/hearth/SiteHeader';
 import { AtmosphericBackground } from '@/components/hearth/atmosphere';
@@ -11,7 +10,7 @@ import { getPublishedServices, getSettings } from '@/lib/data/public';
 export const revalidate = 300;
 
 export const viewport: Viewport = {
-  themeColor: '#101116',
+  themeColor: '#050808',
   colorScheme: 'dark',
 };
 
@@ -19,7 +18,7 @@ export default async function PagesLayout({ children }: { children: React.ReactN
   const [settings, services] = await Promise.all([getSettings(), getPublishedServices()]);
 
   return (
-    <div className={`hearth ${hearthFontVariables} relative flex min-h-screen flex-col`}>
+    <div className="hearth relative flex min-h-screen flex-col">
       <AtmosphericBackground variant="page" fixed />
       <a href="#main-content" className="h-skip">
         Skip to content

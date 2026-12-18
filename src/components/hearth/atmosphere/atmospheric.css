@@ -18,52 +18,27 @@
 }
 
 /* Base radial lighting */
-.ha-base {
-  position: absolute;
-  inset: 0;
-}
-
-.ha-glow {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(1px);
-  transform: translateZ(0);
-}
-
-/* Upper-left: muted emerald/teal */
+.ha-base { position: absolute; inset: 0; }
+.ha-glow { position: absolute; border-radius: 50%; filter: blur(1px); transform: translateZ(0); }
+/* Upper-left: emerald (welcome/login) */
 .ha-glow-a {
-  top: -8%;
-  left: -6%;
-  width: 58%;
-  height: 52%;
-  background: radial-gradient(ellipse at 40% 40%, rgba(49, 91, 89, 0.42) 0%, rgba(49, 91, 89, 0.16) 28%, rgba(49, 91, 89, 0) 68%);
+  top: -8%; left: -6%; width: 58%; height: 52%;
+  background: radial-gradient(ellipse at 40% 40%, rgba(32, 184, 154, 0.28) 0%, rgba(32, 184, 154, 0.1) 28%, rgba(32, 184, 154, 0) 68%);
 }
-
-/* Right side: violet to rose */
+/* Right side: ice to champagne */
 .ha-glow-b {
-  top: 8%;
-  right: -8%;
-  width: 50%;
-  height: 72%;
-  background: radial-gradient(ellipse at 60% 45%, rgba(118, 85, 139, 0.3) 0%, rgba(180, 123, 145, 0.16) 34%, rgba(118, 85, 139, 0) 70%);
+  top: 8%; right: -8%; width: 50%; height: 72%;
+  background: radial-gradient(ellipse at 60% 45%, rgba(130, 221, 240, 0.16) 0%, rgba(214, 198, 163, 0.12) 34%, rgba(130, 221, 240, 0) 70%);
 }
-
-/* Lower-left: ice blue into violet */
+/* Lower-left: deep teal */
 .ha-glow-c {
-  bottom: -12%;
-  left: 5%;
-  width: 55%;
-  height: 55%;
-  background: radial-gradient(ellipse at 40% 70%, rgba(140, 164, 189, 0.2) 0%, rgba(118, 85, 139, 0.14) 32%, rgba(49, 91, 89, 0.08) 52%, transparent 74%);
+  bottom: -12%; left: 5%; width: 55%; height: 55%;
+  background: radial-gradient(ellipse at 40% 70%, rgba(130, 221, 240, 0.12) 0%, rgba(32, 184, 154, 0.1) 32%, rgba(32, 184, 154, 0.04) 52%, transparent 74%);
 }
-
-/* Lower-center: subtle emerald/blue lift */
+/* Lower-center: champagne lift */
 .ha-glow-d {
-  bottom: -5%;
-  left: 30%;
-  width: 45%;
-  height: 40%;
-  background: radial-gradient(ellipse at 50% 60%, rgba(49, 91, 89, 0.18) 0%, rgba(140, 188, 196, 0.08) 36%, transparent 72%);
+  bottom: -5%; left: 30%; width: 45%; height: 40%;
+  background: radial-gradient(ellipse at 50% 60%, rgba(214, 198, 163, 0.1) 0%, rgba(32, 184, 154, 0.06) 36%, transparent 72%);
 }
 
 /* SVG layers */
