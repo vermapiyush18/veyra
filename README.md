@@ -2,6 +2,13 @@
 
 Premium creative technology studio website and Supabase-powered CMS. Built with Next.js 15 App Router, TypeScript, Tailwind CSS, Framer Motion, GSAP ScrollTrigger and React Three Fiber.
 
+## Repository guides
+
+- [Contributing](CONTRIBUTING.md) — setup, scope rules, and verification gates
+- [Security policy](SECURITY.md) — how to report vulnerabilities privately
+- [Code of conduct](CODE_OF_CONDUCT.md) — community standards
+- [License](LICENSE) — proprietary, all rights reserved
+
 ## 1. Architecture
 
 ```

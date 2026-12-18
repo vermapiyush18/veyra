@@ -7,7 +7,7 @@ try {
   supabaseOrigin = '';
 }
 
-const connectSources = ["'self'", ...(supabaseOrigin ? [supabaseOrigin] : [])];
+const connectSources = ["'self'", 'blob:', 'data:', ...(supabaseOrigin ? [supabaseOrigin] : [])];
 const imageSources = ["'self'", 'data:', 'blob:', ...(supabaseOrigin ? [supabaseOrigin] : [])];
 const remotePatterns = supabaseOrigin
   ? (() => {

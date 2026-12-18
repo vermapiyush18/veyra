@@ -1,0 +1,131 @@
+/* ============================================================
+   Nocturne Spectrum — Procedural Atmospheric Background System
+   Scoped to .hearth. Pure CSS/SVG, no images.
+   ============================================================ */
+
+.ha-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #101116;
+  isolation: isolate;
+}
+
+.ha-atmosphere.ha-fixed {
+  position: fixed;
+}
+
+/* Base radial lighting */
+.ha-base { position: absolute; inset: 0; }
+.ha-glow { position: absolute; border-radius: 50%; filter: blur(1px); transform: translateZ(0); }
+/* Upper-left: emerald (welcome/login) */
+.ha-glow-a {
+  top: -8%; left: -6%; width: 58%; height: 52%;
+  background: radial-gradient(ellipse at 40% 40%, rgba(32, 184, 154, 0.28) 0%, rgba(32, 184, 154, 0.1) 28%, rgba(32, 184, 154, 0) 68%);
+}
+/* Right side: ice to champagne */
+.ha-glow-b {
+  top: 8%; right: -8%; width: 50%; height: 72%;
+  background: radial-gradient(ellipse at 60% 45%, rgba(130, 221, 240, 0.16) 0%, rgba(214, 198, 163, 0.12) 34%, rgba(130, 221, 240, 0) 70%);
+}
+/* Lower-left: deep teal */
+.ha-glow-c {
+  bottom: -12%; left: 5%; width: 55%; height: 55%;
+  background: radial-gradient(ellipse at 40% 70%, rgba(130, 221, 240, 0.12) 0%, rgba(32, 184, 154, 0.1) 32%, rgba(32, 184, 154, 0.04) 52%, transparent 74%);
+}
+/* Lower-center: champagne lift */
+.ha-glow-d {
+  bottom: -5%; left: 30%; width: 45%; height: 40%;
+  background: radial-gradient(ellipse at 50% 60%, rgba(214, 198, 163, 0.1) 0%, rgba(32, 184, 154, 0.06) 36%, transparent 72%);
+}
+
+/* SVG layers */
+.ha-waves,
+.ha-orbits {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ha-waves {
+  opacity: 1;
+}
+
+.ha-orbits {
+  opacity: 0.95;
+  mix-blend-mode: screen;
+}
+
+/* Vignette keeps content readable */
+.ha-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, rgba(16, 17, 22, 0) 0%, rgba(16, 17, 22, 0.28) 100%),
+    linear-gradient(180deg, rgba(16, 17, 22, 0.12) 0%, rgba(16, 17, 22, 0) 22%, rgba(16, 17, 22, 0) 65%, rgba(16, 17, 22, 0.55) 100%);
+}
+
+/* Fine grain */
+.ha-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+}
+
+/* Variant tuning */
+.ha-atmosphere-page .ha-glow-a { opacity: 0.75; }
+.ha-atmosphere-page .ha-glow-b { opacity: 0.65; }
+.ha-atmosphere-page .ha-glow-c { opacity: 0.7; }
+.ha-atmosphere-page .ha-waves { opacity: 0.85; }
+
+.ha-atmosphere-hero .ha-glow-a { opacity: 1; }
+.ha-atmosphere-hero .ha-glow-b { opacity: 1; }
+.ha-atmosphere-hero .ha-glow-c { opacity: 0.95; }
+.ha-atmosphere-hero .ha-glow-d { opacity: 1; }
+
+/* Gentle motion: only for hero, only when motion is allowed */
+@keyframes ha-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(2%, 1.5%, 0) scale(1.03); }
+}
+@keyframes ha-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-2%, 2%, 0) scale(1.02); }
+}
+@keyframes ha-drift-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(1.5%, -1.5%, 0) scale(1.04); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ha-atmosphere-hero .ha-glow-a {
+    animation: ha-drift-a 26s ease-in-out infinite;
+  }
+  .ha-atmosphere-hero .ha-glow-b {
+    animation: ha-drift-b 30s ease-in-out infinite;
+  }
+  .ha-atmosphere-hero .ha-glow-c {
+    animation: ha-drift-c 34s ease-in-out infinite;
+  }
+}
+
+/* Ensure content sits above */
+.hearth .ha-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobile: soften so text stays primary */
+@media (max-width: 768px) {
+  .ha-orbits { opacity: 0.55; }
+  .ha-waves { opacity: 0.72; }
+  .ha-glow-a { width: 75%; height: 45%; }
+  .ha-glow-b { width: 70%; right: -20%; }
+  .ha-glow-c { width: 75%; left: -10%; }
+}

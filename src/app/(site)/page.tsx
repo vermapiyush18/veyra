@@ -125,16 +125,44 @@ export default async function HomePage() {
     settings.social_x,
   ].filter((value): value is string => Boolean(value));
 
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: settings.studio_name,
-    description: settings.description,
-    url: SITE_URL,
-    ...(settings.email ? { email: settings.email } : {}),
-    ...(settings.phone ? { telephone: settings.phone } : {}),
-    ...(socialProfiles.length ? { sameAs: socialProfiles } : {}),
-  };
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: settings.studio_name || 'Veyra',
+      alternateName: ['Veyra Studio', 'Veyra'],
+      description: settings.description,
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon.svg`,
+      image: `${SITE_URL}/og-veyra.png`,
+      ...(settings.email ? { email: settings.email } : {}),
+      ...(settings.phone ? { telephone: settings.phone } : {}),
+      ...(socialProfiles.length ? { sameAs: socialProfiles } : {}),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: settings.studio_name || 'Veyra',
+      alternateName: 'Veyra',
+      url: SITE_URL,
+      description: settings.seo_description || settings.description,
+      inLanguage: 'en-IN',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}/#webpage`,
+      url: SITE_URL,
+      name: settings.seo_title || `${settings.studio_name || 'Veyra'} — Creative digital studio`,
+      description: settings.seo_description || settings.description,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${SITE_URL}/#organization` },
+      inLanguage: 'en-IN',
+    },
+  ];
 
   return (
     <div className={styles.home}>

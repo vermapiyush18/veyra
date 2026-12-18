@@ -1,0 +1,28 @@
+# Veyra
+
+> Veyra (Veyra Studio) is a creative digital studio that designs and builds high-performance websites, digital products, and brand experiences.
+
+- Website: https://veyra.co.in
+- Primary brand name: Veyra
+- Full name: Veyra Studio
+- Location: India
+- Language: English
+
+## Core pages
+- Home: https://veyra.co.in/
+- About Veyra: https://veyra.co.in/about
+- Services: https://veyra.co.in/services
+- Projects: https://veyra.co.in/projects
+- Process: https://veyra.co.in/process
+- Team: https://veyra.co.in/team
+- Blog / Insights: https://veyra.co.in/blog
+- Contact: https://veyra.co.in/contact
+
+## What Veyra does
+- Brand and website design
+- Web development (Next.js / modern web)
+- Digital product design
+- Performance, SEO, and conversion-focused experiences
+
+## Contact
+- Contact page: https://veyra.co.in/contact

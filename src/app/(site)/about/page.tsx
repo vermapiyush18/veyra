@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/Button';
 import { EmptyState, PageIntro, SectionHeading, Tag } from '@/components/ui/SectionHeading';
 import { getSettings, getTeamMembers } from '@/lib/data/public';
 import { ABOUT_VALUES, CAPABILITIES } from '@/lib/defaults';
-import { createMetadata } from '@/lib/seo';
+import { SITE_URL } from '@/lib/env';
+import { createMetadata, jsonLd } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,8 +22,20 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AboutPage() {
   const [settings, team] = await Promise.all([getSettings(), getTeamMembers()]);
 
+  const aboutSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'About Veyra',
+    url: `${SITE_URL}/about`,
+    description: settings.description,
+    isPartOf: { '@type': 'WebSite', name: settings.studio_name || 'Veyra', url: SITE_URL },
+    about: { '@type': 'Organization', name: settings.studio_name || 'Veyra' },
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(aboutSchema) }} />
+
       <PageIntro
         eyebrow="01 / The studio"
         title={<>A studio shaped by <span className="editorial-emphasis">clarity</span> and craft.</>}
