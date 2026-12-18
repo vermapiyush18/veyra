@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Environment, Float, MeshDistortMaterial } from '@react-three/drei';
+import { Float, MeshDistortMaterial } from '@react-three/drei';
 import * as THREE from 'three';
 
 type ShapeKind = 'diamond' | 'knot' | 'icosa' | 'octa' | 'ring' | 'shard' | 'orb';
@@ -196,7 +196,6 @@ function SceneContents({ shapes, reduced }: { shapes: ShapeKind[]; reduced: bool
       <pointLight position={[0, -3, 4]} intensity={10} color={EMERALD} />
       <spotLight position={[3, 6, 4]} angle={0.4} penumbra={1} intensity={14} color={CHAMPAGNE} />
       {!reduced ? items : items.slice(0, Math.max(2, Math.ceil(items.length / 2)))}
-      <Environment preset="city" environmentIntensity={0.55} />
     </group>
   );
 }
