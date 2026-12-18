@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { CtaBand, PageHeader } from '@/components/hearth/ui';
+import { ChamberScene } from '@/components/visuals/ChamberScene';
 import { JsonLd } from '@/components/hearth/JsonLd';
 import { ProjectFilters } from '@/components/projects/ProjectFilters';
 import { getProjectCategories, getPublishedProjects, getSettings, getTechnologies } from '@/lib/data/public';
@@ -46,6 +47,7 @@ export default async function ProjectsPage() {
         crumbs={crumbs}
         title="Work built around real problems."
         lede="Every published case study explains the brief, the decisions made and what happened after launch."
+        visual={<ChamberScene variant="hero" shapes={['icosa','diamond','ring','shard','orb']} className="min-h-[300px] md:min-h-[420px]" />}
       >
         <p className="h-small mt-5 max-w-2xl">{settings.tagline}</p>
       </PageHeader>

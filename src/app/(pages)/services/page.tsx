@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { JsonLd } from '@/components/hearth/JsonLd';
 import { CtaBand, EmptyState, PageHeader } from '@/components/hearth/ui';
+import { ChamberScene } from '@/components/visuals/ChamberScene';
 import { ServiceIcon } from '@/components/ui/ServiceIcon';
 import { getPublishedServices, getSettings } from '@/lib/data/public';
 import { isSupabaseConfigured } from '@/lib/env';
@@ -52,6 +53,7 @@ export default async function ServicesPage() {
         ]}
         title="Services shaped around the problem."
         lede="A clear view of the studio's service areas, from first strategy session through to production support."
+        visual={<ChamberScene variant="hero" shapes={['knot','diamond','orb','ring']} className="min-h-[300px] md:min-h-[420px]" />}
       >
         <p className="h-small mt-5 max-w-2xl">
           {configured

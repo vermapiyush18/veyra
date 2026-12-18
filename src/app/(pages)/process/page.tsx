@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { JsonLd } from '@/components/hearth/JsonLd';
 import { CtaBand, PageHeader } from '@/components/hearth/ui';
+import { ChamberScene } from '@/components/visuals/ChamberScene';
 import { getSettings } from '@/lib/data/public';
 import { PROCESS_STEPS } from '@/lib/defaults';
 import { absoluteUrl } from '@/lib/hearth-seo';
@@ -44,6 +45,7 @@ export default async function ProcessPage() {
         ]}
         title="From first question to working product."
         lede="Seven stages, clear decision points and no mystery about what happens next. This is how the studio moves from an idea to something people can use."
+        visual={<ChamberScene variant="hero" shapes={['ring','diamond','knot','shard']} className="min-h-[280px] md:min-h-[400px]" />}
       >
         <ul className="mt-7 flex flex-wrap gap-2.5">
           <li className="h-tag px-3.5 py-2 text-sm">Seven stages</li>

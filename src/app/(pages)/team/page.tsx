@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { CtaBand, EmptyState, PageHeader } from '@/components/hearth/ui';
+import { ChamberScene } from '@/components/visuals/ChamberScene';
 import { TeamCards } from '@/components/hearth/TeamCards';
 import { getSettings, getTeamMembers } from '@/lib/data/public';
 import { createMetadata } from '@/lib/seo';
@@ -27,6 +28,7 @@ export default async function TeamPage() {
         ]}
         title="The people behind the work."
         lede={settings.description}
+        visual={<ChamberScene variant="hero" shapes={['diamond','orb','icosa','ring']} className="min-h-[280px] md:min-h-[400px]" />}
       >
         {team.length > 0 && (
           <p className="h-small mt-5 max-w-2xl">

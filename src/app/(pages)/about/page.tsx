@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { JsonLd } from '@/components/hearth/JsonLd';
 import { CtaBand, EmptyState, PageHeader } from '@/components/hearth/ui';
+import { ChamberScene } from '@/components/visuals/ChamberScene';
 import { getSettings, getTeamMembers } from '@/lib/data/public';
 import { ABOUT_VALUES, CAPABILITIES } from '@/lib/defaults';
 import { organizationSchema } from '@/lib/hearth-seo';
@@ -31,16 +32,18 @@ export default async function AboutPage() {
         ]}
         title="A studio shaped by clarity and craft."
         lede={settings.description}
+        visual={<ChamberScene variant="hero" shapes={['diamond','knot','orb','ring','icosa']} className="min-h-[320px] md:min-h-[440px]" />}
       >
         <p className="h-small mt-5 max-w-2xl">{settings.tagline}</p>
       </PageHeader>
 
       <section className="border-b border-hearth-line py-16 md:py-24">
-        <div className="h-shell grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+        <div className="h-shell grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:items-center">
           <h2 className="h-display-md max-w-xl">
             Strategy, design and engineering, kept in one conversation.
           </h2>
-          <div className="h-prose">
+          <div>
+            <div className="h-prose">
             <p>{settings.description}</p>
             <p>
               Every engagement starts with the real problem: the audience, the constraints and the decision the work
@@ -51,6 +54,10 @@ export default async function AboutPage() {
               We keep the team involved in the details, document the decisions that matter and hand over work that the
               people using it can understand and maintain.
             </p>
+            </div>
+            <div className="mt-8 overflow-hidden rounded-[2px] border border-hearth-line bg-[#070b0b]">
+              <ChamberScene variant="panel" shapes={['octa','diamond','ring','shard']} className="min-h-[260px]" />
+            </div>
           </div>
         </div>
       </section>

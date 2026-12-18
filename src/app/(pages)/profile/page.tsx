@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowRight, KeyRound, UserRound } from 'lucide-react';
 import { PageHeader } from '@/components/hearth/ui';
+import { ChamberScene } from '@/components/visuals/ChamberScene';
 import { getSettings } from '@/lib/data/public';
 import { profileInitials, resolveProfileName } from '@/lib/profile';
 import { createMetadata } from '@/lib/seo';
@@ -45,6 +46,7 @@ export default async function ProfilePage() {
         ]}
         title="Your profile."
         lede="Your VEYRA STUDIO identity and access level. Workspace tools appear in the profile menu only when your role permits them."
+        visual={<ChamberScene variant="panel" shapes={['diamond','knot','orb']} className="min-h-[220px] md:min-h-[300px]" />}
       />
 
       <section className="py-16 md:py-24">

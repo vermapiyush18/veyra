@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { JsonLd } from '@/components/hearth/JsonLd';
 import { Media } from '@/components/hearth/Media';
 import { EmptyState, PageHeader } from '@/components/hearth/ui';
+import { ChamberScene } from '@/components/visuals/ChamberScene';
 import { getBlogCategories, getPublishedPosts, getSettings } from '@/lib/data/public';
 import { itemListSchema } from '@/lib/hearth-seo';
 import { publicMediaUrl } from '@/lib/media';
@@ -63,6 +64,7 @@ export default async function InsightsPage({ searchParams }: PageProps) {
         ]}
         title="Notes from the workbench."
         lede="Published thinking on design decisions, engineering choices and the products we build."
+        visual={<ChamberScene variant="hero" shapes={['diamond','ring','orb','icosa']} className="min-h-[280px] md:min-h-[400px]" />}
       >
         <p className="h-small mt-5 max-w-2xl">
           {enabled

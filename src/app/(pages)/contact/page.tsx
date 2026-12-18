@@ -5,6 +5,7 @@ import { ContactForm } from '@/components/contact/ContactForm';
 import { ContactMethods } from '@/components/contact/ContactMethods';
 import { JsonLd } from '@/components/hearth/JsonLd';
 import { FaqSection, PageHeader } from '@/components/hearth/ui';
+import { ChamberScene } from '@/components/visuals/ChamberScene';
 import { getPublishedServices, getSettings } from '@/lib/data/public';
 import { organizationSchema } from '@/lib/hearth-seo';
 import { resolveInitialInquiryService } from '@/lib/inquiry-services';
@@ -70,6 +71,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         ]}
         title="Start with a clear conversation."
         lede={settings.description}
+        visual={<ChamberScene variant="panel" shapes={['orb','diamond','ring']} className="min-h-[260px] md:min-h-[360px]" />}
       >
         <p className="h-small mt-5">Project inquiries and consultation requests</p>
       </PageHeader>
