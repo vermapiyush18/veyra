@@ -262,6 +262,39 @@
 .h-footer-link:hover { color: var(--h-ink); }
 .h-meta { font-family: var(--h-font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--h-muted-2); }
 
+/* Icon button / mobile menu sheet / popover */
+.h-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  border: 1px solid var(--h-line-strong); border-radius: 2px;
+  background: rgba(241,236,226,0.02); color: var(--h-ink);
+  transition: background-color 180ms var(--h-ease), border-color 180ms var(--h-ease), color 180ms var(--h-ease), transform 180ms var(--h-ease);
+}
+.h-icon-btn:hover { background: rgba(32,184,154,0.08); border-color: rgba(32,184,154,0.35); color: var(--h-champagne-bright); }
+.h-icon-btn:active { transform: scale(0.98); }
+.h-icon-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.h-sheet {
+  background: rgba(5,8,8,0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.h-pop {
+  background: rgba(11,17,17,0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.h-chip {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(214,198,163,.16); border-radius: 0;
+  background: rgba(214,198,163,.03); color: var(--h-muted);
+  font-family: var(--h-font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+  transition: color 160ms var(--h-ease), border-color 160ms var(--h-ease), background-color 160ms var(--h-ease);
+}
+.h-chip:hover { color: var(--h-ink); border-color: rgba(32,184,154,.3); background: rgba(32,184,154,.06); }
+.h-chip[aria-current='page'] { color: var(--h-ink); border-color: rgba(32,184,154,.42); background: rgba(32,184,154,.1); }
+.h-message { border: 1px solid var(--h-line); background: rgba(20,28,28,.6); }
+.h-message-warn { border-color: rgba(214,198,163,.24); background: rgba(214,198,163,.06); color: #e6dcc8; }
+
 /* ---------- Motion ---------- */
 .h-reveal { }
 @media (prefers-reduced-motion: no-preference) {

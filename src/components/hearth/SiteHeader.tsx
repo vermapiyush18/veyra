@@ -240,16 +240,12 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
             {settings.announcement_text}
           </div>
         )}
-        <div className="h-shell flex h-[72px] items-center justify-between gap-6">
-          <div className="hidden items-center gap-2 font-hearth-mono text-[0.58rem] uppercase tracking-[0.2em] text-hearth-muted-2 lg:flex" aria-hidden>
-            <span className="inline-block h-[5px] w-[5px] rounded-full bg-[var(--h-clay)] shadow-[0_0_10px_rgba(32,184,154,0.8)]" />
-            The studio gateway
-          </div>
+        <div className="h-shell flex h-[72px] items-center justify-between gap-4">
           <Link href="/" aria-label={`${settings.studio_name} home`} className="shrink-0 text-hearth-ink transition-colors duration-200 hover:text-[var(--h-champagne-bright)]">
             <HearthLogo studioName={settings.studio_name} customLogo={customLogo} />
           </Link>
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
+          <nav aria-label="Main navigation" className="hidden min-w-0 items-center gap-1 lg:flex">
             {NAV_LINKS.map((link) => {
               const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
               return (
@@ -257,35 +253,46 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
                   key={link.href}
                   href={link.href}
                   aria-current={active ? 'page' : undefined}
-                  className="h-nav-link"
+                  className={cn(
+                    'inline-flex min-h-[44px] items-center px-3 font-hearth-mono text-[0.67rem] font-medium uppercase tracking-[0.16em] transition-colors duration-180',
+                    active ? 'text-hearth-ink' : 'text-hearth-muted hover:text-hearth-ink',
+                  )}
                 >
-                  {link.label}
+                  <span className="relative">
+                    {link.label}
+                    {active && <span className="absolute -bottom-2 left-0 right-0 h-px bg-[linear-gradient(90deg,var(--h-clay),rgba(214,198,163,.35))]" aria-hidden />}
+                  </span>
                 </Link>
               );
             })}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2.5">
+            <div className="hidden items-center gap-2 font-hearth-mono text-[0.58rem] uppercase tracking-[0.2em] text-hearth-muted-2 xl:flex" aria-hidden>
+              <span className="inline-block h-[5px] w-[5px] rounded-full bg-[var(--h-clay)] shadow-[0_0_10px_rgba(32,184,154,0.8)]" />
+              Studio
+            </div>
             {!profile && (
-              <Link href="/login" className="h-btn h-btn-ghost h-btn-sm hidden xl:inline-flex">
+              <Link href="/login" className="hidden min-h-[44px] items-center px-3 font-hearth-mono text-[0.67rem] font-medium uppercase tracking-[0.14em] text-hearth-muted transition-colors duration-180 hover:text-hearth-ink lg:inline-flex">
                 Sign in
               </Link>
             )}
-            {profile && profileMenu}
-            <Link href="/contact" className="h-btn h-btn-primary h-btn-sm hidden sm:inline-flex">
+            {profile && <div className="hidden lg:block">{profileMenu}</div>}
+            <Link href="/contact" className="hidden min-h-[42px] items-center gap-2 border border-[rgba(98,224,198,0.42)] bg-[linear-gradient(180deg,rgba(32,184,154,0.22),rgba(32,184,154,0.1))] px-4 font-hearth-mono text-[0.67rem] font-medium uppercase tracking-[0.12em] text-[#eafffa] transition-all duration-180 hover:border-[rgba(98,224,198,0.68)] hover:shadow-[0_0_24px_rgba(32,184,154,.1)] lg:inline-flex">
               Start a project
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
             <button
               type="button"
-              className="h-icon-btn h-11 w-11 lg:hidden"
+              className="inline-flex h-11 min-w-[44px] items-center gap-2 border border-hearth-line-strong bg-[rgba(241,236,226,0.02)] px-3 font-hearth-mono text-[0.64rem] font-medium uppercase tracking-[0.14em] text-hearth-ink transition-colors duration-180 hover:border-[rgba(32,184,154,0.35)] hover:bg-[rgba(32,184,154,0.08)] lg:hidden"
               ref={toggleRef}
               onClick={() => (open ? closeMenu() : setOpen(true))}
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
             >
-              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {open ? <X className="h-4 w-4" aria-hidden /> : <Menu className="h-4 w-4" aria-hidden />}
+              <span>{open ? 'Close' : 'Menu'}</span>
             </button>
           </div>
         </div>
