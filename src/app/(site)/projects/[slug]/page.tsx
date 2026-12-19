@@ -118,7 +118,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <div className="shell relative min-w-0">
           <Reveal>
             <nav aria-label="Breadcrumb" className="mb-9 flex flex-wrap items-center gap-2 text-xs text-ash">
-              <Link href="/" className="transition-colors hover:text-bone">Home</Link>
+              <Link href="/welcome" className="transition-colors hover:text-bone">Home</Link>
               <span aria-hidden>/</span>
               <Link href="/projects" className="transition-colors hover:text-bone">Projects</Link>
               <span aria-hidden>/</span>

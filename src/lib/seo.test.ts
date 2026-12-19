@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 describe('SEO helpers', () => {
-  it('builds absolute canonical metadata and defers to app OG/Twitter image files by default', async () => {
+  it('builds absolute canonical metadata and branded OG/Twitter image by default', async () => {
     vi.resetModules();
     vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://veyra.example');
     vi.stubEnv('VERCEL_URL', '');
@@ -11,10 +11,18 @@ describe('SEO helpers', () => {
 
     expect(metadata.alternates?.canonical).toBe('https://veyra.example/projects');
     expect(metadata.openGraph?.url).toBe('https://veyra.example/projects');
-    // No custom image passed: Next.js file-convention opengraph-image/twitter-image is used.
-    expect(metadata.openGraph?.images).toBeUndefined();
+    expect(metadata.openGraph?.images).toEqual([
+      {
+        url: 'https://veyra.example/og-veyra.png',
+        secureUrl: 'https://veyra.example/og-veyra.png',
+        width: 1200,
+        height: 630,
+        alt: 'Veyra Studio by Jashan and Piyush — creative technology studio',
+        type: 'image/png',
+      },
+    ]);
     expect(metadata.twitter).toMatchObject({ card: 'summary_large_image' });
-    expect(metadata.twitter?.images).toBeUndefined();
+    expect(metadata.twitter?.images).toEqual(['https://veyra.example/og-veyra.png']);
     expect(jsonLd({ name: '</script><script>alert(1)</script>' })).not.toContain('<script>');
     vi.unstubAllEnvs();
   });

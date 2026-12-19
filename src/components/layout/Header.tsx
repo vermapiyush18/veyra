@@ -222,11 +222,11 @@ export function Header({ settings }: { settings: SiteSettings }) {
             </div>
             <div className="py-1">
               <Link
-                href="/"
+                href="/welcome"
                 role="menuitem"
                 className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-ash transition-colors duration-180 hover:bg-bone/[0.04] hover:text-bone"
               >
-                <Compass className="h-4 w-4" aria-hidden /> Explore website
+                <Compass className="h-4 w-4" aria-hidden /> Home
               </Link>
               {canAccessAdmin && (
                 <Link
@@ -284,7 +284,7 @@ export function Header({ settings }: { settings: SiteSettings }) {
           </div>
         )}
         <div className="shell flex h-[76px] items-center justify-between gap-6">
-          <Link href="/" aria-label={`${settings.studio_name} home`} className="group shrink-0">
+          <Link href="/welcome" aria-label={`${settings.studio_name} home`} className="group shrink-0">
             {brand}
           </Link>
 
@@ -376,7 +376,7 @@ export function Header({ settings }: { settings: SiteSettings }) {
             className="fixed inset-0 z-[60] flex flex-col bg-void lg:hidden"
           >
             <div className="shell flex h-[76px] shrink-0 items-center justify-between border-b border-[color:var(--line)]">
-              <Link href="/" onClick={closeMenu} aria-label={`${settings.studio_name} home`}>
+              <Link href="/welcome" onClick={closeMenu} aria-label={`${settings.studio_name} home`}>
                 {customLogo ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={customLogo} alt={settings.studio_name} className="h-9 max-w-[170px] object-contain object-left" />
@@ -434,7 +434,7 @@ export function Header({ settings }: { settings: SiteSettings }) {
                 {profile && (
                   <div className="grid gap-3">
                     <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-mercury-500">Signed in as {name}</p>
-                    <Link href="/" className="btn-secondary w-full">Explore website</Link>
+                    <Link href="/welcome" className="btn-secondary w-full">Home</Link>
                     {canAccessAdmin && <Link href="/admin" className="btn-secondary w-full">Admin dashboard</Link>}
                     <Link href="/profile" className="btn-secondary w-full">Profile</Link>
                     {isClient && <Link href="/client/conversations" className="btn-secondary w-full">Client workspace</Link>}

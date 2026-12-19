@@ -29,21 +29,16 @@ export function absoluteUrl(value: string): string {
 function resolveSocialImage(
   customImage: string | null | undefined,
   settings: SiteSettings,
-): { url: string; width: number; height: number; type: 'image/png' } | null {
+): { url: string; width: number; height: number; type: 'image/png' } {
   // Per-page custom image (project cover, blog cover, team avatar, etc.)
   const pageImage = customImage ? publicMediaUrl(customImage, 'site-assets') : null;
   if (pageImage) {
     return { url: absoluteUrl(pageImage), width: DEFAULT_OG_IMAGE_WIDTH, height: DEFAULT_OG_IMAGE_HEIGHT, type: 'image/png' };
   }
 
-  // Site-wide override from settings. If none, return null so Next.js
-  // file-convention default (src/app/opengraph-image.png) is used.
-  const siteImage = publicMediaUrl(settings.og_image_path || undefined, 'site-assets');
-  if (siteImage) {
-    return { url: absoluteUrl(siteImage), width: DEFAULT_OG_IMAGE_WIDTH, height: DEFAULT_OG_IMAGE_HEIGHT, type: 'image/png' };
-  }
-
-  return null;
+  // Site-wide override from settings, then the branded default.
+  const siteImage = publicMediaUrl(settings.og_image_path || undefined, 'site-assets') ?? DEFAULT_OG_IMAGE_PATH;
+  return { url: absoluteUrl(siteImage), width: DEFAULT_OG_IMAGE_WIDTH, height: DEFAULT_OG_IMAGE_HEIGHT, type: 'image/png' };
 }
 
 export function createMetadata(
@@ -122,26 +117,22 @@ export function createMetadata(
       url: canonical ?? `${SITE_URL}${path}`,
       siteName: brand || 'Veyra Studio',
       locale: 'en_IN',
-      ...(socialImage
-        ? {
-            images: [
-              {
-                url: socialImage.url,
-                secureUrl: socialImage.url,
-                width: socialImage.width,
-                height: socialImage.height,
-                alt: imageAlt,
-                type: socialImage.type,
-              },
-            ],
-          }
-        : {}),
+      images: [
+        {
+          url: socialImage.url,
+          secureUrl: socialImage.url,
+          width: socialImage.width,
+          height: socialImage.height,
+          alt: imageAlt,
+          type: socialImage.type,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      ...(socialImage ? { images: [socialImage.url] } : {}),
+      images: [socialImage.url],
     },
     other: {
       'apple-mobile-web-app-title': brand,

@@ -11,10 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
   return createMetadata(settings, {
     title: 'Welcome',
-    description: settings.description,
+    description: settings.seo_description || settings.description,
     path: '/welcome',
-    noIndex: true,
-    canonical: false,
   });
 }
 
@@ -25,8 +23,7 @@ type WelcomePageProps = {
 /**
  * THE ORIGIN ENGINE — standalone Welcome page.
  *
- * The public homepage is never mounted here. This page is an isolated
- * cinematic chamber; completion navigates through `/enter` into the real site.
+ * This is the canonical landing page. `/` redirects here.
  * Authentication is read from the Supabase session on every request: it only
  * decides which header actions appear and whether the gateway opens.
  */

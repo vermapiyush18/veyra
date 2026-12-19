@@ -11,7 +11,7 @@ type StaticPage = {
 };
 
 const STATIC_PAGES: StaticPage[] = [
-  { path: '/', changeFrequency: 'weekly', priority: 1 },
+  { path: '/welcome', changeFrequency: 'weekly', priority: 1 },
   { path: '/about', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/services', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/projects', changeFrequency: 'weekly', priority: 0.8 },
