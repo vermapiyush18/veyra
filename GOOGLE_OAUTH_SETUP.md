@@ -17,7 +17,7 @@
 
 ## Vercel/environment
 - Set `NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED=true` only after Supabase Google provider is fully configured.
-- Set `NEXT_PUBLIC_SITE_URL` to exact production HTTPS origin.
+- Ensure canonical site URL is hardcoded in `src/lib/env.ts` (`SITE_URL`) as the exact production HTTPS origin.
 
 ## Verification
 - With flag false/unconfigured: Google button hidden.

@@ -107,7 +107,7 @@ order by policyname;
 
 1. Create/verify Resend account and domain/sender as required by Resend.
 2. Generate API key in Resend dashboard (owner only); store securely in Vercel/Supabase env as appropriate, never in repo.
-3. Set env vars: `RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, `INQUIRY_FROM_EMAIL`, and ensure `NEXT_PUBLIC_SITE_URL` is correct production HTTPS origin.
+3. Set env vars: `RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, `INQUIRY_FROM_EMAIL`, and ensure `SITE_URL (hardcoded in src/lib/env.ts)` is correct production HTTPS origin.
 4. Redeploy/restart app after env changes.
 5. Submit a controlled test inquiry from approved test data; verify owner inbox receives notification and admin dashboard records inquiry.
 6. Verify failure handling: app should not expose secrets; email failures should be logged/handled safely per existing implementation.
@@ -124,7 +124,7 @@ order by policyname;
 ## 6. Vercel setup steps
 
 1. Import/connect repo in Vercel (owner account). Do not commit `.env.local` or secrets.
-2. Set environment variables (names only; values owner-supplied): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (server-only if required by existing server code), `RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, `INQUIRY_FROM_EMAIL`, `NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED`, and any existing required vars.
+2. Set environment variables (names only; values owner-supplied): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (server-only if required by existing server code), `RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, `INQUIRY_FROM_EMAIL`, `NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED`, and any existing required vars.
 3. Confirm build command `npm run build`, Node version compatible with project.
 4. Deploy preview, verify, then promote to production.
 5. Configure custom domain and HTTPS; verify canonical/OG/sitemap URLs use production origin.

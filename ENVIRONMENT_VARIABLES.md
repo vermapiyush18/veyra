@@ -8,7 +8,7 @@ Names only. No values are stored in this document.
 | --- | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL | Public by design; build-inlined. |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key | Public by design; never use service role here. |
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin | Exact HTTPS origin, no trailing slash; build-inlined. |
+| `SITE_URL (hardcoded in src/lib/env.ts)` | Canonical origin | Exact HTTPS origin, no trailing slash; build-inlined. |
 | `RESEND_API_KEY` | Owner notifications | Server-side only; optional. |
 | `INQUIRY_TO_EMAIL` | Notification recipient | Owner-controlled mailbox only. |
 | `INQUIRY_FROM_EMAIL` | Notification sender | Must be a verified Resend sender. |

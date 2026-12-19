@@ -83,7 +83,7 @@ Checklist status:
 - Send controlled test inquiry and confirm inbox delivery + admin record.
 
 ### D. Vercel / deployment
-- Set env vars (values owner-supplied): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (server-only if required), `RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, `INQUIRY_FROM_EMAIL`, `NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED`.
+- Set env vars (values owner-supplied): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (server-only if required), `RESEND_API_KEY`, `INQUIRY_TO_EMAIL`, `INQUIRY_FROM_EMAIL`, `NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED`.
 - Deploy preview, verify, promote production, configure domain/HTTPS.
 
 ### E. Live credentialed verification

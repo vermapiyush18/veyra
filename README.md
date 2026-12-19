@@ -124,7 +124,7 @@ Open `http://localhost:3000`. Without Supabase credentials the website renders w
  2. SQL Editor → run migrations `0001_initial.sql` through `0009_final_storage_and_conversation_hardening.sql` in order. After review, run `supabase/manual/owner-actions.sql` to add the `0010` column/check and minimum public `SELECT` grants. After separate review, run `0011_least_privilege_grants.sql` for least-privilege hardening. Confirm the target project before applying anything, and never reset or drop the database.
 3. Authentication → Providers → Email: disable public signups. Enable email confirmation if desired. Configure SMTP before using password reset.
 4. Authentication → URL Configuration → set Site URL to the exact production origin and allowlist `<ORIGIN>/auth/callback`, `<ORIGIN>/auth/callback?next=/admin/reset-password`, and `<ORIGIN>/auth/callback?next=/client/conversations` (plus narrowly scoped preview-origin equivalents if used). `<ORIGIN>/admin/reset-password` is the post-exchange destination, not the `redirectTo` value. Replace `<ORIGIN>` with the real Vercel or custom HTTPS origin; do not leave placeholders.
-5. Fill `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `NEXT_PUBLIC_SITE_URL` in `.env.local` and in Vercel. Never put `SUPABASE_SERVICE_ROLE_KEY` in a `NEXT_PUBLIC_` variable or in Vercel.
+5. Fill `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` in `.env.local` and in Vercel. Never put `SUPABASE_SERVICE_ROLE_KEY` in a `NEXT_PUBLIC_` variable or in Vercel.
 6. Optionally run the draft seed SQL and publish the services you actually offer.
 7. Set site details in `/admin/settings`. No email or WhatsApp number is invented by the application.
 
@@ -162,7 +162,6 @@ Set `RESEND_API_KEY`, `INQUIRY_TO_EMAIL` and `INQUIRY_FROM_EMAIL` in Vercel. `IN
 1. Push the repository to GitHub.
 2. Import into Vercel; framework preset Next.js, Node.js 22.
 3. Add the environment variables above (omit service-role/admin variables in Vercel — the bootstrap script is local only).
-4. Set `NEXT_PUBLIC_SITE_URL=https://your-app.vercel.app` (or a custom domain you own).
 5. Deploy. A provider subdomain such as `veyra-studio.vercel.app` may be used if available. No domain or paid plan is purchased here.
 6. The `.github/workflows/verify.yml` workflow uses SHA-pinned actions and a pinned runner; it runs `npm ci`, the full `npm run audit` gate and `npm run verify` on push/pull request. `.github/dependabot.yml` checks npm and GitHub Actions weekly. After changing site settings that affect metadata, redeploy so statically generated metadata is refreshed.
 
@@ -220,7 +219,7 @@ The single consolidated owner guide is `PROJECT_STATUS.md` section 14. Execute i
  1. Supabase: review and execute `supabase/manual/owner-actions.sql` in the intended project after the read-only preflight checks, then separately review `supabase/migrations/0011_least_privilege_grants.sql` for least-privilege hardening. Confirm the 11 public `SELECT` grants and RLS flags afterward. Do not reset, drop, repair, or push migrations.
 2. Access: verify `pv9896246@gmail.com` in `auth.users`/`public.profiles`; promote to `admin` with `full_name = 'Piyush Verma'` only with explicit approval. Keep public signup disabled.
 3. Resend: create/verify the sending domain, create an API key, set `RESEND_API_KEY`, `INQUIRY_TO_EMAIL` (owner-controlled recipient), and `INQUIRY_FROM_EMAIL` (verified sender) in Vercel. Real delivery is not claimed until an email is received.
-4. Vercel runtime variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`, plus the three Resend variables if notifications are enabled. Never deploy `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_URL`, `ADMIN_*`, or `CLIENT_*` variables.
+4. Vercel runtime variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, plus the three Resend variables if notifications are enabled. Never deploy `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_URL`, `ADMIN_*`, or `CLIENT_*` variables.
 5. Auth URLs: allowlist `<ORIGIN>/auth/callback`, `<ORIGIN>/auth/callback?next=/admin/reset-password`, and `<ORIGIN>/auth/callback?next=/client/conversations`.
 6. Verify with the browser checklist in `PROJECT_STATUS.md` section 14.7 using only owner-controlled test data.
  7. Deploy only after the database, access, email, legal/content, and live-verification gates pass.

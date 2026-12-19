@@ -493,7 +493,7 @@ Defects and gaps:
 | Empty meta description | Homepage HTML has no `<meta name="description">`; hosted `seo_description` and `description` are empty | Weak search snippets |
 | Generic home title | `<title>VEYRA STUDIO</title>`; hosted `seo_title` empty | Weak search result branding |
 | No OG image | `og_image_path` empty; no local OG asset or generated image route | Social shares lack a visual card |
-| Canonical/sitemap point to localhost locally | `NEXT_PUBLIC_SITE_URL` currently resolves to `http://localhost:3000` | Must be replaced with the production HTTPS origin before launch |
+| Canonical/sitemap URL | `SITE_URL` is hardcoded in `src/lib/env.ts` | Confirm it matches the production HTTPS origin before launch |
 | Unknown detail routes return 200 | `/blog/foo`, `/projects/foo`, `/services/foo`, `/team/foo` | Soft 404s; noindex mitigates but HTTP semantics are wrong |
 | `/welcome` is indexable | `<meta name="robots" content="index, follow">`; not in sitemap | Unnecessary indexable access page |
 | Public service copy references internal systems | “studio content system” and “Published service entry…” | Reads like backend copy, not client-facing copy |
@@ -730,7 +730,7 @@ These require owner approval, credentials, content, or external dashboards. They
 
 - [ ] Configure Resend API key, verified sender, and owner recipient in the deployment environment.
 - [ ] Send a controlled test inquiry and confirm owner delivery, attachment notification, and failure behavior.
-- [ ] Set `NEXT_PUBLIC_SITE_URL` to the production HTTPS origin in Vercel; redeploy after metadata changes.
+- [ ] Confirm `SITE_URL` in `src/lib/env.ts` is the production HTTPS origin; redeploy after metadata changes.
 - [ ] Add Supabase URL/anon key and Resend variables to Vercel; never add the service-role key.
 - [ ] Deploy and verify canonical URLs, sitemap, robots, OG metadata, security headers, auth redirects, and 404 statuses in production.
 - [ ] Confirm domain/HTTPS and run a production smoke test.

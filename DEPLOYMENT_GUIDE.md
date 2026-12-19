@@ -31,7 +31,7 @@ No deployment was performed from this workspace.
 2. Set Node.js to `22.x` explicitly.
 3. Add only runtime variables listed in `ENVIRONMENT_VARIABLES.md`.
 4. Redeploy after changing `NEXT_PUBLIC_*` values because they are build-inlined.
-5. Set `NEXT_PUBLIC_SITE_URL` to the exact HTTPS origin with no trailing slash.
+5. Set `SITE_URL (hardcoded in src/lib/env.ts)` to the exact HTTPS origin with no trailing slash.
 6. Add Supabase redirect URLs for `<ORIGIN>/auth/callback`, `<ORIGIN>/auth/callback?next=/admin/reset-password` and `<ORIGIN>/auth/callback?next=/client/conversations`.
 7. If using a custom domain, add it before final auth and email verification.
 
