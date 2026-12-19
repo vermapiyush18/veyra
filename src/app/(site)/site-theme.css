@@ -1580,3 +1580,149 @@
     display: none !important;
   }
 }
+
+/* ------------------------------------------- Level 40 cinematic environment */
+
+/* One persistent, route-specific WebGL environment sits behind the public
+   site chrome and above the void base. Main and footer are raised above it so
+   the layer never intercepts content, forms, menus or keyboard focus. */
+.veyra-site {
+  isolation: isolate;
+}
+
+.veyra-site > main {
+  position: relative;
+  z-index: 1;
+}
+
+.veyra-site > footer {
+  position: relative;
+  z-index: 2;
+}
+
+.veyra-site .site-environment {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 58% 72% at 78% 36%, rgba(16, 28, 31, 0.5), transparent 72%),
+    radial-gradient(ellipse 44% 58% at 8% 10%, rgba(9, 15, 17, 0.55), transparent 76%),
+    var(--site-void);
+  contain: layout style paint;
+}
+
+.veyra-site .site-environment-poster,
+.veyra-site .site-environment-canvas-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.veyra-site .site-environment-poster {
+  opacity: 0.78;
+  transition: opacity 900ms var(--site-ease);
+}
+
+.veyra-site .site-environment[data-ready='true'] .site-environment-poster {
+  opacity: 0;
+}
+
+.veyra-site .site-environment-canvas-layer {
+  opacity: 0;
+  transition: opacity 900ms var(--site-ease);
+}
+
+.veyra-site .site-environment[data-ready='true'] .site-environment-canvas-layer {
+  opacity: 1;
+}
+
+.veyra-site .site-environment-canvas-layer canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.veyra-site .site-environment-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Editorial legibility veil: dark on the copy side, open over the 3D stage. */
+.veyra-site .site-environment-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 7, 8, 0.86) 0%, rgba(5, 7, 8, 0.52) 25%, rgba(5, 7, 8, 0.1) 48%, transparent 64%),
+    linear-gradient(180deg, rgba(5, 7, 8, 0.42) 0%, transparent 18%, transparent 76%, rgba(5, 7, 8, 0.52) 100%);
+}
+
+.veyra-site .site-environment[data-anchor='left'] .site-environment-vignette {
+  transform: scaleX(-1);
+}
+
+/* Let the 3D scene breathe through page faces while keeping copy readable. */
+.veyra-site .site-page[data-page='not-found'] {
+  background: transparent;
+}
+
+.veyra-site .site-page .site-intro,
+.veyra-site .site-page[data-page='team'] .site-intro,
+.veyra-site .site-page[data-page='about'] .site-intro,
+.veyra-site .site-page[data-page='insights'] .site-intro,
+.veyra-site .site-page[data-page='contact'] .site-intro,
+.veyra-site .site-page[data-page='privacy'] .site-intro,
+.veyra-site .site-page[data-page='terms'] .site-intro,
+.veyra-site .site-page[data-page='cookies'] .site-intro,
+.veyra-site .site-page[data-page='data-requests'] .site-intro,
+.veyra-site .site-page[data-page='service-detail'] .site-intro {
+  background:
+    radial-gradient(ellipse 48% 62% at 84% 16%, var(--page-accent-soft), transparent 66%),
+    linear-gradient(180deg, rgba(9, 13, 15, 0.56) 0%, rgba(5, 7, 8, 0.16) 56%, transparent 100%);
+}
+
+.veyra-site .site-page[data-page='project-detail'] > section:first-of-type,
+.veyra-site .site-page[data-page='team-profile'] > section:first-of-type,
+.veyra-site .site-page[data-page='article'] > section:first-of-type {
+  background:
+    radial-gradient(ellipse 48% 60% at 84% 12%, var(--page-accent-soft), transparent 66%),
+    linear-gradient(180deg, rgba(9, 13, 15, 0.58) 0%, rgba(5, 7, 8, 0.14) 58%, transparent 100%);
+}
+
+.veyra-site .site-page[data-page='team-profile'] > section:first-of-type {
+  background:
+    radial-gradient(ellipse 46% 58% at 18% 24%, var(--page-accent-soft), transparent 66%),
+    linear-gradient(180deg, rgba(9, 13, 15, 0.58) 0%, rgba(5, 7, 8, 0.14) 58%, transparent 100%);
+}
+
+/* Static intro rings yield to the live 3D environment; the text column keeps
+   its 9/12 measure so the right-hand stage remains open negative space. */
+.veyra-site .site-intro > div[aria-hidden='true'],
+.veyra-site .site-intro > .shell > .grid > div:last-child {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .veyra-site .site-environment-poster {
+    opacity: 0.6;
+  }
+
+  .veyra-site .site-environment[data-ready='true'] .site-environment-canvas-layer {
+    opacity: 0.9;
+  }
+
+  .veyra-site .site-environment-vignette,
+  .veyra-site .site-environment[data-anchor='left'] .site-environment-vignette {
+    transform: none;
+    background:
+      linear-gradient(180deg, rgba(5, 7, 8, 0.4) 0%, rgba(5, 7, 8, 0.22) 44%, rgba(5, 7, 8, 0.58) 76%, rgba(5, 7, 8, 0.82) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veyra-site .site-environment-poster,
+  .veyra-site .site-environment-canvas-layer {
+    transition: none;
+  }
+}

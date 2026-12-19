@@ -1,5 +1,6 @@
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { SiteEnvironment } from '@/components/site/SiteEnvironment';
 import { getPublishedServices, getSettings } from '@/lib/data/public';
 import './site-theme.css';
 
@@ -15,6 +16,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
+      <SiteEnvironment />
       <Header settings={settings} />
       <main id="main-content" className="flex-1">
         {children}
