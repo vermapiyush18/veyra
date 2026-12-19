@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return createMetadata(settings, {
     title: 'Welcome',
     description: settings.seo_description || settings.description,
-    path: '/welcome',
+    path: '/',
   });
 }
 
