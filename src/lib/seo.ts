@@ -34,8 +34,9 @@ export function createMetadata(
   const description = options.description || settings.seo_description || settings.description;
   const path = options.path ?? '/';
   const canonical = options.canonical === false ? undefined : `${SITE_URL}${path}`;
-  const image =
+  const rawImage =
     publicMediaUrl(options.image || settings.og_image_path || undefined, 'site-assets') ?? FALLBACK_OG_IMAGE;
+  const image = /^https?:\/\//i.test(rawImage) ? rawImage : new URL(rawImage, SITE_URL).toString();
   const keywords = Array.from(
     new Set(
       [
