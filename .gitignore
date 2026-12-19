@@ -1,24 +1,97 @@
-node_modules
-.next
-.next.stale
-.next.stale-*
-out
-.vercel
+# Dependencies
+/node_modules/
+
+# Next.js build output and stale build directories
+/.next/
+/.next.stale
+/.next.stale-*/
+/out/
+/build/
+/.vercel/
+
+# TypeScript, lint, and build caches
+*.tsbuildinfo
+next-env.d.ts
+.eslintcache
+/.turbo/
+/.cache/
+
+# Test and coverage output
+/coverage/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Media assets belong in public/ or src/. Keep loose local media out of Git.
+*.jpeg
+*.jpg
+*.jpe
+*.jfif
+*.png
+*.webp
+*.gif
+*.bmp
+*.tif
+*.tiff
+*.avif
+*.heic
+*.heif
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.mp3
+*.wav
+*.m4a
+*.ogg
+*.flac
+!public/**
+!src/**
+
+# Local environment files and secrets
 .env
 .env.*
 !.env.example
-*.tsbuildinfo
-next-env.d.ts
-coverage
-test-results
-playwright-report
-.eslintcache
+*.pem
+*.key
+
+# Logs
 *.log
+logs/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-.DS_Store
+
+# Local backups and scratch verification artifacts
+/backups/
+/migrations_backup_*/
+/screenshots/
+/shots/
+/captures/
+/tmp/
+/local-backups/
+*.bak
+*.orig
+*.before-*
+*.before_*
+
+# Supabase local state
 supabase/.temp
 supabase/.branches
 supabase/backups
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Personal/private media must never be published, even from public/ or src/
+*[jJ][aA][sS][hH][aA][nN]*
