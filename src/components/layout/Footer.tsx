@@ -173,7 +173,9 @@ export function Footer({ settings, services = [] }: { settings: SiteSettings; se
         </div>
 
         <div className="flex flex-col gap-5 py-8 text-xs text-mercury-500 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-[0.6rem] uppercase tracking-[0.14em]">All rights reserved / VEYRA Studio</p>
+          <p className="font-mono text-[0.6rem] uppercase tracking-[0.14em]">
+            Veyra Studio by Jashan &amp; Piyush / All rights reserved
+          </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/privacy" className="link-editorial transition-colors duration-180 hover:text-bone">
               Privacy

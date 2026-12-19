@@ -49,6 +49,9 @@ export async function generateMetadata(): Promise<Metadata> {
       shortcut: ['/icon.svg'],
       apple: [{ url: '/icon.svg' }],
     },
+    verification: {
+      google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    },
   };
 }
 

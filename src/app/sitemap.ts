@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getPublishedPosts, getPublishedProjects, getPublishedServices } from '@/lib/data/public';
+import { getPublishedPosts, getPublishedProjects, getPublishedServices, getTeamMembers } from '@/lib/data/public';
 import { isSupabaseConfigured, SITE_URL } from '@/lib/env';
 
 export const revalidate = 3600;
@@ -42,10 +42,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   if (isSupabaseConfigured()) {
-    const [projects, services, posts] = await Promise.all([
+    const [projects, services, posts, team] = await Promise.all([
       getPublishedProjects(),
       getPublishedServices(),
       getPublishedPosts(),
+      getTeamMembers(),
     ]);
 
     for (const project of projects) {
@@ -73,6 +74,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       entries.push({
         url: `${SITE_URL}/blog/${post.slug}`,
         ...(modified ? { lastModified: modified } : {}),
+        changeFrequency: 'monthly',
+        priority: 0.5,
+      });
+    }
+
+    for (const member of team) {
+      entries.push({
+        url: `${SITE_URL}/team/${member.slug}`,
+        lastModified: STATIC_LAST_MODIFIED,
         changeFrequency: 'monthly',
         priority: 0.5,
       });

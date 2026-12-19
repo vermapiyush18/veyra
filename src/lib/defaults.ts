@@ -5,7 +5,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   studio_name: 'VEYRA STUDIO',
   tagline: 'Creative technology for what comes next',
   description:
-    'VEYRA STUDIO designs and builds digital products, websites and intelligent systems for organisations that need clarity, craft and reliable engineering.',
+    'Veyra Studio by Jashan and Piyush designs and builds digital products, websites and intelligent systems for organisations that need clarity, craft and reliable engineering.',
   email: '',
   whatsapp_number: '',
   phone: '',
@@ -18,9 +18,9 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   announcement_text: '',
   announcement_enabled: false,
   footer_text: 'Digital experiences, engineered with intention.',
-  seo_title: 'VEYRA STUDIO — Creative Technology & Digital Solutions',
+  seo_title: 'Veyra Studio — Creative Technology & Digital Solutions by Jashan and Piyush',
   seo_description:
-    'VEYRA STUDIO is a creative technology studio designing and building websites, applications, AI solutions and digital experiences.',
+    'Veyra Studio (Veyra) is a creative technology studio by Jashan and Piyush, designing and building websites, applications, AI solutions and digital experiences.',
   og_image_path: '',
   insights_enabled: true,
   testimonials_enabled: true,

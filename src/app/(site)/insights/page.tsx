@@ -15,8 +15,8 @@ type PageProps = { searchParams?: Promise<{ category?: string | string[] }> };
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
   return createMetadata(settings, {
-    title: 'Insights',
-    description: 'Published articles and notes from VEYRA STUDIO on design, engineering and digital products.',
+    title: 'Veyra Insights',
+    description: 'Insights and articles from Veyra Studio (Veyra) by Jashan and Piyush on design, engineering and digital products.',
     path: '/blog',
     type: 'website',
   });

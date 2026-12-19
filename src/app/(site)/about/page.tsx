@@ -14,8 +14,8 @@ import { cn } from '@/lib/utils';
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
   return createMetadata(settings, {
-    title: 'About the studio',
-    description: settings.description,
+    title: 'About Veyra Studio',
+    description: `Learn about Veyra Studio (Veyra), a creative technology studio by Jashan and Piyush. ${settings.description}`,
     path: '/about',
   });
 }
@@ -26,11 +26,20 @@ export default async function AboutPage() {
   const aboutSchema = {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
-    name: 'About Veyra',
+    name: `About ${settings.studio_name || 'Veyra Studio'}`,
     url: `${SITE_URL}/about`,
-    description: settings.description,
-    isPartOf: { '@type': 'WebSite', name: settings.studio_name || 'Veyra', url: SITE_URL },
-    about: { '@type': 'Organization', name: settings.studio_name || 'Veyra' },
+    description: settings.seo_description || settings.description,
+    isPartOf: { '@type': 'WebSite', name: settings.studio_name || 'Veyra Studio', url: SITE_URL },
+    about: {
+      '@type': 'Organization',
+      name: settings.studio_name || 'Veyra Studio',
+      alternateName: ['Veyra', 'Veyra Studio by Jashan and Piyush'],
+      url: SITE_URL,
+      founder: [
+        { '@type': 'Person', name: 'Jashan' },
+        { '@type': 'Person', name: 'Piyush' },
+      ],
+    },
   };
 
   return (

@@ -17,8 +17,8 @@ type ContactPageProps = {
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
   return createMetadata(settings, {
-    title: 'Contact',
-    description: 'Send a project inquiry or request a consultation with VEYRA STUDIO.',
+    title: 'Contact Veyra Studio',
+    description: 'Contact Veyra Studio (Veyra) by Jashan and Piyush to start a project or request a consultation.',
     path: '/contact',
   });
 }

@@ -11,8 +11,8 @@ import { createMetadata } from '@/lib/seo';
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
   return createMetadata(settings, {
-    title: 'Team',
-    description: 'Published team profiles at VEYRA STUDIO. Profiles appear only with the consent of the person shown.',
+    title: 'Veyra Studio Team',
+    description: 'Meet the Veyra Studio team by Jashan and Piyush. Profiles appear only with the consent of the person shown.',
     path: '/team',
   });
 }

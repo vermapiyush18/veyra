@@ -11,7 +11,7 @@ describe('SEO helpers', () => {
     expect(metadata.alternates?.canonical).toBe('https://veyra.example/projects');
     expect(metadata.openGraph?.url).toBe('https://veyra.example/projects');
     expect(metadata.openGraph?.images).toEqual([
-      { url: '/og-veyra.png', width: 1200, height: 630, alt: 'Work — VEYRA STUDIO' },
+      { url: '/og-veyra.png', width: 1200, height: 630, alt: 'Veyra STUDIO — Veyra Studio by Jashan and Piyush' },
     ]);
     expect(metadata.twitter?.images).toEqual(['/og-veyra.png']);
     expect(jsonLd({ name: '</script><script>alert(1)</script>' })).not.toContain('<script>');

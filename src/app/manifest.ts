@@ -2,10 +2,10 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Veyra — Creative digital studio',
+    name: 'Veyra Studio by Jashan and Piyush',
     short_name: 'Veyra',
     description:
-      'Veyra is a creative digital studio designing and building high-performance websites, products, and brand experiences.',
+      'Veyra Studio (Veyra) is a creative technology studio by Jashan and Piyush, building websites, products, and digital experiences.',
     start_url: '/',
     display: 'standalone',
     background_color: '#050808',
@@ -15,6 +15,12 @@ export default function manifest(): MetadataRoute.Manifest {
         src: '/icon.svg',
         sizes: 'any',
         type: 'image/svg+xml',
+        purpose: 'any',
+      },
+      {
+        src: '/og-veyra.png',
+        sizes: '1200x630',
+        type: 'image/png',
         purpose: 'any',
       },
     ],
