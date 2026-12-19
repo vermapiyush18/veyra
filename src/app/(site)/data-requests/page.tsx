@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { DataRequestForm } from '@/components/legal/DataRequestForm';
+import { DataRequestMotion } from '@/components/site/SiteMotion';
 import { PageIntro } from '@/components/ui/SectionHeading';
 import { getSettings } from '@/lib/data/public';
 import { createMetadata } from '@/lib/seo';
@@ -15,7 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function DataRequestsPage() {
   return (
-    <>
+    <div className="site-page" data-page="data-requests">
+      <DataRequestMotion />
       <PageIntro
         eyebrow="Privacy"
         title="Data requests"
@@ -30,6 +32,6 @@ export default function DataRequestsPage() {
           <DataRequestForm />
         </div>
       </div>
-    </>
+    </div>
   );
 }

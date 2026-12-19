@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '@/components/motion/Reveal';
+import { LegalMotion } from '@/components/site/SiteMotion';
 import { Button } from '@/components/ui/Button';
 import { PageIntro } from '@/components/ui/SectionHeading';
 import { getSettings } from '@/lib/data/public';
@@ -32,7 +33,8 @@ export default async function TermsPage() {
   const settings = await getSettings();
 
   return (
-    <>
+    <div className="site-page" data-page="terms">
+      <LegalMotion tone="terms" />
       <PageIntro
         eyebrow="Legal"
         title="Terms of use"
@@ -48,7 +50,7 @@ export default async function TermsPage() {
           </div>
         </Reveal>
 
-        <div className="mt-10 md:mt-14">
+        <div className="legal-body mt-10 md:mt-14" data-legal-body>
           <TermsSection title="Acceptable use">
             <p>You may use this website to learn about the studio and to contact it about legitimate work or questions. You must not:</p>
             <ul>
@@ -124,6 +126,6 @@ export default async function TermsPage() {
           <Button href="/contact" variant="secondary">Contact the studio <ArrowUpRight className="h-4 w-4" aria-hidden /></Button>
         </Reveal>
       </div>
-    </>
+    </div>
   );
 }

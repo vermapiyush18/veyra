@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '@/components/motion/Reveal';
+import { LegalMotion } from '@/components/site/SiteMotion';
 import { Button } from '@/components/ui/Button';
 import { PageIntro } from '@/components/ui/SectionHeading';
 import { getSettings } from '@/lib/data/public';
@@ -32,7 +33,8 @@ export default async function PrivacyPage() {
   const settings = await getSettings();
 
   return (
-    <>
+    <div className="site-page" data-page="privacy">
+      <LegalMotion tone="privacy" />
       <PageIntro
         eyebrow="Legal"
         title="Privacy policy"
@@ -48,7 +50,7 @@ export default async function PrivacyPage() {
           </div>
         </Reveal>
 
-        <div className="mt-10 md:mt-14">
+        <div className="legal-body mt-10 md:mt-14" data-legal-body>
           <PolicySection title="Who publishes this site">
             <p>
               This website is published by {settings.studio_name}. It does not name a legal entity or a jurisdiction;
@@ -151,6 +153,6 @@ export default async function PrivacyPage() {
           <Button href="/contact" variant="secondary">Contact the studio <ArrowUpRight className="h-4 w-4" aria-hidden /></Button>
         </Reveal>
       </div>
-    </>
+    </div>
   );
 }

@@ -258,7 +258,7 @@ export default async function HomePage() {
                       </g>
                       <circle cx="300" cy="300" r="190" stroke="currentColor" strokeWidth="0.5" opacity="0.18" />
                       <line x1="300" y1="38" x2="300" y2="562" stroke="currentColor" strokeWidth="0.5" opacity="0.14" />
-                      <circle cx="300" cy="108" r="2.5" fill="#16c7a0" opacity="0.75" />
+                      <circle cx="300" cy="108" r="2.5" fill="#20b89a" opacity="0.75" />
                     </svg>
                   </div>
                   <div className={styles.chamberShelf} aria-hidden />

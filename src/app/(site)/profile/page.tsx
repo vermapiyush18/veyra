@@ -34,7 +34,8 @@ export default async function ProfilePage() {
   const joined = formatDate(profile?.created_at, { month: 'long', year: 'numeric' }) || '—';
 
   return (
-    <section className="shell py-section">
+    <div className="site-page" data-page="profile">
+      <section className="shell py-section">
       <Reveal>
         <p className="eyebrow mb-8">Account</p>
         <h1 className="font-display text-display-md font-medium text-bone">Your <span className="editorial-emphasis">profile.</span></h1>
@@ -67,6 +68,7 @@ export default async function ProfilePage() {
           </dl>
         </div>
       </Reveal>
-    </section>
+      </section>
+    </div>
   );
 }

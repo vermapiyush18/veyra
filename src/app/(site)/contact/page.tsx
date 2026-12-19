@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { ContactMethods } from '@/components/contact/ContactMethods';
 import { Reveal } from '@/components/motion/Reveal';
+import { ContactMotion } from '@/components/site/SiteMotion';
 import { Button } from '@/components/ui/Button';
 import { PageIntro } from '@/components/ui/SectionHeading';
 import { getPublishedServices, getSettings } from '@/lib/data/public';
@@ -34,7 +35,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   const initial = resolveInitialInquiryService(publishedName ?? requested, services.map((service) => service.name));
 
   return (
-    <>
+    <div className="site-page" data-page="contact">
+      <ContactMotion />
       <PageIntro
         eyebrow="01 / Get in touch"
         title={<>Start with a <span className="editorial-emphasis">clear conversation.</span></>}
@@ -47,7 +49,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         </Reveal>
       </PageIntro>
 
-      <section className="py-section">
+      <section className="contact-stage py-section">
         <div className="shell grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:gap-16">
           <Reveal>
             <div className="mb-9">
@@ -79,6 +81,6 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           </Reveal>
         </div>
       </section>
-    </>
+    </div>
   );
 }

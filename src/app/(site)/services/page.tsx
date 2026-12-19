@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { ApertureField } from '@/components/design/Aperture';
 import { ServiceIndexRow } from '@/components/design/Editorial';
 import { Reveal } from '@/components/motion/Reveal';
+import { ServicesMotion } from '@/components/site/SiteMotion';
 import { Button } from '@/components/ui/Button';
 import { EmptyState, PageIntro, SectionHeading } from '@/components/ui/SectionHeading';
 import { getPublishedServices, getSettings } from '@/lib/data/public';
@@ -32,7 +33,8 @@ export default async function ServicesPage() {
   }
 
   return (
-    <>
+    <div className="site-page" data-page="services">
+      <ServicesMotion />
       <PageIntro
         eyebrow="01 / Capabilities"
         title={
@@ -111,6 +113,6 @@ export default async function ServicesPage() {
           </Reveal>
         </div>
       </section>
-    </>
+    </div>
   );
 }

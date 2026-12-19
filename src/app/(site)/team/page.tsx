@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
 import { Reveal } from '@/components/motion/Reveal';
+import { TeamMotion } from '@/components/site/SiteMotion';
 import { TeamCards } from '@/components/team/TeamCards';
 import { Button } from '@/components/ui/Button';
 import { EmptyState, PageIntro, SectionHeading } from '@/components/ui/SectionHeading';
@@ -20,7 +21,8 @@ export default async function TeamPage() {
   const [settings, team] = await Promise.all([getSettings(), getTeamMembers()]);
 
   return (
-    <>
+    <div className="site-page" data-page="team">
+      <TeamMotion />
       <PageIntro
         eyebrow="01 / The people"
         title={<>The people <span className="editorial-emphasis">behind the work.</span></>}
@@ -54,7 +56,9 @@ export default async function TeamPage() {
 
           {team.length > 0 ? (
             <div className="mt-14">
-              <TeamCards members={team} />
+              <div data-team-rail>
+                <TeamCards members={team} />
+              </div>
             </div>
           ) : (
             <Reveal className="mt-14">
@@ -95,6 +99,6 @@ export default async function TeamPage() {
           </div>
         </section>
       )}
-    </>
+    </div>
   );
 }

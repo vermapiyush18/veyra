@@ -1,19 +1,19 @@
 /* Homepage-scoped atmosphere. Nothing here is imported outside the homepage. */
 
 .home {
-  --home-bg: #080b0c;
-  --home-surface: #101416;
-  --home-graphite: #171c20;
-  --home-line: rgba(214, 198, 163, 0.14);
-  --home-line-strong: rgba(214, 198, 163, 0.3);
-  --home-ivory: #f1eee7;
-  --home-ash: #b8b9b3;
-  --home-emerald: #16c7a0;
+  --home-bg: #050708;
+  --home-surface: #0b1012;
+  --home-graphite: #12191c;
+  --home-line: rgba(241, 236, 226, 0.12);
+  --home-line-strong: rgba(241, 236, 226, 0.26);
+  --home-ivory: #f1ece2;
+  --home-ash: #a7b0ad;
+  --home-emerald: #20b89a;
   --home-emerald-bright: #62e0c6;
-  --home-teal: #35d5c0;
-  --home-ice: #72bfc5;
-  --home-violet: #786a88;
-  --home-champagne: #b8a18c;
+  --home-teal: #2dd4bf;
+  --home-ice: #82ddf0;
+  --home-violet: #9b8bdf;
+  --home-champagne: #d6c6a3;
   --home-ease: cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   background: var(--home-bg);
@@ -34,10 +34,10 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 58% 52% at 78% 16%, rgba(22, 199, 160, 0.14), transparent 64%),
-    radial-gradient(ellipse 54% 58% at 30% 60%, rgba(53, 213, 192, 0.06), transparent 70%),
-    radial-gradient(ellipse 48% 44% at 12% 92%, rgba(120, 106, 136, 0.13), transparent 72%),
-    linear-gradient(180deg, #080b0c 0%, #0a0e0f 54%, #080b0c 100%);
+    radial-gradient(ellipse 58% 52% at 78% 16%, rgba(32, 184, 154, 0.15), transparent 64%),
+    radial-gradient(ellipse 46% 48% at 88% 78%, rgba(59, 130, 246, 0.10), transparent 70%),
+    radial-gradient(ellipse 48% 44% at 12% 92%, rgba(214, 122, 159, 0.09), transparent 72%),
+    linear-gradient(180deg, #050708 0%, #090d0f 54%, #050708 100%);
 }
 
 .heroGrid {
@@ -45,8 +45,8 @@
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(241, 238, 231, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(241, 238, 231, 0.035) 1px, transparent 1px);
+    linear-gradient(rgba(241, 236, 226, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(241, 236, 226, 0.035) 1px, transparent 1px);
   background-size: 84px 84px;
   mask-image: radial-gradient(ellipse at 62% 28%, black 0%, transparent 72%);
   opacity: 0.7;
@@ -58,7 +58,7 @@
   right: -8%;
   width: min(72vw, 940px);
   height: min(72vw, 940px);
-  color: rgba(241, 238, 231, 0.24);
+  color: rgba(241, 236, 226, 0.24);
   opacity: 0.55;
   pointer-events: none;
 }
@@ -68,8 +68,8 @@
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(8, 11, 12, 0.22) 0%, transparent 16%, transparent 72%, #080b0c 100%),
-    linear-gradient(90deg, rgba(8, 11, 12, 0.36) 0%, transparent 38%);
+    linear-gradient(180deg, rgba(5, 7, 8, 0.22) 0%, transparent 16%, transparent 72%, #050708 100%),
+    linear-gradient(90deg, rgba(5, 7, 8, 0.36) 0%, transparent 38%);
 }
 
 .heroRail {
@@ -272,18 +272,18 @@
   inset: -18%;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 42% 40% at 72% 20%, rgba(22, 199, 160, 0.15), transparent 64%),
-    radial-gradient(ellipse 40% 38% at 22% 82%, rgba(120, 106, 136, 0.12), transparent 66%);
+    radial-gradient(ellipse 42% 40% at 72% 20%, rgba(32, 184, 154, 0.15), transparent 64%),
+    radial-gradient(ellipse 40% 38% at 22% 82%, rgba(155, 139, 223, 0.12), transparent 66%);
 }
 
 .chamber {
   position: absolute;
   inset: -1rem -0.5rem -1.5rem;
-  border: 1px solid rgba(241, 238, 231, 0.08);
-  background: linear-gradient(155deg, rgba(32, 39, 43, 0.68) 0%, rgba(10, 14, 15, 0.94) 48%, rgba(8, 11, 12, 0.98) 100%);
+  border: 1px solid rgba(241, 236, 226, 0.08);
+  background: linear-gradient(155deg, rgba(32, 39, 43, 0.68) 0%, rgba(10, 14, 15, 0.94) 48%, rgba(5, 7, 8, 0.98) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(241, 238, 231, 0.06),
-    inset 0 0 60px rgba(22, 199, 160, 0.035),
+    inset 0 1px 0 rgba(241, 236, 226, 0.06),
+    inset 0 0 60px rgba(32, 184, 154, 0.035),
     0 40px 120px rgba(0, 0, 0, 0.55);
 }
 
@@ -292,14 +292,14 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(112deg, transparent 32%, rgba(241, 238, 231, 0.05) 48%, transparent 62%);
+  background: linear-gradient(112deg, transparent 32%, rgba(241, 236, 226, 0.05) 48%, transparent 62%);
 }
 
 .chamberFrame {
   position: absolute;
   inset: -1rem -0.5rem -1.5rem;
   transform: translate(8px, 8px);
-  border: 1px solid rgba(241, 238, 231, 0.055);
+  border: 1px solid rgba(241, 236, 226, 0.055);
   pointer-events: none;
 }
 
@@ -307,7 +307,7 @@
   position: absolute;
   width: 14px;
   height: 14px;
-  border-color: rgba(241, 238, 231, 0.28);
+  border-color: rgba(241, 236, 226, 0.28);
   border-style: solid;
 }
 
@@ -341,7 +341,7 @@
   left: -24%;
   width: 92%;
   height: 92%;
-  color: rgba(241, 238, 231, 0.28);
+  color: rgba(241, 236, 226, 0.28);
   opacity: 0.55;
   pointer-events: none;
 }
@@ -358,7 +358,7 @@
   bottom: -2rem;
   left: 12%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(22, 199, 160, 0.5), transparent);
+  background: linear-gradient(90deg, transparent, rgba(32, 184, 154, 0.5), transparent);
 }
 
 .chamberShelfGlow {
@@ -368,7 +368,7 @@
   left: 5%;
   height: 5rem;
   pointer-events: none;
-  background: radial-gradient(ellipse at center, rgba(22, 199, 160, 0.16), transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(32, 184, 154, 0.16), transparent 70%);
 }
 
 .stageAspect {
@@ -398,7 +398,7 @@
   z-index: 20;
   height: 5rem;
   pointer-events: none;
-  background: linear-gradient(180deg, transparent, rgba(8, 11, 12, 0.68));
+  background: linear-gradient(180deg, transparent, rgba(5, 7, 8, 0.68));
 }
 
 /* ---------------------------------------------------------------- study */
@@ -486,7 +486,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 40% 50% at 88% 8%, rgba(22, 199, 160, 0.08), transparent 70%);
+  background: radial-gradient(ellipse 40% 50% at 88% 8%, rgba(32, 184, 154, 0.08), transparent 70%);
 }
 
 .capabilityRow {
@@ -550,7 +550,7 @@
 .signalGlyph {
   width: 4.25rem;
   height: 4.25rem;
-  color: rgba(241, 238, 231, 0.42);
+  color: rgba(241, 236, 226, 0.42);
   transition: color 220ms var(--home-ease);
 }
 
@@ -577,7 +577,7 @@
 .capabilityAxis {
   width: 180px;
   height: 220px;
-  color: rgba(241, 238, 231, 0.3);
+  color: rgba(241, 236, 226, 0.3);
 }
 
 /* ------------------------------------------------------------------ work */
@@ -586,7 +586,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 46% 40% at 14% 16%, rgba(53, 213, 192, 0.055), transparent 70%);
+  background: radial-gradient(ellipse 46% 40% at 14% 16%, rgba(45, 212, 191, 0.055), transparent 70%);
 }
 
 .workFeature {
@@ -603,8 +603,8 @@
   position: absolute;
   top: 1rem;
   left: 1rem;
-  border: 1px solid rgba(241, 238, 231, 0.12);
-  background: rgba(8, 11, 12, 0.62);
+  border: 1px solid rgba(241, 236, 226, 0.12);
+  background: rgba(5, 7, 8, 0.62);
   padding: 0.45rem 0.7rem;
   font-family: var(--font-technical);
   font-size: 0.55rem;
@@ -621,8 +621,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  border: 1px solid rgba(241, 238, 231, 0.12);
-  background: rgba(8, 11, 12, 0.62);
+  border: 1px solid rgba(241, 236, 226, 0.12);
+  background: rgba(5, 7, 8, 0.62);
   padding: 0.55rem 0.8rem;
   font-family: var(--font-technical);
   font-size: 0.55rem;
@@ -634,8 +634,8 @@
 }
 
 .workPlate:hover .workPlateAction {
-  border-color: rgba(22, 199, 160, 0.4);
-  background: rgba(22, 199, 160, 0.12);
+  border-color: rgba(32, 184, 154, 0.4);
+  background: rgba(32, 184, 154, 0.12);
 }
 
 .workBody {
@@ -819,7 +819,7 @@
   font-family: var(--font-display);
   font-size: 3.5rem;
   line-height: 1;
-  color: rgba(241, 238, 231, 0.08);
+  color: rgba(241, 236, 226, 0.08);
 }
 
 .workEmptyTitle {
@@ -844,7 +844,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 42% 44% at 78% 24%, rgba(120, 106, 136, 0.09), transparent 70%);
+  background: radial-gradient(ellipse 42% 44% at 78% 24%, rgba(155, 139, 223, 0.09), transparent 70%);
 }
 
 .philosophyQuote {
@@ -878,7 +878,7 @@
 }
 
 .principleCell {
-  background: #0a0e0f;
+  background: #090d0f;
   padding: 1.5rem;
 }
 
@@ -911,7 +911,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 42% 46% at 16% 82%, rgba(22, 199, 160, 0.07), transparent 72%);
+  background: radial-gradient(ellipse 42% 46% at 16% 82%, rgba(32, 184, 154, 0.07), transparent 72%);
 }
 
 .serviceGrid {
@@ -1096,7 +1096,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 44% 44% at 86% 30%, rgba(120, 106, 136, 0.08), transparent 72%);
+  background: radial-gradient(ellipse 44% 44% at 86% 30%, rgba(155, 139, 223, 0.08), transparent 72%);
 }
 
 .peopleGrid {
@@ -1191,9 +1191,9 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 52% 48% at 72% 42%, rgba(22, 199, 160, 0.12), transparent 66%),
-    radial-gradient(ellipse 44% 42% at 24% 70%, rgba(120, 106, 136, 0.12), transparent 70%),
-    linear-gradient(180deg, #080b0c 0%, #0a0e0f 50%, #080b0c 100%);
+    radial-gradient(ellipse 52% 48% at 72% 42%, rgba(32, 184, 154, 0.12), transparent 66%),
+    radial-gradient(ellipse 44% 42% at 24% 70%, rgba(155, 139, 223, 0.12), transparent 70%),
+    linear-gradient(180deg, #050708 0%, #090d0f 50%, #050708 100%);
 }
 
 .finaleGrid {
@@ -1201,8 +1201,8 @@
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(241, 238, 231, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(241, 238, 231, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(241, 236, 226, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(241, 236, 226, 0.03) 1px, transparent 1px);
   background-size: 96px 96px;
   mask-image: radial-gradient(ellipse at 50% 50%, black 0%, transparent 76%);
   opacity: 0.6;
@@ -1230,12 +1230,12 @@
 
 .briefingPanel {
   position: relative;
-  border: 1px solid rgba(241, 238, 231, 0.12);
-  background: linear-gradient(160deg, rgba(32, 39, 43, 0.7) 0%, rgba(10, 14, 15, 0.9) 58%, rgba(8, 11, 12, 0.94) 100%);
+  border: 1px solid rgba(241, 236, 226, 0.12);
+  background: linear-gradient(160deg, rgba(32, 39, 43, 0.7) 0%, rgba(10, 14, 15, 0.9) 58%, rgba(5, 7, 8, 0.94) 100%);
   padding: 1.75rem;
   box-shadow:
-    inset 0 1px 0 rgba(241, 238, 231, 0.06),
-    inset 0 0 70px rgba(22, 199, 160, 0.035),
+    inset 0 1px 0 rgba(241, 236, 226, 0.06),
+    inset 0 0 70px rgba(32, 184, 154, 0.035),
     0 40px 100px rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(18px);
 }
@@ -1245,14 +1245,14 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(112deg, transparent 34%, rgba(241, 238, 231, 0.045) 50%, transparent 64%);
+  background: linear-gradient(112deg, transparent 34%, rgba(241, 236, 226, 0.045) 50%, transparent 64%);
 }
 
 .briefingCorner {
   position: absolute;
   width: 12px;
   height: 12px;
-  border-color: rgba(241, 238, 231, 0.26);
+  border-color: rgba(241, 236, 226, 0.26);
   border-style: solid;
 }
 
@@ -1302,7 +1302,7 @@
   height: 6px;
   border-radius: 9999px;
   background: var(--home-emerald);
-  box-shadow: 0 0 0 0 rgba(22, 199, 160, 0.5);
+  box-shadow: 0 0 0 0 rgba(32, 184, 154, 0.5);
   animation: home-signal 3.4s var(--home-ease) infinite;
 }
 
@@ -1650,11 +1650,11 @@
   0%,
   70%,
   100% {
-    box-shadow: 0 0 0 0 rgba(22, 199, 160, 0.42);
+    box-shadow: 0 0 0 0 rgba(32, 184, 154, 0.42);
     opacity: 0.85;
   }
   82% {
-    box-shadow: 0 0 0 6px rgba(22, 199, 160, 0);
+    box-shadow: 0 0 0 6px rgba(32, 184, 154, 0);
     opacity: 1;
   }
 }

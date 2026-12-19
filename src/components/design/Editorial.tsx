@@ -125,6 +125,7 @@ export function ServiceIndexRow({ service, index }: { service: Service; index: n
   return (
     <Link
       href={`/services/${service.slug}`}
+      data-service-row=""
       className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-start gap-4 border-t border-[color:var(--line)] py-7 transition-colors duration-180 ease-instrument hover:border-[color:var(--line-strong)]"
     >
       <span className="font-mono text-[0.65rem] tracking-[0.16em] text-mercury-500">

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Reveal } from '@/components/motion/Reveal';
+import { ProjectsMotion } from '@/components/site/SiteMotion';
 import { ProjectFilters } from '@/components/projects/ProjectFilters';
 import { PageIntro } from '@/components/ui/SectionHeading';
 import { getProjectCategories, getPublishedProjects, getSettings, getTechnologies } from '@/lib/data/public';
@@ -21,7 +22,8 @@ export default async function ProjectsPage() {
   ]);
 
   return (
-    <>
+    <div className="site-page" data-page="projects">
+      <ProjectsMotion />
       <PageIntro
         eyebrow="02 / Selected work"
         title={<>Work built around <span className="editorial-emphasis">real problems.</span></>}
@@ -35,9 +37,11 @@ export default async function ProjectsPage() {
       <section className="py-section">
         <div className="shell">
           <h2 className="sr-only">Project index</h2>
-          <ProjectFilters projects={projects} categories={categories} technologies={technologies} />
+          <div className="projects-index">
+            <ProjectFilters projects={projects} categories={categories} technologies={technologies} />
+          </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

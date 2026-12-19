@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { ApertureField } from '@/components/design/Aperture';
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion/Reveal';
+import { ProcessMotion } from '@/components/site/SiteMotion';
 import { Button } from '@/components/ui/Button';
 import { PageIntro, SectionHeading, Tag } from '@/components/ui/SectionHeading';
 import { getSettings } from '@/lib/data/public';
@@ -22,7 +23,8 @@ export default async function ProcessPage() {
   const settings = await getSettings();
 
   return (
-    <>
+    <div className="site-page" data-page="process">
+      <ProcessMotion />
       <PageIntro
         eyebrow="How we work"
         title={<>From first question to <span className="editorial-emphasis">working product</span>.</>}
@@ -37,7 +39,7 @@ export default async function ProcessPage() {
         </Reveal>
       </PageIntro>
 
-      <section className="relative overflow-hidden py-section" aria-label="Process steps">
+      <section className="process-sequence relative overflow-hidden py-section" aria-label="Process steps">
         <div className="grid-noise pointer-events-none absolute inset-0 opacity-40" aria-hidden />
         <div className="shell relative">
           <Reveal>
@@ -50,12 +52,12 @@ export default async function ProcessPage() {
 
           <div className="relative mt-20">
             <div
-              className="pointer-events-none absolute bottom-4 left-[13px] top-3 w-px bg-gradient-to-b from-ember-400/70 via-mercury-300/20 to-transparent lg:bottom-auto lg:left-0 lg:right-0 lg:top-[13px] lg:h-px lg:w-auto lg:bg-gradient-to-r"
+              className="process-rail-line pointer-events-none absolute bottom-4 left-[13px] top-3 w-px bg-gradient-to-b from-ember-400/70 via-mercury-300/20 to-transparent lg:bottom-auto lg:left-0 lg:right-0 lg:top-[13px] lg:h-px lg:w-auto lg:bg-gradient-to-r"
               aria-hidden
             />
             <StaggerGroup className="relative grid gap-12 lg:grid-cols-7 lg:gap-3">
               {PROCESS_STEPS.map((step, index) => (
-                <StaggerItem key={step.number} className="relative pl-11 lg:pl-0 lg:pt-12">
+                <StaggerItem key={step.number} className="process-step relative pl-11 lg:pl-0 lg:pt-12">
                   <span
                     className={cn(
                       'absolute left-0 top-0 h-[27px] w-[27px] rounded-full border',
@@ -76,7 +78,7 @@ export default async function ProcessPage() {
         </div>
       </section>
 
-      <section className="border-y border-[color:var(--line)] bg-obsidian/40 py-section">
+      <section className="process-constants border-y border-[color:var(--line)] bg-obsidian/40 py-section">
         <div className="shell">
           <Reveal>
             <SectionHeading
@@ -87,7 +89,7 @@ export default async function ProcessPage() {
           </Reveal>
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             <Reveal>
-              <div className="h-full border-t border-[color:var(--line)] pt-7">
+              <div className="process-constant h-full border-t border-[color:var(--line)] pt-7">
                 <h3 className="font-display text-xl text-bone">Clear decisions</h3>
                 <p className="mt-4 text-sm leading-relaxed text-ash">
                   You will know what is being decided at each stage, who needs to weigh in and what happens after your
@@ -96,7 +98,7 @@ export default async function ProcessPage() {
               </div>
             </Reveal>
             <Reveal delay={0.08}>
-              <div className="h-full border-t border-[color:var(--line)] pt-7">
+              <div className="process-constant h-full border-t border-[color:var(--line)] pt-7">
                 <h3 className="font-display text-xl text-bone">Agreed scope</h3>
                 <p className="mt-4 text-sm leading-relaxed text-ash">
                   Deliverables, timelines and responsibilities are defined before work begins, so expectations stay
@@ -105,7 +107,7 @@ export default async function ProcessPage() {
               </div>
             </Reveal>
             <Reveal delay={0.16}>
-              <div className="h-full border-t border-[color:var(--line)] pt-7">
+              <div className="process-constant h-full border-t border-[color:var(--line)] pt-7">
                 <h3 className="font-display text-xl text-bone">Change handled openly</h3>
                 <p className="mt-4 text-sm leading-relaxed text-ash">
                   New information is treated as a deliberate change to the plan, with its impact made visible rather
@@ -135,6 +137,6 @@ export default async function ProcessPage() {
           </Reveal>
         </div>
       </section>
-    </>
+    </div>
   );
 }

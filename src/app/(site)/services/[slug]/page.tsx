@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion/Reveal';
+import { ServiceDetailMotion } from '@/components/site/SiteMotion';
 import { MediaFrame } from '@/components/design/MediaFrame';
 import { Button } from '@/components/ui/Button';
 import { PageIntro, SectionHeading, Tag } from '@/components/ui/SectionHeading';
@@ -53,7 +54,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   const enquiryHref = `/contact?service=${encodeURIComponent(service.name)}`;
 
   return (
-    <>
+    <div className="site-page" data-page="service-detail">
+      <ServiceDetailMotion />
       <PageIntro
         eyebrow={`Services / ${service.category}`}
         title={service.name}
@@ -76,7 +78,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       </PageIntro>
 
       {cover && (
-        <section className="border-b border-[color:var(--line)] pb-16 pt-12 md:pb-20">
+        <section className="service-cover border-b border-[color:var(--line)] pb-16 pt-12 md:pb-20">
           <div className="shell">
             <Reveal>
               <MediaFrame src={cover} alt={`${service.name} visual`} aspect="16 / 9" sizes="100vw" priority />
@@ -85,7 +87,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </section>
       )}
 
-      <section className="border-b border-[color:var(--line)] py-section">
+      <section className="service-overview border-b border-[color:var(--line)] py-section">
         <div className="shell grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">
           <Reveal>
             <p className="eyebrow mb-8">01 / Overview</p>
@@ -130,7 +132,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="border-b border-[color:var(--line)] bg-obsidian/40 py-section">
+      <section className="service-enquiry border-b border-[color:var(--line)] bg-obsidian/40 py-section">
         <div className="shell grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
           <Reveal>
             <p className="eyebrow mb-6">02 / Enquiry</p>
@@ -148,7 +150,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       </section>
 
       {related.length > 0 && (
-        <section className="border-b border-[color:var(--line)] py-section">
+        <section className="service-related border-b border-[color:var(--line)] py-section">
           <div className="shell">
             <Reveal>
               <SectionHeading
@@ -205,6 +207,6 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           )}
         </div>
       </nav>
-    </>
+    </div>
   );
 }

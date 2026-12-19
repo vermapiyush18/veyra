@@ -54,7 +54,7 @@ export function PageIntro({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-[color:var(--line)] pb-16 pt-32 md:pb-24 md:pt-44">
+    <section className="site-intro relative overflow-hidden border-b border-[color:var(--line)] pb-16 pt-32 md:pb-24 md:pt-44">
       <div
         className="pointer-events-none absolute -right-[24vw] top-[-16vw] hidden h-[62vw] w-[62vw] opacity-35 lg:block"
         aria-hidden="true"

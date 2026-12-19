@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion/Reveal';
+import { ArticleMotion } from '@/components/site/SiteMotion';
 import { Button } from '@/components/ui/Button';
 import { MediaFrame } from '@/components/design/MediaFrame';
 import { EmptyState, SectionHeading, Tag } from '@/components/ui/SectionHeading';
@@ -68,7 +69,8 @@ export default async function InsightDetailPage({ params }: PageProps) {
   };
 
   return (
-    <>
+    <div className="site-page" data-page="article">
+      <ArticleMotion />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
       <section className="relative overflow-hidden border-b border-[color:var(--line)] pb-16 pt-36 md:pb-20 md:pt-44">
         <div className="shell relative min-w-0">
@@ -141,7 +143,7 @@ export default async function InsightDetailPage({ params }: PageProps) {
 
           <Reveal delay={0.1} className="min-w-0">
             {safeContent ? (
-              <div className="prose-veya max-w-none" dangerouslySetInnerHTML={{ __html: safeContent }} />
+              <div className="prose-veya max-w-none" data-article-body dangerouslySetInnerHTML={{ __html: safeContent }} />
             ) : (
               <EmptyState
                 title="Article text is not available"
@@ -190,6 +192,6 @@ export default async function InsightDetailPage({ params }: PageProps) {
           </div>
         </section>
       )}
-    </>
+    </div>
   );
 }

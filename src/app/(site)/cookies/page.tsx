@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '@/components/motion/Reveal';
+import { LegalMotion } from '@/components/site/SiteMotion';
 import { Button } from '@/components/ui/Button';
 import { PageIntro } from '@/components/ui/SectionHeading';
 import { getSettings } from '@/lib/data/public';
@@ -31,7 +32,8 @@ function CookieSection({ title, children }: { title: string; children: ReactNode
 export default async function CookiesPage() {
   const settings = await getSettings();
   return (
-    <>
+    <div className="site-page" data-page="cookies">
+      <LegalMotion tone="cookies" />
       <PageIntro
         eyebrow="Legal"
         title="Cookie policy"
@@ -45,7 +47,7 @@ export default async function CookiesPage() {
             </p>
           </div>
         </Reveal>
-        <div className="mt-10 md:mt-14">
+        <div className="legal-body mt-10 md:mt-14" data-legal-body>
           <CookieSection title="Essential session cookies">
             <p>
               The studio admin area and the private client workspace use session cookies issued by the configured
@@ -77,6 +79,6 @@ export default async function CookiesPage() {
           <Button href="/privacy" variant="secondary">Read the privacy policy <ArrowUpRight className="h-4 w-4" aria-hidden /></Button>
         </Reveal>
       </div>
-    </>
+    </div>
   );
 }

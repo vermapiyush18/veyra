@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Github } from 'lucide-react';
 import { ApertureField } from '@/components/design/Aperture';
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion/Reveal';
+import { CaseStudyMotion } from '@/components/site/SiteMotion';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import { ProjectGallery } from '@/components/projects/ProjectGallery';
 import { Button } from '@/components/ui/Button';
@@ -105,7 +106,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   };
 
   return (
-    <>
+    <div className="site-page" data-page="project-detail">
+      <CaseStudyMotion />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd([articleSchema, breadcrumbSchema]) }}
@@ -190,7 +192,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </section>
       )}
 
-      <section className="border-b border-[color:var(--line)] py-section">
+      <section data-case-chapter="overview" className="border-b border-[color:var(--line)] py-section">
         <div className="shell grid gap-10 lg:grid-cols-[0.45fr_1fr] lg:gap-24">
           <Reveal>
             <p className="eyebrow mb-7">01 / Overview</p>
@@ -210,7 +212,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       </section>
 
       {(project.objectives || project.challenges) && (
-        <section className="border-b border-[color:var(--line)] py-section">
+        <section data-case-chapter="discovery" className="border-b border-[color:var(--line)] py-section">
           <div className="shell">
             <Reveal>
               <SectionHeading eyebrow="02 / Discovery" title={<>Objectives and the <span className="editorial-emphasis">problem.</span></>} />
@@ -238,7 +240,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       )}
 
       {project.solutions && (
-        <section className="border-b border-[color:var(--line)] bg-obsidian/40 py-section">
+        <section data-case-chapter="approach" className="border-b border-[color:var(--line)] bg-obsidian/40 py-section">
           <div className="shell grid gap-10 lg:grid-cols-[0.45fr_1fr] lg:gap-24">
             <Reveal>
               <p className="eyebrow mb-7">03 / Approach</p>
@@ -252,7 +254,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       )}
 
       {project.design_approach && (
-        <section className="border-b border-[color:var(--line)] py-section">
+        <section data-case-chapter="craft" className="border-b border-[color:var(--line)] py-section">
           <div className="shell grid gap-10 lg:grid-cols-[0.45fr_1fr] lg:gap-24">
             <Reveal>
               <p className="eyebrow mb-7">04 / Craft</p>
@@ -290,7 +292,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       )}
 
       {(project.technologies?.length ?? 0) > 0 && (
-        <section className="border-b border-[color:var(--line)] bg-obsidian/40 py-section">
+        <section data-case-chapter="stack" className="border-b border-[color:var(--line)] bg-obsidian/40 py-section">
           <div className="shell grid gap-8 lg:grid-cols-[0.45fr_1fr] lg:gap-24">
             <Reveal>
               <p className="eyebrow mb-7">06 / Stack</p>
@@ -341,7 +343,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       )}
 
       {project.results && (
-        <section className="border-b border-[color:var(--line)] py-section">
+        <section data-case-chapter="outcome" className="border-b border-[color:var(--line)] py-section">
           <div className="shell">
             <Reveal>
               <SectionHeading
@@ -405,6 +407,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           )}
         </div>
       </nav>
-    </>
+    </div>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion/Reveal';
+import { InsightsMotion } from '@/components/site/SiteMotion';
 import { Button } from '@/components/ui/Button';
 import { EmptyState, PageIntro } from '@/components/ui/SectionHeading';
 import { getBlogCategories, getPublishedPosts, getSettings } from '@/lib/data/public';
@@ -39,7 +40,8 @@ export default async function InsightsPage({ searchParams }: PageProps) {
   const shown = activeCategory ? posts.filter((post) => post.category?.slug === activeCategory) : posts;
 
   return (
-    <>
+    <div className="site-page" data-page="insights">
+      <InsightsMotion />
       <PageIntro
         eyebrow="03 / Insights"
         title={<>Notes from <span className="editorial-emphasis">the workbench.</span></>}
@@ -123,7 +125,7 @@ export default async function InsightsPage({ searchParams }: PageProps) {
                   const date = formatDate(post.published_at);
                   const minutes = post.reading_minutes || readingTime(post.content);
                   return (
-                    <StaggerItem key={post.id} className="h-full">
+                    <StaggerItem key={post.id} className="insights-card h-full">
                       <Link href={`/blog/${post.slug}`} className="group flex h-full flex-col border-t border-[color:var(--line)] pt-5">
                         <div className="relative mb-6 aspect-[4/3] min-w-0 overflow-hidden border border-[color:var(--line)] bg-graphite">
                           {cover && (
@@ -154,6 +156,6 @@ export default async function InsightsPage({ searchParams }: PageProps) {
           )}
         </div>
       </section>
-    </>
+    </div>
   );
 }

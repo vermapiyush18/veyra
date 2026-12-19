@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { ApertureField } from '@/components/design/Aperture';
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion/Reveal';
+import { AboutMotion } from '@/components/site/SiteMotion';
 import { Button } from '@/components/ui/Button';
 import { EmptyState, PageIntro, SectionHeading, Tag } from '@/components/ui/SectionHeading';
 import { getSettings, getTeamMembers } from '@/lib/data/public';
@@ -33,7 +34,8 @@ export default async function AboutPage() {
   };
 
   return (
-    <>
+    <div className="site-page" data-page="about">
+      <AboutMotion />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(aboutSchema) }} />
 
       <PageIntro
@@ -46,7 +48,7 @@ export default async function AboutPage() {
         </Reveal>
       </PageIntro>
 
-      <section className="border-b border-[color:var(--line)] py-section">
+      <section data-about-chapter="work" className="border-b border-[color:var(--line)] py-section">
         <div className="shell grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-24">
           <Reveal>
             <p className="eyebrow mb-8">The work</p>
@@ -72,7 +74,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="border-b border-[color:var(--line)] bg-obsidian/40 py-section">
+      <section data-about-chapter="vision" className="border-b border-[color:var(--line)] bg-obsidian/40 py-section">
         <div className="shell grid gap-14 lg:grid-cols-2 lg:gap-24">
           <Reveal>
             <p className="eyebrow mb-7">02 / Vision</p>
@@ -98,7 +100,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="py-section">
+      <section data-about-chapter="principles" className="py-section">
         <div className="shell">
           <Reveal>
             <SectionHeading
@@ -121,7 +123,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-[color:var(--line)] bg-obsidian py-section">
+      <section data-about-chapter="approach" className="border-y border-[color:var(--line)] bg-obsidian py-section">
         <div className="shell">
           <Reveal>
             <SectionHeading
@@ -182,7 +184,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="py-section">
+      <section data-about-chapter="people" className="py-section">
         <div className="shell">
           <Reveal>
             <SectionHeading
@@ -224,7 +226,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-t border-[color:var(--line)] py-section">
+      <section data-about-chapter="next" className="relative overflow-hidden border-t border-[color:var(--line)] py-section">
         <ApertureField muted className="pointer-events-none absolute left-1/2 top-1/2 h-[820px] w-[820px] -translate-x-1/2 -translate-y-1/2 opacity-45" />
         <div className="shell relative text-center">
           <Reveal>
@@ -243,6 +245,6 @@ export default async function AboutPage() {
           </Reveal>
         </div>
       </section>
-    </>
+    </div>
   );
 }

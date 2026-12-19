@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Github, Globe2, Linkedin } from 'lucide-react';
 import { Reveal } from '@/components/motion/Reveal';
+import { TeamProfileMotion } from '@/components/site/SiteMotion';
 import { TeamModelViewer } from '@/components/team/TeamModelViewer';
 import { Button } from '@/components/ui/Button';
 import { EmptyState, SectionHeading, Tag } from '@/components/ui/SectionHeading';
@@ -95,7 +96,8 @@ export default async function TeamMemberPage({ params }: PageProps) {
   };
 
   return (
-    <>
+    <div className="site-page" data-page="team-profile">
+      <TeamProfileMotion />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
 
       <section className="border-b border-[color:var(--line)] pt-32">
@@ -108,7 +110,7 @@ export default async function TeamMemberPage({ params }: PageProps) {
           </Reveal>
           <div className="grid gap-12 py-16 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20 lg:py-24">
             <Reveal>
-              <div className="mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden border border-[color:var(--line)] bg-gradient-to-br from-graphite via-obsidian to-void">
+              <div className="profile-portrait mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden border border-[color:var(--line)] bg-gradient-to-br from-graphite via-obsidian to-void">
                 {avatar ? (
                   <img src={avatar} alt={`${member.full_name} profile portrait`} className="h-full w-full object-cover" />
                 ) : (
@@ -248,6 +250,6 @@ export default async function TeamMemberPage({ params }: PageProps) {
           </Reveal>
         </div>
       </section>
-    </>
+    </div>
   );
 }
