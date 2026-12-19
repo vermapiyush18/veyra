@@ -22,31 +22,18 @@ function redirectToWelcome(request: NextRequest): NextResponse {
 export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
 
-  // Website and workspace routes always open through Welcome on a fresh entry,
-  // even when the browser still has a valid entry pass from an earlier visit.
-  // Internal navigation and reloads keep using the pass. updateSession() still
-  // verifies the Supabase session below — the pass alone is never enough.
+  // Protected workspaces open through Welcome on a fresh entry. Public marketing
+  // and legal pages remain publicly accessible (no login gate).
   const isGated = isGatedSiteRoute(path);
-  if ((isGated || isProtectedSiteRoute(path)) && isFreshWebsiteEntry(request)) {
-    if (!isGated) {
-      const redirect = redirectToWelcome(request);
-      redirect.cookies.delete(ENTRY_COOKIE);
-      return redirect;
-    }
+  const isProtected = isProtectedSiteRoute(path);
 
-    const hasEntryPass = request.cookies.has(ENTRY_COOKIE);
-    if (hasEntryPass) {
-      // Validate any existing pass first so expired/forged passes are
-      // cleared; a valid session keeps its refreshed Supabase cookies.
-      const verified = await updateSession(request);
-      if (verified.status >= 300 && verified.status < 400) return verified;
-      const redirect = redirectToWelcome(request);
-      verified.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
-      return redirect;
-    }
-    return redirectToWelcome(request);
+  if (isProtected && isFreshWebsiteEntry(request)) {
+    const redirect = redirectToWelcome(request);
+    redirect.cookies.delete(ENTRY_COOKIE);
+    return redirect;
   }
 
+  // Keep legacy support: if a gated route is ever re-enabled, require a pass.
   if (isGated && !request.cookies.has(ENTRY_COOKIE)) return redirectToWelcome(request);
 
   return updateSession(request);

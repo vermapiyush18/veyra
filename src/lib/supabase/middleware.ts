@@ -121,8 +121,8 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
   const isStudioRole = (role: string | null) => role === 'admin' || role === 'editor';
   const isClientRole = (role: string | null) => role === 'client';
 
-  // The website is never served on a bare gateway cookie: a verified Supabase
-  // user is required. Unsigned requests are sent back to the Welcome gate.
+  // Gated public routes (if enabled) require a verified Supabase user.
+  // Unsigned requests are sent back to the Welcome gate.
   if (isGatedRoute && !user) {
     const target = redirectToWelcome();
     target.cookies.delete(ENTRY_COOKIE);

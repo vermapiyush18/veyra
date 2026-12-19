@@ -16,26 +16,11 @@ const ORIGIN = 'http://localhost:3000';
 const location = (response: Response) => response.headers.get('location') ?? '';
 
 describe('welcome gateway routing', () => {
-  it('sends a fresh root request to the Welcome page', async () => {
-    const response = await middleware(new NextRequest(`${ORIGIN}/`));
-    expect(response.status).toBe(307);
-    expect(location(response)).toBe(`${ORIGIN}/welcome`);
-  });
-
-  it('preserves a safe public destination as the next parameter', async () => {
-    const response = await middleware(new NextRequest(`${ORIGIN}/projects/aurora?year=2026`));
-    expect(location(response)).toContain('/welcome?next=');
-    expect(decodeURIComponent(location(response))).toContain('/projects/aurora?year=2026');
-  });
-
-  it('never accepts the gateway cookie alone as authentication', async () => {
-    const request = new NextRequest(`${ORIGIN}/`, { headers: { cookie: `${ENTRY_COOKIE}=1` } });
-    const response = await middleware(request);
-    // With no verified Supabase user available, the pass is rejected and the
-    // visitor is returned to Welcome.
-    expect(response.status).toBe(307);
-    expect(location(response)).toBe(`${ORIGIN}/welcome`);
-    expect(response.headers.get('set-cookie') ?? '').toContain(ENTRY_COOKIE);
+  it('allows public marketing pages without login', async () => {
+    for (const path of ['/', '/projects', '/projects/aurora?year=2026', '/services', '/about', '/team', '/process', '/blog', '/insights', '/contact', '/privacy', '/cookies', '/terms', '/data-requests']) {
+      const response = await middleware(new NextRequest(`${ORIGIN}${path}`));
+      expect(response.status, path).not.toBe(307);
+    }
   });
 
   it('requires authentication before /enter can issue a gateway pass', async () => {
@@ -44,7 +29,7 @@ describe('welcome gateway routing', () => {
     expect(location(response)).toBe(`${ORIGIN}/welcome?auth=required&next=%2Fprojects`);
   });
 
-  it('never gates login, auth callbacks or API routes', async () => {
+  it('never gates login, auth callbacks, welcome or API routes', async () => {
     for (const path of ['/login', '/auth/callback', '/api/inquiries', '/welcome']) {
       const response = await middleware(new NextRequest(`${ORIGIN}${path}`));
       expect(response.status, path).not.toBe(307);
@@ -65,7 +50,7 @@ describe('welcome gateway routing', () => {
     expect(response.headers.get('set-cookie') ?? '').toContain(ENTRY_COOKIE);
   });
 
-  it('always sends a fresh website entry to Welcome, even with an entry pass', async () => {
+  it('does not gate public routes on fresh entry even with an entry pass', async () => {
     const request = new NextRequest(`${ORIGIN}/projects/aurora`, {
       headers: {
         cookie: `${ENTRY_COOKIE}=1`,
@@ -75,26 +60,7 @@ describe('welcome gateway routing', () => {
       },
     });
     const response = await middleware(request);
-    expect(response.status).toBe(307);
-    expect(location(response)).toBe(`${ORIGIN}/welcome?next=%2Fprojects%2Faurora`);
-  });
-
-  it('keeps internal navigation behind session validation, never the pass alone', async () => {
-    const request = new NextRequest(`${ORIGIN}/projects`, {
-      headers: {
-        cookie: `${ENTRY_COOKIE}=1`,
-        rsc: '1',
-        'next-router-state-tree': '%5B%22%22%5D',
-        referer: `${ORIGIN}/`,
-        'sec-fetch-dest': 'empty',
-        'sec-fetch-mode': 'cors',
-        'sec-fetch-site': 'same-origin',
-      },
-    });
-    const response = await middleware(request);
-    expect(response.status).toBe(307);
-    expect(location(response)).toContain('/welcome?next=');
-    expect(response.headers.get('set-cookie') ?? '').toContain(ENTRY_COOKIE);
+    expect(response.status).not.toBe(307);
   });
 });
 

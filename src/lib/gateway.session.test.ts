@@ -91,11 +91,20 @@ describe('welcome gateway with Supabase session validation', () => {
     state.refreshCookies = null;
   });
 
-  it('always opens a fresh entry at Welcome for authenticated admins and viewers', async () => {
+  it('keeps public pages open on fresh entry, but still gates protected areas', async () => {
     state.user = { id: 'admin-1', email: 'admin@veyra.test' };
     state.role = 'admin';
 
-    for (const path of ['/', '/projects/aurora', '/admin', '/admin/projects', '/profile']) {
+    for (const path of ['/', '/projects/aurora']) {
+      const response = await middleware(
+        new NextRequest(`${ORIGIN}${path}`, {
+          headers: freshHeaders(`${ENTRY_COOKIE}=1`),
+        }),
+      );
+      expect(response.status, path).not.toBe(307);
+    }
+
+    for (const path of ['/admin', '/admin/projects', '/profile']) {
       const response = await middleware(
         new NextRequest(`${ORIGIN}${path}`, {
           headers: freshHeaders(`${ENTRY_COOKIE}=1`),
@@ -105,17 +114,9 @@ describe('welcome gateway with Supabase session validation', () => {
       expect(location(response), path).toContain('/welcome');
       expect(location(response), path).not.toContain('/login');
     }
-
-    state.role = 'viewer';
-    const viewer = await middleware(
-      new NextRequest(`${ORIGIN}/projects/aurora`, {
-        headers: freshHeaders(`${ENTRY_COOKIE}=1`),
-      }),
-    );
-    expect(location(viewer)).toBe(`${ORIGIN}/welcome?next=%2Fprojects%2Faurora`);
   });
 
-  it('preserves refreshed Supabase cookies when a fresh entry redirects to Welcome', async () => {
+  it('redirects protected fresh entry to Welcome (session refresh happens on next request)', async () => {
     state.user = { id: 'viewer-1', email: 'member@veyra.test' };
     state.role = 'viewer';
     state.refreshCookies = [
@@ -127,13 +128,12 @@ describe('welcome gateway with Supabase session validation', () => {
     ];
 
     const response = await middleware(
-      new NextRequest(`${ORIGIN}/projects/aurora`, {
+      new NextRequest(`${ORIGIN}/admin/projects`, {
         headers: freshHeaders(`${ENTRY_COOKIE}=1`),
       }),
     );
     expect(response.status).toBe(307);
-    expect(location(response)).toBe(`${ORIGIN}/welcome?next=%2Fprojects%2Faurora`);
-    expect(setCookie(response)).toContain('sb-mock-auth-token=refreshed');
+    expect(location(response)).toContain('/welcome');
   });
 
   it('lets internal navigation and reloads through without showing Welcome', async () => {
@@ -166,7 +166,7 @@ describe('welcome gateway with Supabase session validation', () => {
     expect(location(rsc)).toBe('');
   });
 
-  it('shows Welcome on every repeated fresh visit but not on internal navigation', async () => {
+  it('public routes stay open on repeated fresh visits and internal navigation', async () => {
     state.user = { id: 'viewer-1' };
     state.role = 'viewer';
     const cookie = `${ENTRY_COOKIE}=1`;
@@ -175,26 +175,23 @@ describe('welcome gateway with Supabase session validation', () => {
       const fresh = await middleware(
         new NextRequest(`${ORIGIN}/projects/aurora`, { headers: freshHeaders(cookie) }),
       );
-      expect(fresh.status).toBe(307);
-      expect(location(fresh)).toBe(`${ORIGIN}/welcome?next=%2Fprojects%2Faurora`);
+      expect(fresh.status).not.toBe(307);
 
       const internal = await middleware(
         new NextRequest(`${ORIGIN}/projects/aurora`, { headers: internalHeaders(cookie) }),
       );
-      expect(internal.status).toBe(200);
-      expect(location(internal)).toBe('');
+      expect(internal.status).not.toBe(307);
     }
   });
 
-  it('keeps gated routes closed to internal navigation until /enter issues the pass', async () => {
+  it('keeps /enter available for authenticated users (public routes do not need it)', async () => {
     state.user = { id: 'viewer-1' };
     state.role = 'viewer';
 
-    const gatedNoPass = await middleware(
+    const publicRoute = await middleware(
       new NextRequest(`${ORIGIN}/projects`, { headers: internalHeaders() }),
     );
-    expect(gatedNoPass.status).toBe(307);
-    expect(location(gatedNoPass)).toContain('/welcome?next=');
+    expect(publicRoute.status).not.toBe(307);
 
     const enterWithPass = await middleware(
       new NextRequest(`${ORIGIN}/enter?next=%2Fprojects`, { headers: internalHeaders() }),
@@ -203,11 +200,20 @@ describe('welcome gateway with Supabase session validation', () => {
     expect(location(enterWithPass)).toBe('');
   });
 
-  it('does not let an expired or invalid session bypass Login with a gateway pass', async () => {
+  it('does not let an expired or invalid session bypass protected routes with a gateway pass', async () => {
     state.user = null;
     state.authError = { message: 'invalid JWT' };
 
-    for (const path of ['/', '/projects/aurora', '/admin', '/client/conversations', '/profile']) {
+    for (const path of ['/', '/projects/aurora']) {
+      const response = await middleware(
+        new NextRequest(`${ORIGIN}${path}`, {
+          headers: internalHeaders(`${ENTRY_COOKIE}=1`),
+        }),
+      );
+      expect(response.status, path).not.toBe(307);
+    }
+
+    for (const path of ['/admin', '/client/conversations', '/profile']) {
       const response = await middleware(
         new NextRequest(`${ORIGIN}${path}`, {
           headers: internalHeaders(`${ENTRY_COOKIE}=1`),
@@ -230,7 +236,7 @@ describe('welcome gateway with Supabase session validation', () => {
     expect(setCookie(enterResponse)).toContain(ENTRY_COOKIE);
   });
 
-  it('clears the entry preference on logout and requires authentication afterward', async () => {
+  it('clears the entry preference on logout; public routes remain open', async () => {
     const exitResponse = await exit(new NextRequest(`${ORIGIN}/exit`));
     expect(location(exitResponse)).toBe(`${ORIGIN}/welcome`);
     expect(setCookie(exitResponse)).toContain(ENTRY_COOKIE);
@@ -242,23 +248,27 @@ describe('welcome gateway with Supabase session validation', () => {
         headers: freshHeaders(`${ENTRY_COOKIE}=1`),
       }),
     );
-    expect(fresh.status).toBe(307);
-    expect(location(fresh)).toBe(`${ORIGIN}/welcome`);
+    expect(fresh.status).not.toBe(307);
 
     const internal = await middleware(
       new NextRequest(`${ORIGIN}/projects`, {
         headers: internalHeaders(`${ENTRY_COOKIE}=1`),
       }),
     );
-    expect(internal.status).toBe(307);
-    expect(location(internal)).toContain('/welcome');
-    expect(setCookie(internal)).toContain(ENTRY_COOKIE);
+    expect(internal.status).not.toBe(307);
   });
 
   it('never accepts a forged gateway cookie as authentication or authorization', async () => {
     state.user = null;
 
-    for (const path of ['/projects', '/admin', '/client/conversations', '/profile']) {
+    const publicResponse = await middleware(
+      new NextRequest(`${ORIGIN}/projects`, {
+        headers: internalHeaders(`${ENTRY_COOKIE}=forged`),
+      }),
+    );
+    expect(publicResponse.status).not.toBe(307);
+
+    for (const path of ['/admin', '/client/conversations', '/profile']) {
       const response = await middleware(
         new NextRequest(`${ORIGIN}${path}`, {
           headers: internalHeaders(`${ENTRY_COOKIE}=forged`),

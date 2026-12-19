@@ -14,25 +14,14 @@ export const ENTRY_COOKIE = 'veyra_access';
 /** Lifetime of the authenticated-entry pass: 15 days, in seconds. */
 export const ENTRY_MAX_AGE_SECONDS = 60 * 60 * 24 * 15;
 
-/** Public website roots that sit behind the Welcome gateway. */
-export const GATED_ROUTE_ROOTS = [
-  '/projects',
-  '/services',
-  '/about',
-  '/team',
-  '/process',
-  '/blog',
-  '/insights',
-  '/contact',
-  '/privacy',
-  '/cookies',
-  '/terms',
-  '/data-requests',
-] as const;
+/**
+ * Public marketing/legal routes are intentionally open (no login gate).
+ * Keep this helper for compatibility with routing code/tests.
+ */
+export const GATED_ROUTE_ROOTS = [] as const;
 
-export function isGatedSiteRoute(pathname: string): boolean {
-  if (pathname === '/') return true;
-  return GATED_ROUTE_ROOTS.some((root) => pathname === root || pathname.startsWith(`${root}/`));
+export function isGatedSiteRoute(_pathname: string): boolean {
+  return false;
 }
 
 /** Protected workspaces that also open through Welcome on a fresh entry. */
