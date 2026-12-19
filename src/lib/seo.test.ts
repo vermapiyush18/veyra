@@ -41,12 +41,13 @@ describe('SEO helpers', () => {
     vi.unstubAllEnvs();
   });
 
-  it('falls back to VERCEL_URL when NEXT_PUBLIC_SITE_URL is blank', async () => {
+  it('uses the coded canonical site URL by default when env is blank', async () => {
     vi.resetModules();
     vi.stubEnv('NEXT_PUBLIC_SITE_URL', '   ');
     vi.stubEnv('VERCEL_URL', 'preview.example');
-    const { SITE_URL } = await import('./env');
-    expect(SITE_URL).toBe('https://preview.example');
+    const { SITE_URL, DEFAULT_SITE_URL } = await import('./env');
+    expect(DEFAULT_SITE_URL).toBe('https://veyra-studio-phi.vercel.app');
+    expect(SITE_URL).toBe('https://veyra-studio-phi.vercel.app');
     vi.unstubAllEnvs();
     vi.resetModules();
   });

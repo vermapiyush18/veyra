@@ -26,34 +26,25 @@ function normalizeSiteUrl(value: string | undefined): string {
 }
 
 /**
- * Resolve the canonical public site URL.
- * Priority:
- * 1. NEXT_PUBLIC_SITE_URL (explicit canonical domain)
- * 2. VERCEL_PROJECT_PRODUCTION_URL (Vercel production domain)
- * 3. VERCEL_URL (current deployment domain)
- * 4. localhost fallback for local dev
+ * Canonical public site URL.
+ * Coded directly for a stable, professional default. NEXT_PUBLIC_SITE_URL can
+ * override it (e.g. when moving to a custom domain).
  */
-const configuredSiteUrl =
-  normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL) ||
-  normalizeSiteUrl(process.env.VERCEL_PROJECT_PRODUCTION_URL) ||
-  normalizeSiteUrl(process.env.VERCEL_URL) ||
-  'http://localhost:3000';
+export const DEFAULT_SITE_URL = 'https://veyra-studio-phi.vercel.app';
 
-export const SITE_URL = configuredSiteUrl;
+export const SITE_URL =
+  normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL) || DEFAULT_SITE_URL;
 
 /** Canonical brand name used for SEO/title fallbacks. */
 export const BRAND_NAME = 'Veyra';
 export const BRAND_DOMAIN = 'veyra.co.in';
 
 export function getSiteOrigin(): string {
-  if (process.env.NODE_ENV === 'production' && !normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL) && !normalizeSiteUrl(process.env.VERCEL_PROJECT_PRODUCTION_URL) && !normalizeSiteUrl(process.env.VERCEL_URL)) {
-    throw new Error('A public site URL must be configured in production (NEXT_PUBLIC_SITE_URL).');
-  }
   try {
     const origin = new URL(SITE_URL);
     if (origin.protocol !== 'https:' && origin.protocol !== 'http:') throw new Error('invalid protocol');
     return origin.origin;
   } catch {
-    throw new Error('NEXT_PUBLIC_SITE_URL must be a valid HTTP origin.');
+    throw new Error('SITE_URL must be a valid HTTP origin.');
   }
 }
