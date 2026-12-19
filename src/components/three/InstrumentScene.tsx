@@ -678,13 +678,67 @@ function Rig() {
   const group = useRef<THREE.Group>(null);
 
   useEffect(() => {
-    const onScroll = () => {
+    // Map scroll to the stage's own journey instead of raw page scroll. On
+    // desktop the stage is sticky inside its runway; on stacked layouts it
+    // travels through the viewport. Both map cleanly onto the approved 0–1.4
+    // range so every existing transform and camera formula stays untouched.
+    const stage = document.querySelector<HTMLElement>('[class*="stageAspect"]');
+    const sticky = stage?.closest<HTMLElement>('[class*="stickyStage"]') ?? null;
+    const cell = sticky?.closest<HTMLElement>('[class*="stageCell"]') ?? null;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
       const viewport = Math.max(window.innerHeight, 1);
-      INSTRUMENT_STATE.scroll = THREE.MathUtils.clamp(window.scrollY / viewport, 0, 1.4);
+      let progress = 0;
+
+      if (stage && sticky && cell && window.getComputedStyle(sticky).position === 'sticky') {
+        const cellRect = cell.getBoundingClientRect();
+        const stickyRect = sticky.getBoundingClientRect();
+        const travel = Math.max(0, cell.offsetHeight - sticky.offsetHeight);
+        if (travel > 4) {
+          const travelled = THREE.MathUtils.clamp(stickyRect.top - cellRect.top, 0, travel);
+          progress = (travelled / travel) * 1.4;
+        }
+      }
+
+      if (!stage || progress === 0) {
+        const target = stage ?? sticky;
+        if (target) {
+          const rect = target.getBoundingClientRect();
+          const span = viewport + Math.max(1, rect.height);
+          const stacked = THREE.MathUtils.clamp((viewport - rect.top) / span, 0, 1);
+          // Only use the stacked journey when the stage is not actively
+          // pinned; desktop keeps 0 while parked before its runway begins.
+          const pinned = sticky !== null && window.getComputedStyle(sticky).position === 'sticky';
+          if (!pinned) progress = stacked * 1.4;
+        }
+      }
+
+      INSTRUMENT_STATE.scroll = THREE.MathUtils.clamp(progress, 0, 1.4);
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule);
+    const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(schedule) : null;
+    if (cell) resizeObserver?.observe(cell);
+    if (sticky) resizeObserver?.observe(sticky);
+    if (stage) resizeObserver?.observe(stage);
+    document.fonts?.ready.then(schedule).catch(() => undefined);
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('load', schedule);
+      resizeObserver?.disconnect();
+    };
   }, []);
 
   useFrame((state, delta) => {
