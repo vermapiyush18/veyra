@@ -220,13 +220,16 @@ export function computeEngineState(time: number, scroll = 0): EngineState {
   const idleRamp = easeOutCubic(span(t, 7.8, 10.2));
   const idleBreath = Math.sin(t * 0.72);
   const scrollEase = easeInOutCubic(s);
+  // Stage the threshold: first draw the sculpture closer, then open the gate.
+  const zoomPhase = smoothstep(0.0, 0.62, s);
+  const openPhase = smoothstep(0.28, 0.96, s);
 
   // --- Scroll response -----------------------------------------------------
-  const portalOpen = smoothstep(0.05, 0.95, s);
-  const wallShift = scrollEase;
-  const bladeSplit = 0.36 * scrollEase;
+  const portalOpen = openPhase;
+  const wallShift = openPhase;
+  const bladeSplit = 0.4 * openPhase;
   const cameraZoom =
-    (1 + 0.07 * (1 - easeOutCubic(span(t, 0.2, 4.2)))) * (1 - 0.34 * scrollEase);
+    (1 + 0.07 * (1 - easeOutCubic(span(t, 0.2, 4.2)))) * (1 - 0.38 * zoomPhase);
 
   // --- Light & atmosphere --------------------------------------------------
   const envIntensity = clamp01(

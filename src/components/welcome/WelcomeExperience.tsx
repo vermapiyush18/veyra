@@ -1,66 +1,55 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useThresholdScroll } from './useThresholdScroll';
 import { WelcomeFooter } from './WelcomeFooter';
 import { WelcomeHeader } from './WelcomeHeader';
-import { WelcomeLock } from './WelcomeLock';
 import { WelcomeScene } from './WelcomeScene';
 import { WelcomeTypography } from './WelcomeTypography';
 import './welcome.css';
 
 type WelcomeExperienceProps = {
-  /** Server-verified session. Decides the header chrome and whether the gate applies. */
+  /** Server-verified session. Kept for UI chrome decisions. */
   authenticated: boolean;
-  /** Sanitised public destination to open when the threshold is crossed. */
-  next?: string;
-  /** Arrived here because a gated route required authentication. */
-  authRequired?: boolean;
 };
 
 /**
  * THE ORIGIN ENGINE — Welcome orchestration.
  *
- * The real homepage is never mounted here: this is a standalone cinematic
- * chamber. A tall native-scroll runway drives the sequence through its phases
- * and opens the architecture. Unauthenticated visitors are held at the
- * authentication gate; authenticated visitors cross directly into the site
- * through `/enter`, which verifies the session and sets the session-scoped
- * gateway cookie before redirecting to the real homepage.
+ * A tall native-scroll runway drives the sequence through its phases. As the
+ * visitor scrolls, the sculpture moves closer, the gate opens, and the page
+ * fades into /home. There is no login gate on this page.
  */
-export function WelcomeExperience({
-  authenticated,
-  next = '/',
-  authRequired = false,
-}: WelcomeExperienceProps) {
+export function WelcomeExperience({ authenticated }: WelcomeExperienceProps) {
+  const router = useRouter();
   const runwayRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const navigatingRef = useRef(false);
   const [reduced, setReduced] = useState(false);
   const [visible, setVisible] = useState(true);
+  const [leaving, setLeaving] = useState(false);
 
-  const destination = next.startsWith('/') && !next.startsWith('//') ? next : '/';
-  const enterHref = `/enter?next=${encodeURIComponent(destination)}`;
-  const welcomeReturn = destination === '/' ? '/welcome' : `/welcome?next=${encodeURIComponent(destination)}`;
-  const signInHref = `/login?next=${encodeURIComponent(welcomeReturn)}`;
-  const signUpHref = `/login?mode=signup&next=${encodeURIComponent(welcomeReturn)}`;
-
-  const enterSite = useCallback(() => {
-    if (!authenticated || navigatingRef.current) return;
+  const goHome = useCallback(() => {
+    if (navigatingRef.current) return;
     navigatingRef.current = true;
-    // Full navigation through /enter verifies the session, sets the
-    // session-scoped gateway cookie and opens the real homepage directly.
-    window.location.replace(enterHref);
-  }, [authenticated, enterHref]);
+    setLeaving(true);
+    window.setTimeout(() => {
+      router.push('/home');
+    }, 720);
+  }, [router]);
 
-  const { timeline, locked, requestLock, dismissLock } = useThresholdScroll({
-    authenticated,
+  const { timeline } = useThresholdScroll({
     reduced,
     runwayRef,
     stageRef,
-    initialLock: authRequired && !authenticated,
-    onComplete: enterSite,
+    onComplete: goHome,
   });
+
+  const handleEnter = useCallback(() => {
+    timeline.time = Math.max(timeline.time, 9.3);
+    goHome();
+  }, [goHome, timeline]);
 
   // Respect the operating system's reduced-motion preference.
   useEffect(() => {
@@ -71,6 +60,10 @@ export function WelcomeExperience({
     return () => query.removeEventListener('change', sync);
   }, []);
 
+  useEffect(() => {
+    router.prefetch('/home');
+  }, [router]);
+
   // Freeze the WebGL render loop while the tab is hidden.
   useEffect(() => {
     const sync = () => setVisible(!document.hidden);
@@ -79,41 +72,21 @@ export function WelcomeExperience({
     return () => document.removeEventListener('visibilitychange', sync);
   }, []);
 
-  const handleReturn = useCallback(() => {
-    dismissLock();
-    // Clear the "auth required" marker so a refresh does not reopen the gate.
-    const url = new URL(window.location.href);
-    if (url.searchParams.has('auth')) {
-      url.searchParams.delete('auth');
-      window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
-    }
-  }, [dismissLock]);
-
-  const handleHeaderAction = useCallback(() => {
-    if (authenticated) enterSite();
-    else requestLock();
-  }, [authenticated, enterSite, requestLock]);
-
   return (
-    <main className={`oe-root${reduced ? ' oe-reduced' : ''}`}>
+    <main className={`oe-root${reduced ? ' oe-reduced' : ''}${leaving ? ' is-leaving' : ''}`}>
       <div ref={stageRef} className="oe-stage">
-        <WelcomeScene timeline={timeline} active={visible && !reduced} reduced={reduced} />
+        <WelcomeScene timeline={timeline} active={visible && !reduced && !leaving} reduced={reduced} />
         <div className="oe-atmosphere" aria-hidden="true" />
 
         <WelcomeHeader
           authenticated={authenticated}
-          signInHref={signInHref}
-          signUpHref={signUpHref}
-          onSkipIntro={requestLock}
-          onEnter={handleHeaderAction}
+          onSkipIntro={goHome}
+          onEnter={handleEnter}
         />
 
         <WelcomeTypography />
         <WelcomeFooter authenticated={authenticated} />
-
-        {!authenticated && locked && (
-          <WelcomeLock signInHref={signInHref} signUpHref={signUpHref} onReturn={handleReturn} />
-        )}
+        <div className="oe-leave-fade" aria-hidden="true" />
       </div>
 
       {/* The only scrolling element: native wheel, touch and keyboard. */}

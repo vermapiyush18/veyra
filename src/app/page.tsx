@@ -3,7 +3,6 @@ import { WelcomeExperience } from '@/components/welcome/WelcomeExperience';
 import { getSettings } from '@/lib/data/public';
 import { getServerSupabase } from '@/lib/supabase/server';
 import { createMetadata } from '@/lib/seo';
-import { safeEntryDestination } from '@/lib/gateway';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,31 +15,15 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-type WelcomePageProps = {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
-};
-
 /**
- * THE ORIGIN ENGINE — standalone Welcome page.
+ * THE ORIGIN ENGINE — standalone landing page.
  *
- * This is the canonical landing page. `/` redirects here.
- * Authentication is read from the Supabase session on every request: it only
- * decides which header actions appear and whether the gateway opens.
+ * This is the canonical root landing page (`/`).
+ * Authentication is read only to decide header chrome; no auth gate blocks entry.
  */
-export default async function WelcomePage({ searchParams }: WelcomePageProps) {
-  const params = await searchParams;
-  const nextParam = typeof params.next === 'string' ? params.next : null;
-  const next = safeEntryDestination(nextParam);
-  const authRequired = params.auth === 'required';
-
+export default async function WelcomePage() {
   const supabase = await getServerSupabase();
   const { data } = supabase ? await supabase.auth.getUser() : { data: { user: null } };
 
-  return (
-    <WelcomeExperience
-      authenticated={Boolean(data.user)}
-      next={next}
-      authRequired={authRequired}
-    />
-  );
+  return <WelcomeExperience authenticated={Boolean(data.user)} />;
 }

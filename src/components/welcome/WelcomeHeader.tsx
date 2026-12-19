@@ -7,13 +7,12 @@ import { Logo } from '@/components/brand/Logo';
 
 type WelcomeHeaderProps = {
   authenticated: boolean;
-  signInHref: string;
-  signUpHref: string;
   onSkipIntro: () => void;
   onEnter: () => void;
 };
 
 const NAV_LINKS = [
+  { href: '/home', label: 'Home' },
   { href: '/projects', label: 'Work' },
   { href: '/services', label: 'Services' },
   { href: '/about', label: 'Studio' },
@@ -25,14 +24,11 @@ const NAV_LINKS = [
 ];
 
 /**
- * Minimal Welcome chrome: refined wordmark, public-site navigation, and only
- * the actions that apply to the visitor's session. Authenticated visitors never
- * see Sign in / Create account here.
+ * Minimal Welcome chrome: refined wordmark, public-site navigation, and an
+ * entry action. No auth gate is shown on the landing page.
  */
 export function WelcomeHeader({
   authenticated,
-  signInHref,
-  signUpHref,
   onSkipIntro,
   onEnter,
 }: WelcomeHeaderProps) {
@@ -55,7 +51,7 @@ export function WelcomeHeader({
   return (
     <>
       <header className="oe-topbar">
-        <Link href="/welcome" aria-label="VEYRA STUDIO — Welcome" className="oe-brand">
+        <Link href="/" aria-label="VEYRA STUDIO — Welcome" className="oe-brand">
           <Logo ariaLabel="VEYRA STUDIO" reveal markClassName="h-8 w-8" />
         </Link>
 
@@ -80,24 +76,13 @@ export function WelcomeHeader({
             <span>{menuOpen ? 'Close' : 'Menu'}</span>
           </button>
 
-          {authenticated ? (
-            <button type="button" onClick={onEnter} className="oe-action oe-action-primary oe-auth-action">
-              <span>Enter</span>
-              <ArrowUpRight className="oe-icon" aria-hidden="true" />
-            </button>
-          ) : (
-            <>
-              <button type="button" onClick={onSkipIntro} className="oe-action oe-action-quiet oe-skip oe-auth-action">
-                Skip intro
-              </button>
-              <Link href={signInHref} className="oe-action oe-action-quiet oe-auth-action">
-                Sign in
-              </Link>
-              <Link href={signUpHref} className="oe-action oe-action-primary oe-auth-action">
-                Create account
-              </Link>
-            </>
-          )}
+          <button type="button" onClick={onSkipIntro} className="oe-action oe-action-quiet oe-skip oe-auth-action">
+            Skip intro
+          </button>
+          <button type="button" onClick={onEnter} className="oe-action oe-action-primary oe-auth-action">
+            <span>{authenticated ? 'Enter' : 'Enter studio'}</span>
+            <ArrowUpRight className="oe-icon" aria-hidden="true" />
+          </button>
         </div>
       </header>
 
@@ -127,24 +112,27 @@ export function WelcomeHeader({
           </nav>
 
           <div className="oe-mobile-menu-actions">
-            {authenticated ? (
-              <button type="button" onClick={() => { setMenuOpen(false); onEnter(); }} className="oe-action oe-action-primary oe-mobile-action">
-                <span>Enter studio</span>
-                <ArrowUpRight className="oe-icon" aria-hidden="true" />
-              </button>
-            ) : (
-              <>
-                <button type="button" onClick={() => { setMenuOpen(false); onSkipIntro(); }} className="oe-action oe-action-quiet oe-mobile-action">
-                  Skip intro
-                </button>
-                <Link href={signInHref} className="oe-action oe-action-quiet oe-mobile-action" onClick={() => setMenuOpen(false)}>
-                  Sign in
-                </Link>
-                <Link href={signUpHref} className="oe-action oe-action-primary oe-mobile-action" onClick={() => setMenuOpen(false)}>
-                  Create account
-                </Link>
-              </>
-            )}
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                onSkipIntro();
+              }}
+              className="oe-action oe-action-quiet oe-mobile-action"
+            >
+              Skip intro
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                onEnter();
+              }}
+              className="oe-action oe-action-primary oe-mobile-action"
+            >
+              <span>{authenticated ? 'Enter' : 'Enter studio'}</span>
+              <ArrowUpRight className="oe-icon" aria-hidden="true" />
+            </button>
           </div>
         </aside>
       </div>
