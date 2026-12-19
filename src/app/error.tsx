@@ -34,7 +34,7 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
                 <Button onClick={reset}>
                   Try again <RefreshCw className="h-4 w-4" aria-hidden />
                 </Button>
-                <Button href="/" variant="secondary">
+                <Button href="/welcome" variant="secondary">
                   Go to homepage <ArrowLeft className="h-4 w-4" aria-hidden />
                 </Button>
               </div>

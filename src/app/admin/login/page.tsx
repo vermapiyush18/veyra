@@ -66,7 +66,7 @@ function LoginForm() {
       />
       <div className="relative w-full max-w-md">
         <Link
-          href="/"
+          href="/welcome"
           className="link-editorial mb-10 inline-flex items-center gap-2 text-xs text-ash transition-colors duration-180 hover:text-bone"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Back to website

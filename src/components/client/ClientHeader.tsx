@@ -24,7 +24,7 @@ export function ClientHeader() {
         <Logo />
         <nav className="flex items-center gap-5 text-xs text-ash">
           <Link href="/client/conversations" prefetch={false} className="hover:text-bone">Conversations</Link>
-          <Link href="/" className="inline-flex items-center gap-1.5 hover:text-bone"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Website</Link>
+          <Link href="/welcome" className="inline-flex items-center gap-1.5 hover:text-bone"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Website</Link>
           <button type="button" onClick={() => void signOut()} className="inline-flex items-center gap-1.5 hover:text-bone"><LogOut className="h-3.5 w-3.5" aria-hidden /> Sign out</button>
         </nav>
       </div>

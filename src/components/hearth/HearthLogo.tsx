@@ -62,7 +62,7 @@ export function HearthLogoLink({
 }) {
   return (
     <Link
-      href="/"
+      href="/welcome"
       aria-label={`${studioName} home`}
       onClick={onClick}
       className={cn('inline-flex shrink-0 items-center', className)}

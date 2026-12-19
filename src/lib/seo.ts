@@ -3,9 +3,15 @@ import type { SiteSettings } from './types';
 import { BRAND_NAME, SITE_URL } from './env';
 import { publicMediaUrl } from './media';
 
-/** Default branded social preview image (served from /public). */
-export const DEFAULT_OG_IMAGE_PATH = '/og-veyra.png';
-export const DEFAULT_OG_IMAGE_ALT = 'Veyra Studio by Jashan and Piyush — creative technology studio';
+/**
+ * Default branded social preview image (served from /public).
+ * JPG is primary for WhatsApp/link-preview compatibility (small file, widely supported).
+ * A version query is included to bust stale social caches when the image changes.
+ */
+export const OG_IMAGE_VERSION = '20260410';
+export const DEFAULT_OG_IMAGE_PATH = `/og-welcome.jpg?v=${OG_IMAGE_VERSION}`;
+export const DEFAULT_OG_IMAGE_PNG_PATH = `/og-welcome.png?v=${OG_IMAGE_VERSION}`;
+export const DEFAULT_OG_IMAGE_ALT = 'Veyra Studio by Jashan and Piyush — We engineer what comes next';
 export const DEFAULT_OG_IMAGE_WIDTH = 1200;
 export const DEFAULT_OG_IMAGE_HEIGHT = 630;
 
@@ -29,16 +35,34 @@ export function absoluteUrl(value: string): string {
 function resolveSocialImage(
   customImage: string | null | undefined,
   settings: SiteSettings,
-): { url: string; width: number; height: number; type: 'image/png' } {
+): { url: string; width: number; height: number; type: 'image/jpeg' | 'image/png' } {
   // Per-page custom image (project cover, blog cover, team avatar, etc.)
   const pageImage = customImage ? publicMediaUrl(customImage, 'site-assets') : null;
   if (pageImage) {
-    return { url: absoluteUrl(pageImage), width: DEFAULT_OG_IMAGE_WIDTH, height: DEFAULT_OG_IMAGE_HEIGHT, type: 'image/png' };
+    const url = absoluteUrl(pageImage);
+    const isPng = /\.png($|\?)/i.test(url);
+    return {
+      url,
+      width: DEFAULT_OG_IMAGE_WIDTH,
+      height: DEFAULT_OG_IMAGE_HEIGHT,
+      type: isPng ? 'image/png' : 'image/jpeg',
+    };
   }
 
   // Site-wide override from settings, then the branded default.
-  const siteImage = publicMediaUrl(settings.og_image_path || undefined, 'site-assets') ?? DEFAULT_OG_IMAGE_PATH;
-  return { url: absoluteUrl(siteImage), width: DEFAULT_OG_IMAGE_WIDTH, height: DEFAULT_OG_IMAGE_HEIGHT, type: 'image/png' };
+  const siteImage = publicMediaUrl(settings.og_image_path || undefined, 'site-assets');
+  if (siteImage) {
+    const url = absoluteUrl(siteImage);
+    const isPng = /\.png($|\?)/i.test(url);
+    return { url, width: DEFAULT_OG_IMAGE_WIDTH, height: DEFAULT_OG_IMAGE_HEIGHT, type: isPng ? 'image/png' : 'image/jpeg' };
+  }
+
+  return {
+    url: absoluteUrl(DEFAULT_OG_IMAGE_PATH),
+    width: DEFAULT_OG_IMAGE_WIDTH,
+    height: DEFAULT_OG_IMAGE_HEIGHT,
+    type: 'image/jpeg',
+  };
 }
 
 export function createMetadata(

@@ -13,16 +13,16 @@ describe('SEO helpers', () => {
     expect(metadata.openGraph?.url).toBe('https://veyra.example/projects');
     expect(metadata.openGraph?.images).toEqual([
       {
-        url: 'https://veyra.example/og-veyra.png',
-        secureUrl: 'https://veyra.example/og-veyra.png',
+        url: 'https://veyra.example/og-welcome.jpg?v=20260410',
+        secureUrl: 'https://veyra.example/og-welcome.jpg?v=20260410',
         width: 1200,
         height: 630,
-        alt: 'Veyra Studio by Jashan and Piyush — creative technology studio',
-        type: 'image/png',
+        alt: 'Veyra Studio by Jashan and Piyush — We engineer what comes next',
+        type: 'image/jpeg',
       },
     ]);
     expect(metadata.twitter).toMatchObject({ card: 'summary_large_image' });
-    expect(metadata.twitter?.images).toEqual(['https://veyra.example/og-veyra.png']);
+    expect(metadata.twitter?.images).toEqual(['https://veyra.example/og-welcome.jpg?v=20260410']);
     expect(jsonLd({ name: '</script><script>alert(1)</script>' })).not.toContain('<script>');
     vi.unstubAllEnvs();
   });

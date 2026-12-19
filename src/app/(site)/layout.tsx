@@ -31,7 +31,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     url: SITE_URL,
     description: settings.seo_description || settings.description,
     logo: `${SITE_URL}/icon-512.png`,
-    image: `${SITE_URL}/og-veyra.png`,
+    image: `${SITE_URL}/og-welcome.jpg?v=20260410`,
     ...(settings.email ? { email: settings.email } : {}),
     ...(settings.phone ? { telephone: settings.phone } : {}),
     founder: [

@@ -187,7 +187,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
           </div>
           <div className="py-1.5">
             <Link
-              href="/"
+              href="/welcome"
               role="menuitem"
               className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-hearth-muted transition-colors duration-150 hover:bg-hearth-raised hover:text-hearth-ink"
             >
@@ -241,7 +241,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
           </div>
         )}
         <div className="h-shell flex h-[72px] items-center justify-between gap-4">
-          <Link href="/" aria-label={`${settings.studio_name} home`} className="shrink-0 text-hearth-ink transition-colors duration-200 hover:text-[var(--h-champagne-bright)]">
+          <Link href="/welcome" aria-label={`${settings.studio_name} home`} className="shrink-0 text-hearth-ink transition-colors duration-200 hover:text-[var(--h-champagne-bright)]">
             <HearthLogo studioName={settings.studio_name} customLogo={customLogo} />
           </Link>
 
@@ -328,7 +328,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
           className="h-sheet fixed inset-0 z-[70] flex flex-col bg-hearth-paper lg:hidden"
         >
           <div className="h-shell flex h-[72px] shrink-0 items-center justify-between border-b border-hearth-line">
-            <Link href="/" onClick={closeMenu} aria-label={`${settings.studio_name} home`}>
+            <Link href="/welcome" onClick={closeMenu} aria-label={`${settings.studio_name} home`}>
               <HearthLogo studioName={settings.studio_name} customLogo={customLogo} />
             </Link>
             <button
@@ -377,7 +377,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
               {profile && (
                 <div className="grid gap-3">
                   <p className="h-small">Signed in as {name}</p>
-                  <Link href="/" onClick={closeMenu} className="h-btn h-btn-secondary w-full">
+                  <Link href="/welcome" onClick={closeMenu} className="h-btn h-btn-secondary w-full">
                     Explore website
                   </Link>
                   {canAccessAdmin && (

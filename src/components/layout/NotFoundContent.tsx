@@ -23,7 +23,7 @@ export function NotFoundContent() {
               follow one of the paths below.
             </p>
             <div className="mt-10 flex w-full max-w-lg flex-col gap-3 sm:flex-row">
-              <Button href="/">
+              <Button href="/welcome">
                 Go to homepage <ArrowLeft className="h-4 w-4" aria-hidden />
               </Button>
               <Button href="/projects" variant="secondary">

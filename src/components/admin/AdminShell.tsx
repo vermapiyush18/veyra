@@ -91,7 +91,7 @@ export function AdminShell({ children, email, role }: { children: React.ReactNod
         <div className="mb-3 truncate text-xs text-ash" title={email ?? ''}>{email ?? 'Signed in'}</div>
         <div className="mb-4 text-[0.62rem] uppercase tracking-[0.14em] text-mercury-500">Role: {role}</div>
         <div className="flex gap-2">
-          <Link href="/" target="_blank" className="btn-ghost flex-1 !justify-start !px-3 text-xs">
+          <Link href="/welcome" target="_blank" className="btn-ghost flex-1 !justify-start !px-3 text-xs">
             View site <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
           <button type="button" onClick={logout} className="btn-ghost !px-3 text-xs" aria-label="Log out">
