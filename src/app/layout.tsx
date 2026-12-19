@@ -34,7 +34,7 @@ const plexMono = localFont({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#070a0a',
+  themeColor: '#0B0D0F',
   colorScheme: 'dark',
 };
 
@@ -44,11 +44,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     ...meta,
     manifest: '/manifest.webmanifest',
-    icons: {
-      icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
-      shortcut: ['/icon.svg'],
-      apple: [{ url: '/icon.svg' }],
-    },
     verification: {
       google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
     },

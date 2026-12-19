@@ -134,7 +134,7 @@ export default async function HomePage() {
       alternateName: ['Veyra', 'Veyra Studio', 'Veyra Studio by Jashan and Piyush'],
       description: settings.seo_description || settings.description,
       url: SITE_URL,
-      logo: `${SITE_URL}/icon.svg`,
+      logo: `${SITE_URL}/icon-512.png`,
       image: `${SITE_URL}/og-veyra.png`,
       slogan: settings.tagline || undefined,
       ...(settings.email ? { email: settings.email } : {}),

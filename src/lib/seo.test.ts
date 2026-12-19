@@ -1,20 +1,43 @@
 import { describe, expect, it, vi } from 'vitest';
 
 describe('SEO helpers', () => {
-  it('builds absolute canonical metadata and escapes JSON-LD', async () => {
+  it('builds absolute canonical metadata and defers to app OG/Twitter image files by default', async () => {
     vi.resetModules();
     vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://veyra.example');
     vi.stubEnv('VERCEL_URL', '');
     const { createMetadata, jsonLd } = await import('./seo');
     const { DEFAULT_SETTINGS } = await import('./defaults');
     const metadata = createMetadata(DEFAULT_SETTINGS, { title: 'Work', path: '/projects' });
+
     expect(metadata.alternates?.canonical).toBe('https://veyra.example/projects');
     expect(metadata.openGraph?.url).toBe('https://veyra.example/projects');
+    // No custom image passed: Next.js file-convention opengraph-image/twitter-image is used.
+    expect(metadata.openGraph?.images).toBeUndefined();
+    expect(metadata.twitter).toMatchObject({ card: 'summary_large_image' });
+    expect(metadata.twitter?.images).toBeUndefined();
+    expect(jsonLd({ name: '</script><script>alert(1)</script>' })).not.toContain('<script>');
+    vi.unstubAllEnvs();
+  });
+
+  it('uses an absolute custom social image when provided', async () => {
+    vi.resetModules();
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://veyra.example');
+    vi.stubEnv('VERCEL_URL', '');
+    const { createMetadata } = await import('./seo');
+    const { DEFAULT_SETTINGS } = await import('./defaults');
+    const metadata = createMetadata(DEFAULT_SETTINGS, { title: 'Work', path: '/projects', image: '/og-veyra.png' });
+
     expect(metadata.openGraph?.images).toEqual([
-      { url: 'https://veyra.example/og-veyra.png', width: 1200, height: 630, alt: 'Veyra STUDIO — Veyra Studio by Jashan and Piyush' },
+      {
+        url: 'https://veyra.example/og-veyra.png',
+        secureUrl: 'https://veyra.example/og-veyra.png',
+        width: 1200,
+        height: 630,
+        alt: 'Work — Veyra Studio',
+        type: 'image/png',
+      },
     ]);
     expect(metadata.twitter?.images).toEqual(['https://veyra.example/og-veyra.png']);
-    expect(jsonLd({ name: '</script><script>alert(1)</script>' })).not.toContain('<script>');
     vi.unstubAllEnvs();
   });
 

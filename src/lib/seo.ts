@@ -3,7 +3,11 @@ import type { SiteSettings } from './types';
 import { BRAND_NAME, SITE_URL } from './env';
 import { publicMediaUrl } from './media';
 
-export const FALLBACK_OG_IMAGE = '/og-veyra.png';
+/** Default branded social preview image (served from /public). */
+export const DEFAULT_OG_IMAGE_PATH = '/og-veyra.png';
+export const DEFAULT_OG_IMAGE_ALT = 'Veyra Studio by Jashan and Piyush — creative technology studio';
+export const DEFAULT_OG_IMAGE_WIDTH = 1200;
+export const DEFAULT_OG_IMAGE_HEIGHT = 630;
 
 export function jsonLd(value: unknown): string {
   return JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
@@ -11,10 +15,35 @@ export function jsonLd(value: unknown): string {
 
 function normalizeBrand(value: string | null | undefined): string {
   const v = (value ?? '').trim();
-  if (!v) return BRAND_NAME;
-  // Normalize common casing/variants to the brand users search for.
-  if (/^veyra(\s*studio)?$/i.test(v)) return v.replace(/veyra/i, 'Veyra');
+  if (!v) return 'Veyra Studio';
+  if (/^veyra\s*studio$/i.test(v)) return 'Veyra Studio';
+  if (/^veyra$/i.test(v)) return 'Veyra';
   return v;
+}
+
+export function absoluteUrl(value: string): string {
+  if (/^https?:\/\//i.test(value)) return value;
+  return new URL(value.startsWith('/') ? value : `/${value}`, SITE_URL).toString();
+}
+
+function resolveSocialImage(
+  customImage: string | null | undefined,
+  settings: SiteSettings,
+): { url: string; width: number; height: number; type: 'image/png' } | null {
+  // Per-page custom image (project cover, blog cover, team avatar, etc.)
+  const pageImage = customImage ? publicMediaUrl(customImage, 'site-assets') : null;
+  if (pageImage) {
+    return { url: absoluteUrl(pageImage), width: DEFAULT_OG_IMAGE_WIDTH, height: DEFAULT_OG_IMAGE_HEIGHT, type: 'image/png' };
+  }
+
+  // Site-wide override from settings. If none, return null so Next.js
+  // file-convention default (src/app/opengraph-image.png) is used.
+  const siteImage = publicMediaUrl(settings.og_image_path || undefined, 'site-assets');
+  if (siteImage) {
+    return { url: absoluteUrl(siteImage), width: DEFAULT_OG_IMAGE_WIDTH, height: DEFAULT_OG_IMAGE_HEIGHT, type: 'image/png' };
+  }
+
+  return null;
 }
 
 export function createMetadata(
@@ -23,6 +52,7 @@ export function createMetadata(
     title?: string;
     description?: string;
     path?: string;
+    /** Custom social image path/URL (project/blog/team). Falls back to branded default OG image. */
     image?: string | null;
     type?: 'website' | 'article';
     noIndex?: boolean;
@@ -34,9 +64,9 @@ export function createMetadata(
   const description = options.description || settings.seo_description || settings.description;
   const path = options.path ?? '/';
   const canonical = options.canonical === false ? undefined : `${SITE_URL}${path}`;
-  const rawImage =
-    publicMediaUrl(options.image || settings.og_image_path || undefined, 'site-assets') ?? FALLBACK_OG_IMAGE;
-  const image = /^https?:\/\//i.test(rawImage) ? rawImage : new URL(rawImage, SITE_URL).toString();
+  const socialImage = resolveSocialImage(options.image, settings);
+  const imageAlt = options.image ? `${options.title || brand} — ${brand}` : DEFAULT_OG_IMAGE_ALT;
+
   const keywords = Array.from(
     new Set(
       [
@@ -75,23 +105,43 @@ export function createMetadata(
     category: 'technology',
     alternates: canonical ? { canonical } : undefined,
     robots: options.noIndex
-      ? { index: false, follow: false }
-      : { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
+      ? {
+          index: false,
+          follow: false,
+          googleBot: { index: false, follow: false, 'max-image-preview': 'none', 'max-snippet': -1, 'max-video-preview': -1 },
+        }
+      : {
+          index: true,
+          follow: true,
+          googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+        },
     openGraph: {
       type: options.type ?? 'website',
       title,
       description,
-      url: canonical,
+      url: canonical ?? `${SITE_URL}${path}`,
       siteName: brand || 'Veyra Studio',
       locale: 'en_IN',
-      images: [{ url: image, width: 1200, height: 630, alt: `${brand} — Veyra Studio by Jashan and Piyush` }],
+      ...(socialImage
+        ? {
+            images: [
+              {
+                url: socialImage.url,
+                secureUrl: socialImage.url,
+                width: socialImage.width,
+                height: socialImage.height,
+                alt: imageAlt,
+                type: socialImage.type,
+              },
+            ],
+          }
+        : {}),
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [image],
-      creator: '@veyra',
+      ...(socialImage ? { images: [socialImage.url] } : {}),
     },
     other: {
       'apple-mobile-web-app-title': brand,
